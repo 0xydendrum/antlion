@@ -1,0 +1,10 @@
+[project]
+name = "ledgerline"
+version = "0.1.0"
+description = "antlion app 1: a small ledger (no dependencies)"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
