@@ -37,8 +37,14 @@ Reviewers: Sonnet xhigh (measurement validity), Sonnet xhigh (feasibility, with 
    report and stats are reused, not rebuilt. `--detach` = nohup.
 9. **Runtime reality:** Inkling decodes ~23 tok/s with 90-170 tok/s prefill, so Large items cost ~10-25 min each.
    The release-gate run is `smoke`; `standard` keeps running after the gate; `full` is not an overnight run.
-10. Tool calling on both target models is tested at ~2:15 AM (not 6 AM), with Flash stopped at 1:55 AM (the ladder
-    design no longer needs it tonight).
+10. Tool calling on both target models tested at 2:30 AM with Flash stopped (the ladder design doesn't need it):
+    a toy bug-fix agent episode (bash, text_editor, run_tests) went 3/3 on Qwen3.5-4B (llama.cpp, 9-12 tool calls) and
+    3/3 on Inkling (3-5 tool calls, ~20 s each).
+11. **Serving (user rule, 2026-12-03): Inkling runs through Strata** (SQ-20, 3060, :8095, model
+    `inkling-2-mini-sq-20`, 32K context, ~24 tok/s); Qwen3.5-4B runs on llama.cpp on the P40 (:8094, 4 slots x 32K).
+    Context overflow arrives as HTTP 400 from both servers (llama-server `exceed_context_size_error`; Strata
+    `invalid_request_error` "request exceeds the context window"); both map to `model_length`, and Large agents
+    use compaction so a 32K window holds a 30-turn run.
 
 ## 1. Decisions (user, 2026-12-03)
 Sizes = task scope · 6 mixed categories · Python, JavaScript (ESM, `node:test`), Go, Rust · name **antlion**.
@@ -83,7 +89,7 @@ Write Tests at S targets one function, at M/L the target's module (mutants sprea
 sites per category x 4 languages (96). Total 672 items. v1 minimum after audit: 8 sites per category at S/M, 2 at L.
 | Length | Items | Use | Inkling est. | Qwen3.5-4B est. |
 |---|---|---|---|---|
-| `smoke` | 1 site/category: S 24 + M 24 + L 6 | release gate, every category/size | ~3 h | ~1 h |
+| `smoke` | 1 site/category: S 24 + M 24 + L 6 | release gate, every category/size | ~2-3 h | ~1 h |
 | `standard` | 6 sites/category: S 144 + M 144 + L 24 | published numbers | ~10-14 h | ~4 h |
 | `full` | all 672 | weekend run | ~30 h | ~10 h |
 Estimates are replaced by pilot measurements. Sampling: each model's recommended settings, fixed seed, recorded.
