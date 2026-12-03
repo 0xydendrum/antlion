@@ -1,0 +1,10 @@
+[package]
+name = "taskgraph"
+version = "0.1.0"
+edition = "2021"
+description = "antlion app 2: a job scheduler on a simulated clock (no dependencies)"
+
+[dependencies]
+
+[profile.dev]
+debug = 0
