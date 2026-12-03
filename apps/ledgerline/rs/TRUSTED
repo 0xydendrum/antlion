@@ -1,0 +1,3 @@
+src/canon.rs
+tests/cases.rs
+tests/hidden_cases.rs
