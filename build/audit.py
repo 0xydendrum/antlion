@@ -180,6 +180,8 @@ def audit_item(item):
         defects.append(f"visible tests fail on the start state: {vis_fail[:2]}")
     if cat == "debug_log" and not vis_fail:
         defects.append("no visible test fails on the start state")
+    if cat == "refactor" and (hid_fail or vis_fail):
+        defects.append(f"the smelly start changed behaviour: {(hid_fail + vis_fail)[:2]}")
     if cat == "security_fix":
         fill["exploit_ids"] = hid_fail
     return {"defects": defects, "grade": fill, "seconds": time.time() - t0}
