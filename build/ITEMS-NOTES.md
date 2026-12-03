@@ -36,3 +36,21 @@ the py items use: re-run both scripts before the item hash is frozen.
 - The audit cannot shuffle test order or pass `-shuffle=on` (the grader has no such option); it runs gold 3 times in plain order.
   Python's hash seed is random per process anyway.
 - Refactor is a stub: `CATEGORIES` in items.py has no entry for it; the audit counts it as 0 items.
+
+## Result on the Python trees (2026-12-03)
+`items.py --langs py`: 66 + 71 function sites scanned (<= 14 seeded mutants each, ~1,300 grader runs, cached), 612 value
+mutants. 121 items, `audit.py` wall time 238-261 s: 0 defects, gold passes 3 x, null fails, Write Tests reference score 1.00
+(all 28 items), an empty test file scores 0. Counts: bug_hunt / debug_log / build_spec / write_tests = 12 S + 12 M + 4 L each,
+security_fix = 3 + 3 + 3.
+
+**Open finding (apps, not the builder): security_fix is short.** B3 asks for "all visible tests pass" on the start state, but
+the visible fixtures already catch 8 of 9 ledgerline regions and 8 of 10 taskgraph regions (1-3 visible tests fail when the
+region is deleted; only `sec-limit-import`, and two taskgraph regions, keep the visible suite green). Only those 3 sites per
+size survive, below the v1 minimum of 8. Fix on the fixture side (move the exploit cases of each region to `hidden/`) and re-run;
+or relax the rule (then the start state shows a failing visible test, like Debug from Log).
+Also: 4 of 12 S bug reports use the full request/expected-response transcript instead of one "returns X, should return Y"
+(the same response appears twice in the case, so the failing step cannot be told from the log).
+
+Not run on real js/go/rs trees (none were present): sites, mutate (selftest), stubs, metamorphic variants were run on the
+toy trees in tests/grader/toys and the log parsers against real go/js/rs logs of a stub app (tests/build/logs). Expect to
+adjust `facade_file()` (api file names) and `body_span()` when the first port lands.

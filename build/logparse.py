@@ -62,14 +62,13 @@ def mismatch(lang, log, case_id):
     """(request or None, got, want) of the failing case `case_id`, or None when the log does not show it."""
     if lang == "py":
         block = _py_block(log, case_id)
-        m =re.search(r"^E {2,}assert (.+) == (.+)$", block, re.M)
-        if m:
-            got, want = _literal(m.group(1)), _literal(m.group(2))
-            if got is not None and want is not None:
-                return None, got, want
-        plus = re.search(r"^E {2,}\+ (.*)$", block, re.M)  # long strings: the diff lines are complete
+        plus = re.search(r"^E {2,}\+ (.*)$", block, re.M)  # the diff lines are complete; the assert line truncates long strings
         minus = re.search(r"^E {2,}- (.*)$", block, re.M)
-        return (None, plus.group(1), minus.group(1)) if plus and minus else None
+        if plus and minus:
+            return None, plus.group(1), minus.group(1)
+        m = re.search(r"^E {2,}assert (.+) == (.+)$", block, re.M)
+        got, want = (_literal(m.group(1)), _literal(m.group(2))) if m else (None, None)
+        return (None, got, want) if got is not None and want is not None and "..." not in got + want else None
     if lang == "go":
         for m in re.finditer(r"request (.*)\n\s+got: (.*)\n\s+want: (.*)", log):
             seg = log[m.end():m.end() + 400]

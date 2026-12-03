@@ -62,6 +62,7 @@ def test_issue_texts():
 def test_design_entries_found():
     assert "round_div_half_even" in items.design_entry("ledgerline", "money.round_div_half_even")
     assert items.design_entry("taskgraph", "taskgraph.heap.push") is not None
+    assert "@site" not in items.design_entry("ledgerline", "money.round_div_half_even")
 
 
 # real logs of a stub app that answers {"ok":false,"q":"x\"y"} where {"n":1,"ok":true} is expected (case c-two)

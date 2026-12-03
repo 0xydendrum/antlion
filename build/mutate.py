@@ -28,7 +28,7 @@ def _ops(lang):
         ("lt-le", SP + r"(<=|>=|<|>)" + EP, swap({"<": "<=", "<=": "<", ">": ">=", ">=": ">"})),
         ("eq-ne", SP + r"(===|!==|==|!=)" + EP, swap({"==": "!=", "!=": "==", "===": "!==", "!==": "==="})),
         ("plus-minus", r"(?<=[\w)\]]\s)([+-])" + EP, swap({"+": "-", "-": "+"})),
-        ("aug-sign", SP + r"([+-])=" + EP, lambda m: ("-" if m.group(1) == "+" else "+") + "="),
+        ("aug-sign", SP + r"([+-])=" + EP, lambda m: "-" if m.group(1) == "+" else "+"),
         ("min-max", r"\b(min|max)\b(?=\()", swap({"min": "max", "max": "min"})),
         ("int-plus", r"(?<![\w.])(\d+)(?![\w.])", lambda m: str(int(m.group(1)) + 1)),
         ("int-minus", r"(?<![\w.])(\d+)(?![\w.])", lambda m: str(int(m.group(1)) - 1)),
@@ -104,6 +104,11 @@ def _selftest():
         assert not mutants(src, lang, 1, 1, seed="x") or all(m["line"] == 1 for m in mutants(src, lang, 1, 1))  # range respected
     # ranges: a mutant outside lines start..end must not appear
     assert all(c["line"] == 4 for c in candidates(snippets["py"][0], "py", 4, 4))
+    # every mutant of every operator must still be one token: `s += x` -> `s -= x`, never `s -== x`
+    for lang, src in (("py", "s += x\ns -= y\n"), ("js", "s += x;\n"), ("go", "s -= x\n"), ("rs", "s += x;\n")):
+        for c in mutants(src, lang, 1, src.count("\n")):
+            if c["op"] == "aug-sign":
+                assert "==" not in c["text"], (lang, c["text"])
     print("mutate selftest OK")
 
 

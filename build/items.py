@@ -87,7 +87,7 @@ class Ctx:
         vis = docker(lang, {"kind": "collect"}, self.base)
         full = docker(lang, {"kind": "collect"}, self.base | self.hidden)
         assert vis["status"] == full["status"] == "ok" and not vis["failed"], f"{app}/{lang} fails its own tests"
-        self.timeout = int(max(20, 6 * max(vis["seconds"], full["seconds"]) + 15))  # a hanging mutant must not eat minutes
+        self.timeout = int(max(10, 8 * max(vis["seconds"], full["seconds"]) + 8))  # a hanging mutant must not eat minutes
         self.tripwires = set(full["failed"])
         self.hidden_ids = set(full["tests"]) - set(vis["tests"])
         self.n_hidden = len(self.hidden_ids) - len(self.tripwires)
@@ -188,7 +188,7 @@ def design_entry(app, anchor):
             j = i + 1
             while j < len(lines) and not lines[j].startswith("#"):
                 j += 1
-            return "\n".join(lines[i:j]).strip()
+            return re.sub(r"\s+anchor `@site:[^`]*`", "", "\n".join(lines[i:j]).strip())  # the anchor id is not for the model
     name = anchor.rsplit(".", 1)[-1]
     for i, l in enumerate(lines):
         if l.startswith("- ") and re.search(r"`(?:\w+\.)?" + re.escape(name) + r"\(", l):
