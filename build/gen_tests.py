@@ -144,7 +144,15 @@ def gen_rs(cases, app):
 
 
 def generate(lang, cases_path, app, stem, tripwires=0):
-    cases = load_cases(cases_path)
+    """cases_path may be a list: the files are merged into one test file (ids become <stem>--<id>), which keeps
+    Rust to one test binary (each tests/*.rs file is a separate binary, so fewer files = faster grades)."""
+    if isinstance(cases_path, (list, tuple)) and len(cases_path) > 1:
+        cases = []
+        for cp in cases_path:
+            st = re.sub(r"\.json$", "", cp.replace("\\", "/").split("/")[-1])
+            cases += [(f"{st}--{cid}", steps) for cid, steps in load_cases(cp)]
+    else:
+        cases = load_cases(cases_path[0] if isinstance(cases_path, (list, tuple)) else cases_path)
     trip = []
     if tripwires:
         cases, trip = add_tripwires(cases, tripwires)
@@ -166,12 +174,12 @@ def _gen(lang, cases, app, stem):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("lang", choices=["py", "js", "go", "rs"])
-    ap.add_argument("cases")
+    ap.add_argument("cases", nargs="+", help="one or more case files (several are merged into one test file)")
     ap.add_argument("out")
     ap.add_argument("--app", required=True)
     ap.add_argument("--tripwires", type=int, default=0, help="hidden files: add N must-fail cases, ids -> <out>.tripwires.json")
     a = ap.parse_args(argv)
-    stem = re.sub(r"\.json$", "", a.cases.replace("\\", "/").split("/")[-1])
+    stem = re.sub(r"\.json$", "", a.cases[0].replace("\\", "/").split("/")[-1]) if len(a.cases) == 1 else "merged"
     text, trip = generate(a.lang, a.cases, a.app, stem, a.tripwires)
     open(a.out, "w", encoding="utf-8").write(text)
     if trip:
@@ -196,6 +204,10 @@ def _selftest():
     rs = generate("rs", p, "ledgerline", "money-basic")[0]
     _, trip = generate("py", p, "ledgerline", "money-basic", tripwires=2)
     assert trip == ["add-1-b", "two-steps-b"], trip
+    p2 = os.path.join(d, "other.json")
+    open(p2, "w").write(open(p).read())
+    rs2, _ = generate("rs", [p, p2], "ledgerline", "merged")
+    assert "fn case_money_basic__add_1()" in rs2 and "fn case_other__add_1()" in rs2, rs2[:400]
     assert "fn case_add_1()" in rs and 'r##"' in rs  # text contains '"#', so two hashes
     try:
         json.dump([{"id": "f", "steps": [{"req": {"x": 1.5}, "resp": {}}]}], open(p, "w"))

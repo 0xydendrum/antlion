@@ -5,3 +5,4 @@ logs/
 runs/
 target/
 node_modules/
+.claude/
