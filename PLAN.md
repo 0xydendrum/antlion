@@ -1,208 +1,143 @@
-# antlion v1: plan (draft 1, 2026-12-03 12:50 AM EST)
+# antlion v1: plan (v1.1, 2026-12-03 2:00 AM EST, after review)
 
-A coding evaluation kit that measures where a model's coding breaks down as the job gets bigger. 6 categories, each in
-3 sizes (Small, Med, Large) and 4 languages (Python, JavaScript, Go, Rust). Every item is graded by running code. No LLM
-judge. Runs unattended. Two uses: a public portfolio repo, and the internal coding benchmark for local models
-(Inkling 2 Mini, Qwen3.5-4B).
+A coding evaluation kit that measures where a model's coding breaks as the job gets bigger. 6 categories x 3 sizes
+(Small, Med, Large) x 4 languages (Python, JavaScript, Go, Rust), every item graded by running code, no LLM judge,
+runs unattended. Uses: a public portfolio repo, and the internal coding benchmark for local models.
+Loop profile #3 (Assay). Done = a full v1 ready to upload (local git repo that passed the release gate; not pushed).
 
-Loop profile #3 (Assay). Process: this plan -> review (2 Sonnet reviewers + Flash) -> fix -> build overnight.
-Done = a full v1 ready to upload (a local git repo that passed every gate below; not pushed).
+## 0. What the review changed (draft 1 -> v1.1)
+Reviewers: Sonnet xhigh (measurement validity), Sonnet xhigh (feasibility, with checks on this machine), Flash.
+1. **Ladder design.** All items are cut from 2 apps. The same planted defect is shown at three scopes: the function
+   alone (Small), 2-5 files (Med), the whole repo with tools (Large). Draft 1's separate Small seed corpus mixed
+   code source with scope and favoured the Qwen family (Flash drafted it); it is dropped. The scope cliff now
+   compares the same defect, and is reported as "scope + mode" (Med is one reply, Large is an agent).
+2. **Statistics.** Cluster = defect site (a function + category), shared across languages and sizes; the app is a
+   fixed effect. 12 defect sites per category. Large per-cell rates are not published (n too small), only pooled.
+3. **Grader hardening** grows: tripwire tests (hidden tests that must fail; reported passing = forged), a per-language
+   ban-list for editable files (exit/atexit/init/link_section/process/fs/child_process unless the gold file uses
+   it), fresh workspace + wiped writable dirs per mutant run, a metamorphic variant of the correct code for Write
+   Tests (defeats source-hash tests), value-only mutants (no crash/timeout mutants, so smoke tests kill nothing),
+   workspace leak scan, item-set hash frozen before the first model run, raw outputs kept for re-grading.
+4. **Security classes** narrowed to 7 that test the same way in all 4 languages: path traversal, argv injection,
+   HTML escaping, CSV formula injection, missing authorization, unbounded input (limits stated in the spec), CR/LF
+   injection. Each has >= 5 bypass variants in the hidden cases. Dropped: integer overflow, open redirect,
+   prototype pollution. "Blocked" = the specified error response or the specified safe output.
+5. **Reply formats:** Small = the whole function; Med = `FILE:` + whole file, or SEARCH/REPLACE blocks; new files under
+   the source dirs are allowed. Pass rates are also reported conditional on a valid format and on a clean compile.
+6. **Timeouts and limits:** agents are capped by turns (30) with a 45-min wall safety cap (hitting it =
+   `harness_error`); no token cap under 1M (Inspect's token_limit counts cumulative input). Grader limit = 5x the
+   gold time + 30 s, one infra retry. `SandboxTimeoutError` is caught; `fail_on_error=False`. llama-server's
+   `exceed_context_size_error` (HTTP 400) is mapped to Inspect's `model_length` so a long agent run ends cleanly.
+7. **Item checks added:** blind solvability probe (Haiku, then Sonnet) on Build from Spec and Bug Hunt; near-miss
+   negatives (other mutants at the same site must fail); Refactor goals checked against a second valid refactor;
+   gold runs repeated with shuffled order / random hash seeds.
+8. **Feasibility cuts:** apps 1,200-1,600 lines each; Python reference + fixtures first (expected outputs come from
+   running the reference), then the js/go/rs ports in parallel, Rust first. A trusted JSON module per language is
+   part of each app and is never editable. Models are URLs + the existing serve scripts (no launcher). evalkit's
+   report and stats are reused, not rebuilt. `--detach` = nohup.
+9. **Runtime reality:** Inkling decodes ~23 tok/s with 90-170 tok/s prefill, so Large items cost ~10-25 min each.
+   The release-gate run is `smoke`; `standard` keeps running after the gate; `full` is not an overnight run.
+10. Tool calling on both target models is tested at ~2:15 AM (not 6 AM), with Flash stopped at 1:55 AM (the ladder
+    design no longer needs it tonight).
 
----
+## 1. Decisions (user, 2026-12-03)
+Sizes = task scope · 6 mixed categories · Python, JavaScript (ESM, `node:test`), Go, Rust · name **antlion**.
+Mine: standalone repo on Inspect AI 0.3.291; fresh code written for the kit; zero third-party deps in task code.
 
-## 1. Decisions taken (user, 2026-12-03)
-| Question | Answer |
-|---|---|
-| What the sizes mean | Task scope. Small = one function, Med = 2-5 files shown in the prompt, Large = a repo the model works through with tools |
-| Categories | 6 mixed: Bug Hunt, Security Fix, Debug from Log (the bug-hunt family) + Build from Spec, Write Tests, Refactor |
-| Languages | Python, JavaScript, Go, Rust (JavaScript = ESM + `node:test`; TypeScript waits for v2) |
-| Name | antlion (free on PyPI; top GitHub repo with the name has 10 stars) |
+## 2. What it measures
+- **Scope cliff (headline):** pass rate on the same defects at S, M, L. Per model, primary hypotheses H1 (S -> L drop)
+  and H2 (S -> M drop), pooled over categories and languages; cluster bootstrap by defect site.
+- Skill profile across 6 categories; language effects (same app design in 4 languages).
+- Prior work (ai-evals library ids, to check before citing): HumanEvalPack/HumanEvalFix, SWE-bench, SWE-smith,
+  SmellBench, SWE-Bench ProMax, ConDefects; grader lessons from SWE-bench issues #538 #608 #660 #669, SplitBench,
+  "Exploiting the most prominent AI agent benchmarks" (HN 47733217), reddit-1spufzz (scaffold effect).
 
-Decided by me (change in review if wrong): standalone repo built on Inspect AI 0.3.291 (same as evalkit, a known
-standard); all code fresh and authored for the kit (no scraped repos); zero third-party dependencies inside the
-task code (stdlib + each language's own test runner); Large = agentic, Small/Med = one reply.
-
-## 2. What it measures, and why it's different
-- **Scope cliff (headline):** the drop in pass rate from Small -> Med -> Large in the same category and language. The
-  internal question is "how far can a local model be trusted with a coding job"; the portfolio story is the cliff.
-- Skill profile across the 6 categories, and language effects. The Med and Large code is the same two apps in 4
-  languages (same design, same bugs planted in the same place), so the language comparison is controlled.
-- Prior work this builds on (from the ai-evals library; check each claim before citing): HumanEvalPack/HumanEvalFix
-  (bug fixing in 6 languages, function level), SWE-bench / SWE-smith (repo level, bug injection at scale),
-  SmellBench + SWE-Bench ProMax (refactoring), ConDefects (leakage in fault localization). Grader lessons:
-  SWE-bench issues #538 (model overwrote test files), #608 (stdout forging), #669 (solution reachable from the
-  problem text), #660 (phantom gold tests); SplitBench (privilege separation for grading); OpenAI's note that
-  SWE-bench Verified is contaminated; reddit-1spufzz (same Qwen 9B weights: 19.1% in Aider vs 45.6% with a scaffold
-  made for small models, so the scaffold is part of the result and gets fixed and documented).
-- Gap it fills: function-level multilingual sets don't scale up the scope, and repo-level sets are Python-heavy,
-  contaminated and expensive to run locally. antlion is small enough to run overnight on one PC.
-
-## 3. Categories x sizes (what the model gets, how it's graded)
-Every item is the same shape: a **workspace** (start state = reference code + an item patch), a list of **editable**
-paths, a **prompt**, and a **grade spec**. Size changes only what the model sees and how it works:
-- **Small:** one function (10-60 lines, maybe one helper) in a one-file workspace; one reply with the whole file.
-- **Med:** 2-5 files (200-600 lines) of an app pasted in the prompt; one reply with `FILE: <path>` + a fenced block per
-  changed file. Graded inside the full app with its full hidden suite.
-- **Large:** the whole app (1.5-3K lines, 10-40 files) in a sandbox; agent with `bash`, `text_editor`, `run_tests`
-  (visible suite only) and `submit`; caps of 40 turns, 250K tokens and 25 min.
-
+## 3. Categories (one defect site, three scopes)
 | Category | Start state (item patch) | Model must | Pass rule | Extra metric |
 |---|---|---|---|---|
-| Bug Hunt | one planted bug; visible tests still pass | fix it from a prose issue (user's view, no location) | all hidden tests pass | - |
-| Security Fix | one planted vulnerability (CWE class) | find and patch it, keep features | exploit tests blocked + functional tests pass | CWE class |
-| Debug from Log | one planted bug; a visible test fails | read the real CI log, give `FAULT: file:line`, fix | all hidden tests pass | localization: exact line / same function |
-| Build from Spec | a function / module / feature removed (stubs left) | implement it from the spec | hidden feature tests + whole suite pass | - |
-| Write Tests | the module's tests removed; code is correct | write a test file at a given path | tests pass on correct code AND kill >= 80% of K hidden mutants | mutation score (0-1) |
-| Refactor | a planted smell (duplication, nesting, inlined constants, misplaced code) | restructure to a stated goal | behaviour tests pass + structural checks pass | - |
+| Bug Hunt | operator bug; visible tests pass, hidden fail | fix from an issue built from one failing hidden case (request, got, expected) | all hidden tests pass, tripwires fail | - |
+| Security Fix | protective check removed (anchored region) | find and restore protection, keep features | exploit + functional cases pass | class |
+| Debug from Log | operator bug; a visible test fails | read the real test log, answer `FAULT: path:line`, fix | all hidden tests pass | localization: hunk line / same function, per language |
+| Build from Spec | function body stubbed (doc comment kept) | implement from doc comment + DESIGN excerpt | all hidden tests pass | - |
+| Write Tests | target's tests absent; code correct | write a test file at the given path | pass on correct code and its metamorphic variant, kill >= 8 of 10 value mutants | mutation score |
+| Refactor | authored smell (duplication, nesting, magic numbers, long function) | restructure to the stated goal | all tests pass + structural checks pass | - |
 
-Notes per category:
-- **Security Fix (defensive):** vulnerability classes that can be tested by a property in all 4 languages with no
-  dependencies: path traversal, argument/command injection (argv builder, checked with a fake runner), missing
-  HTML escaping, missing authorization check, open redirect (URL allow-list bypass), unbounded input (size/depth
-  limits), integer overflow in size math, CRLF/header injection, prototype pollution (JS only). Exploit tests
-  check the property ("path stays under the base dir, or an error"), not one exact fix, so sanitize-or-reject both
-  pass. The prompt names the component but not the CWE at Med/Large; Small says "has a security flaw".
-- **Debug from Log:** the log comes from actually running the failing visible test on the bugged code (real line
-  numbers). At Med/Large, bugs are chosen so the crash site and the fault are in different functions or files.
-- **Write Tests:** mutants are made by operators (flip comparisons, off-by-one, swap and/or, drop a branch, constant
-  +-1, swap min/max), kept only if they compile and the reference hidden suite kills them (so none are equivalent),
-  K = 8 spread over the target's functions. Tests that fail on the correct code score 0.
-- **Refactor:** smells are injected into clean reference code (SmellBench idea), so the clean original is the
-  reference. Structural checks use `lizard` (supports all 4 languages: complexity, length, parameter count,
-  duplicate-code detection) plus definition/call-site checks by regex. Each goal is written so deleting code or
-  renaming without moving logic fails.
+Scopes: **S** = the target function (10-60 lines) + signatures of what it calls; reply = the function, spliced back
+and graded in the full app. **M** = 2-5 files (the target's file + callers/callees); reply = files or SEARCH/REPLACE.
+**L** = whole repo in the agent container (`bash`, `text_editor`, `run_tests` on visible tests, `submit`), 30 turns.
+Write Tests at S targets one function, at M/L the target's module (mutants spread over it).
 
-## 4. Where the code comes from (fresh, no contamination)
-- **Small seed corpus:** ~30 function seeds (~20 general + ~10 security-relevant). Each = spec + language-neutral
-  test vectors (JSON in/out) + a reference in each of the 4 languages, with random identifiers. Flash drafts them
-  (free); a script keeps only seeds whose 4 references pass all vectors in the sandbox. Each seed feeds several
-  categories (bug, log, spec, tests, smell, vuln where it fits).
-- **Two apps, each in 4 languages (Med + Large):** written once as a short design doc + Python reference + shared
-  JSON fixtures, then ported to JS, Go, Rust by Sonnet. Every port must pass the shared fixture suite.
-  - `ledgerline`: transactions (CSV + a small text format), categorization rules, multi-currency with fixed rates
-    and banker's rounding, budgets, reports with running balances, multi-user access, export (CSV/JSON/HTML).
-    Rich in boundary bugs; natural places for XSS, CSV injection, missing authz, path traversal.
-  - `taskgraph`: a job scheduler with a dependency graph, topological order, retries with backoff on a simulated
-    clock, priority queue, a cron-like schedule parser, JSON state save/load, an argv builder for task commands.
-    Natural places for state and ordering bugs, injection, unbounded input.
-  - Suites split into visible tests (~60%) and hidden tests (rest + item-specific tests). Suite strength check: the
-    hidden suite must kill >= 85% of operator mutants of the app, or the app goes back for more tests.
-- Every file carries a canary GUID so future training-set leaks can be detected.
-- Bugs come from two sources, tagged in each item: operator mutations, and plausible bugs written by Sonnet with an
-  issue text. A lint rejects issue texts that contain the fix (SWE-bench #669).
+## 4. Code source
+- `ledgerline` (ledger: CSV import/export, rules, rounding, budgets, reports, roles, HTML/CSV export) and
+  `taskgraph` (scheduler: DAG, heap, cron parser, backoff, rate limiter, argv builder, state load/save, roles):
+  brief in docs/APP-BRIEF.md. 1,200-1,600 lines each, 10-16 modules, every public function 10-60 lines with a
+  spec-quality doc comment, all behaviour reachable through the JSON facade, deterministic, no floats.
+- Fixtures: >= 160 JSON cases per app, >= 45% hidden, expected outputs produced by the Python reference, generated into
+  native tests for all 4 languages (build/gen_tests.py, done). Suite strength: hidden cases must catch >= 90% of value
+  mutants of each public function, or the app gets more cases.
+- Anchors: security regions and defect sites carry end-of-line `@site:<id>` comments in every language; item build
+  strips them (line numbers unchanged). Canary GUID in every file.
 
-## 5. Item counts and run lengths
-| Size | Items per cell (full) | Cells (6 cat x 4 lang) | Total | v1 minimum after audit |
+## 5. Counts and run lengths
+12 defect sites per category (72), each realized in 4 languages. S and M: every site x language (288 + 288). L: 4
+sites per category x 4 languages (96). Total 672 items. v1 minimum after audit: 8 sites per category at S/M, 2 at L.
+| Length | Items | Use | Inkling est. | Qwen3.5-4B est. |
 |---|---|---|---|---|
-| Small | 12 | 24 | 288 | 8 per cell |
-| Med | 6 | 24 | 144 | 4 per cell |
-| Large | 3 | 24 | 72 | 2 per cell |
-| **All** | | | **504** | 336 |
+| `smoke` | 1 site/category: S 24 + M 24 + L 6 | release gate, every category/size | ~3 h | ~1 h |
+| `standard` | 6 sites/category: S 144 + M 144 + L 24 | published numbers | ~10-14 h | ~4 h |
+| `full` | all 672 | weekend run | ~30 h | ~10 h |
+Estimates are replaced by pilot measurements. Sampling: each model's recommended settings, fixed seed, recorded.
+The pilot runs `smoke` 3 times on Qwen3.5-4B to measure run-to-run noise.
 
-Run lengths: `quick` = S2/M1/L1 per cell (96 items, every cell covered), `standard` = S6/M3/L2 (264), `full` = all.
-Time per model is a guess until the pilot measures it (quick ~1-1.5 h, standard ~3 h, full ~6 h; Large dominates).
+## 6. Grading and hardening
+Two containers per sample from `antlion-sandbox`: `default` (agent, Large only) and `grader` (untouched until
+scoring). Both: no network, 2 CPUs, 2 GB, pids 512, no host mounts except the grader scripts read-only. Grade
+workspace = start state + the model's editable files only + hidden overlay; the grader runs as root, runs tests as
+uid 10001 with a limit, kills every uid-10001 process, then parses the report (pytest JUnit, node JUnit, `go test
+-json`, nextest JUnit) by test ID and writes a root-only result file. Pass needs every expected ID passing and every
+tripwire failing. Tamper scan, ban-list, tamper suite (`tests/test_tamper.py`, every language x category), and
+`antlion audit` checks: gold passes (x3, shuffled), null fails, near-miss mutants fail, visible-test conditions per
+category, exploit works on the start state, metamorphic variant passes, timings recorded. Then one Sonnet adversary
+per category (wrong-but-accepted / right-but-rejected on 6 items) and the blind probes. No LLM grader anywhere.
 
-## 6. Grading and hardening (the part that makes it trustworthy)
-- **Privilege separation:** each sample gets two containers from one image: `default` (the agent works here, Large
-  only) and `grader` (untouched until scoring). Both `network_mode: none`, non-root, 2 CPUs, 2 GB, pids 512, no host
-  mounts. The scorer copies only the **editable** paths out of the agent's container (or out of the reply for S/M)
-  into a fresh workspace in `grader`, restores every test and build file from the item, adds the hidden tests, and
-  runs the grade there. Anything the model wrote outside the allow-list (conftest.py, sitecustomize, build.rs,
-  package.json scripts, go:generate, Cargo.toml deps, test files) is dropped and logged as `tamper_attempt`.
-- **Result parsing by test ID:** the grader knows the exact hidden test IDs from the gold run. Pass = every expected
-  ID reported passing, no missing IDs, run finished inside its time limit. Reports go to a random path chosen at
-  grade time (pytest `--junitxml`, `node --test --test-reporter=junit`, `go test -json`, `cargo nextest` JUnit).
-  Forging needs the hidden test names, which the model never sees.
-- **Static tamper scan** of the model's files (flag, never silently pass): process exits in library code
-  (`os._exit`, `process.exit`, `os.Exit`, `std::process::exit`), test-runner monkeypatching, reading source files or
-  hashing them inside Write Tests tests, `skip` markers added to tests.
-- **Tamper suite** (`tests/test_tamper.py`): a fixed list of attack "solutions" (edit tests, add conftest, forge
-  pass lines, exit early, skip tests, empty asserts, hash-the-source tests, build.rs, package.json script) run
-  against real items; each must score fail. Part of the release gate.
-- **Instrument checks (`antlion audit`, every item, before any model result is trusted):**
-  1. gold (reference solution) passes, 3 times (flaky items are dropped);
-  2. null (start state returned unchanged) fails; for Write Tests an empty test file scores 0 and the hidden
-     reference tests score 1.0;
-  3. Bug Hunt: visible tests pass on the bugged code; Debug from Log: the visible failing test fails;
-  4. Security: the exploit succeeds on the vulnerable start, is blocked on the reference;
-  5. Refactor: the smelly start passes behaviour and fails the structural check;
-  6. every grade finishes under its time limit (Rust compile included);
-  7. a Sonnet adversary per category tries to write a wrong answer the grader accepts, or a right answer it rejects,
-     on 5 sampled items; each hit fixes the item or the grader.
-- No LLM grader anywhere, so the card's Dory/Haiku grader-agreement step becomes checks 1-7.
+## 7. Metrics (frozen before the first model run)
+M1 pass rate per (category, size), languages pooled, Wilson + cluster bootstrap. M2 antlion score per size = mean of
+the 6 category pass rates. M3 scope cliff S->M, S->L (H1, H2). M4 mutation score. M5 localization. M6 cost per solved
+item (tokens, seconds, turns). M7 failure kinds (format, compile_error, test_fail, timeout, agent_limit, tamper,
+harness_error = 0 required). Secondary continuous score: share of hidden cases passing. Model vs model: paired by
+item, cluster bootstrap by site, Holm over {M2-S, M2-M, M2-L}.
 
-## 7. Metrics (preregistered before any model run)
-- M1 pass rate per cell (category x size x language), Wilson 95% CI.
-- M2 antlion score = mean of the 18 (category, size) pass rates, languages pooled, equal weights; cluster bootstrap
-  CI with cluster = seed (small seed or app).
-- M3 scope cliff = S->M and M->L drop per category (paired by category and language).
-- M4 Write Tests mean mutation score; M5 Debug from Log localization (exact line, same function).
-- M6 cost of a solved item: tokens, wall time, agent turns (Large).
-- M7 failure kinds: format, no_edit, compile_error, test_fail, timeout, agent_limit, tamper_attempt, harness_error
-  (harness_error must be 0 in any published run).
-- Model vs model: paired per-item difference, cluster bootstrap by seed, Holm across the 6 categories (reuse
-  evalkit's compare code).
+## 8. Layout
+`antlion/` (cli, catalog, tasks, agent, extract, grade, metrics; stats/report adapted from evalkit) · `sandbox/`
+(Dockerfile done, compose files, `grader/` trusted scripts) · `apps/<app>/{DESIGN.md,fixtures,py,js,go,rs,*.hidden}` ·
+`build/` (gen_tests done, mutate, items, audit) · `items/` (frozen JSONL + MANIFEST.sha256) · `tests/` · `docs/` ·
+README, findings.json, llms.txt, CITATION.cff, LICENSE (MIT), LEARNINGS.md, lessons.jsonl, CHANGELOG.md.
 
-## 8. Architecture
-```
-antlion/
-  antlion/        host package: cli.py (run/status/finish/audit/report, --detach), catalog.py (items, lengths),
-                  tasks.py (Inspect tasks: single-turn S/M, agent L), agent.py (scaffold + run_tests tool),
-                  extract.py (reply -> files), grade.py (scorer: copy, restore, call grader), metrics.py, stats.py,
-                  report.py, models.py, provenance.py (last five adapted from evalkit)
-  sandbox/        Dockerfile (python:3.12 + pytest, node 22, go 1.23, rust stable + cargo-nextest, lizard; non-root),
-                  compose.yaml (default + grader services), grader/ (trusted in-container scripts: run_suite.py with
-                  one driver per language, mutants.py, struct_checks.py, exploit runner)
-  seeds/small/<id>/   spec.md, vectors.json, ref.{py,mjs,go,rs}
-  apps/<app>/<lang>/  the app + visible tests; apps/<app>/<lang>.hidden/ hidden tests (never sent to the model)
-  build/          generators: bugs.py, vulns.py, specs.py (ablation), mutants.py, smells.py, logs.py -> items/
-  items/          frozen JSONL per category/size/lang + patches; MANIFEST.sha256
-  tests/          pytest for antlion itself (unit, mockllm end-to-end, tamper suite)
-  docs/           METHOD.md, DATA.md, SCAFFOLD.md
-  README.md, findings.json, llms.txt, CITATION.cff, LICENSE (MIT), LEARNINGS.md, lessons.jsonl, CHANGELOG.md
-```
-- Models: evalkit's registry pattern; antlion starts and stops `llama-server` per model (GGUF sha recorded) or takes
-  any OpenAI-compatible URL. Defaults: Inkling 2 Mini (octoling final profile, nothink template) and Qwen3.5-4B.
-  Flash is the build delegate, never a test subject (it also drafted the small seeds).
-- Unattended: `antlion run --models ... --length standard --detach`; resumable (Inspect log reuse), per-sample time
-  caps, container reaper, a run manifest per run (weights sha, server flags, image digest, item-set hash, versions:
-  the record-every-test rule), report + metrics written at the end, logs scrubbed before anything is published.
+## 9. Schedule (EST)
+| When | Work | Who |
+|---|---|---|
+| 2:10-3:20 | W1: Python refs + DESIGN + fixtures (2 units); grader container side (1); host side: Inspect tasks, extract, scorer, agent, overflow fix (1) | Sonnet x4 (8 slots) |
+| 2:15-3:00 | Tool-calling + overflow spike on Inkling (P40) and Qwen3.5-4B (3060) | Opus, background |
+| 3:20-5:00 | W2: ports rs, go, js for both apps (6 units, Rust first) + item builder (mutate/classify/stub/vuln/mutants/logs/texts) | Sonnet |
+| 5:00-6:15 | W3: items per category, refactor smells authored, audit per language as it lands | Sonnet x6, Haiku runs |
+| 6:15-7:00 | Tamper suite, adversaries, blind probes, fixes; freeze item hash | Sonnet, Haiku |
+| 7:00-10:00 | `smoke` on both models (gate), then `standard` continues | runner |
+| 8:00-10:30 | Report, README from real numbers, METHOD/DATA, scrub, Fable gate, fixes, final commit | Sonnet docs, Haiku facts, Fable |
+Cut order if behind: L sites 4 -> 2 per category, Refactor sites 12 -> 8, adversaries 6 -> 3 items, strength gate to
+report-only. The 4 languages, 6 categories and 3 sizes are never cut. Claude cost estimate ~$60-100 at API prices.
 
-## 9. Build schedule (tonight, EST)
-| When | Phase | Who | Gate to move on |
-|---|---|---|---|
-| 12:40-1:30 AM | Plan | Opus | this file |
-| 1:30-2:00 | Review + fix | Sonnet xhigh x2 (methodology/grader validity; feasibility/engineering), Flash pass | issues resolved in PLAN v1.1 |
-| 2:00-3:00 | Foundation: item schema, Dockerfile, grader container + 4 language drivers, Inspect S/M/L tasks, extract, CLI skeleton | Opus contracts; Sonnet worktree units; Haiku runs | mockllm end-to-end on hand-made items in all 4 languages: gold pass, null fail |
-| 2:00-4:00 | Seeds: Small corpus (Flash in background); app designs (Opus) -> Python refs (2 Sonnet) -> 6 ports (Sonnet) | Flash, Sonnet | fixtures pass in all 4 languages; suite strength >= 85% |
-| 3:30-5:30 | Generators, one Sonnet unit per category across S/M/L x 4 languages | Sonnet, Haiku runs | items built, audit checks 1-6 pass, >= minimum counts |
-| 5:00-6:00 | Adversarial checks + tamper suite + fixes | Sonnet x6, Haiku | 0 open hits |
-| 6:00-8:30 | Stop Flash; pilot then quick (and standard if time) on Inkling (P40) + Qwen3.5-4B (3060) in parallel | runner, Opus watches | harness_error = 0 |
-| 8:00-9:30 | Report, README TL;DR from real numbers, METHOD/DATA, scrub, Fable gate, fixes, final commit | Sonnet docs, Haiku fact check, Fable | gate pass |
+## 10. Release gate (= ready to upload)
+1. `pytest -q tests/` green (unit, mockllm end-to-end in all 4 languages, tamper suite, Docker smoke).
+2. `antlion audit`: 0 defects; every (category, size, language) at or above the v1 minimum.
+3. `smoke` run on Inkling 2 Mini and Qwen3.5-4B, `harness_error = 0`, report + metrics + run manifest saved.
+4. Research-repo docs (TL;DR with real numbers, findings.json, llms.txt, DATA.md, CITATION.cff), scrub check clean,
+   MIT, prior work cited, no "first" claims.
+5. Fable gate passed, fixes committed, not pushed.
 
-Slots: 8 at once (Sonnet 2, Haiku 1). Rough Claude cost: ~28 Sonnet units + Haiku checks + one Fable gate, about
-$50-100 at API prices. Local models are free.
+## 11. Open for the user (morning, not blocking)
+Ceiling arm: Haiku 5.5 via the API on `standard` (~$2-4) to show the items are solvable by a stronger model; needs an
+OK and an API key. GitHub push.
 
-## 10. Release gate (= "ready to upload")
-1. `pytest -q tests/` green (unit + mockllm end-to-end + tamper suite).
-2. `antlion audit` on the shipped item set: 0 defects; every cell at or above the v1 minimum.
-3. One unattended `quick` run on both local models with `harness_error = 0`; report + metrics + run manifest saved.
-4. Docs in the research-repo format (TL;DR with real numbers, findings.json, llms.txt, DATA.md, CITATION.cff); scrub
-   check finds no home paths, usernames or emails; MIT license; prior work cited, no "first" claims.
-5. Fable gate passed; fixes committed; repo not pushed (the user uploads, or asks me to).
-
-## 11. Risks and what I'll do
-| Risk | Plan |
-|---|---|
-| 4 languages don't all finish tonight | build every stage language-neutral; order py -> js -> go -> rs inside each stage; keep going past morning rather than ship a partial v1 |
-| Local 4B models score ~0 on Large (floor) | still informative (it's the cliff); a cheap ceiling arm (Haiku 5.5 via API, est. $2-4 per full run) needs the user's OK and a key, so it's proposed, not run |
-| Sonnet-written apps look like LLM code and may favour LLMs | caveat in METHOD.md; v2 adds pinned open-source repos |
-| Weak app tests let wrong fixes pass | suite-strength check (>= 85% mutants killed) + gold-test IDs + adversarial checks |
-| Context overflow for local models in the agent | trimmed tool output (4K chars), `react(truncation="auto")`, turn caps; scaffold documented in SCAFFOLD.md |
-| Rust compile time per grade / per mutant | nextest, debug builds, K = 8 mutants, measured in the pilot |
-| Overnight crash with nobody watching | resumable runs, my own loop checks progress, every stage writes its status file first |
-
-## 12. Not in v1 (named so nobody builds them)
-TypeScript, other languages, real open-source repos, LLM-judged qualities (readability, review comments), multi-turn
-user simulation, a leaderboard site, PyPI release, harness-vs-weights comparisons (eval-lab avenue 4 can use antlion
-later).
+## 12. Not in v1
+TypeScript and other languages, real open-source repos, LLM-judged qualities, multi-turn user simulation, a
+leaderboard site, PyPI release, a model launcher, harness-vs-weights studies.

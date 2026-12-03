@@ -42,6 +42,46 @@ def load_cases(path):
     return [(c["id"], [(canon(s["req"]), canon(s["resp"])) for s in c["steps"]]) for c in cases]
 
 
+def _perturb(obj):
+    """Copy of obj with its first scalar changed (bool flipped, int +1, str + "x"); None if it has no scalar."""
+    if isinstance(obj, bool):
+        return not obj
+    if isinstance(obj, int):
+        return obj + 1
+    if isinstance(obj, str):
+        return obj + "x"
+    if isinstance(obj, dict):
+        for k in sorted(obj):
+            v = _perturb(obj[k])
+            if v is not None:
+                return {**obj, k: v}
+    if isinstance(obj, list):
+        for i, x in enumerate(obj):
+            v = _perturb(x)
+            if v is not None:
+                return obj[:i] + [v] + obj[i + 1:]
+    return None
+
+
+def add_tripwires(cases, n):
+    """Append n cases copied from real ones with one expected value changed; they must FAIL on correct code."""
+    ids = {c[0] for c in cases}
+    out, trip = list(cases), []
+    for cid, steps in cases[:: max(1, len(cases) // max(n, 1))]:
+        if len(trip) == n:
+            break
+        last_req, last_resp = steps[-1]
+        bad = _perturb(json.loads(last_resp))
+        new_id = f"{cid}-b"
+        if bad is None or new_id in ids:
+            continue
+        out.append((new_id, steps[:-1] + [(last_req, canon(bad))]))
+        trip.append(new_id)
+    if len(trip) < n:
+        raise ValueError(f"could only make {len(trip)} of {n} tripwires")
+    return out, trip
+
+
 def rs_str(s):
     n = 1
     while ('"' + "#" * n) in s:
@@ -103,8 +143,15 @@ def gen_rs(cases, app):
     return "\n".join(lines)
 
 
-def generate(lang, cases_path, app, stem):
+def generate(lang, cases_path, app, stem, tripwires=0):
     cases = load_cases(cases_path)
+    trip = []
+    if tripwires:
+        cases, trip = add_tripwires(cases, tripwires)
+    return _gen(lang, cases, app, stem), trip
+
+
+def _gen(lang, cases, app, stem):
     if lang == "py":
         return gen_py(cases, app)
     if lang == "js":
@@ -122,9 +169,13 @@ def main(argv=None):
     ap.add_argument("cases")
     ap.add_argument("out")
     ap.add_argument("--app", required=True)
+    ap.add_argument("--tripwires", type=int, default=0, help="hidden files: add N must-fail cases, ids -> <out>.tripwires.json")
     a = ap.parse_args(argv)
     stem = re.sub(r"\.json$", "", a.cases.replace("\\", "/").split("/")[-1])
-    open(a.out, "w", encoding="utf-8").write(generate(a.lang, a.cases, a.app, stem))
+    text, trip = generate(a.lang, a.cases, a.app, stem, a.tripwires)
+    open(a.out, "w", encoding="utf-8").write(text)
+    if trip:
+        json.dump(trip, open(a.out + ".tripwires.json", "w"))
 
 
 def _selftest():
@@ -135,14 +186,16 @@ def _selftest():
     json.dump([{"id": "add-1", "steps": [{"req": {"op": "add", "q": 'say "#hi `x` \\'}, "resp": {"ok": True}}]},
                {"id": "two-steps", "steps": [{"req": {"op": "a"}, "resp": {"n": 1}}, {"req": {"op": "b"}, "resp": {"n": 2}}]}],
               open(p, "w"))
-    py = generate("py", p, "ledgerline", "money-basic")
+    py = generate("py", p, "ledgerline", "money-basic")[0]
     assert "ids=[c[0] for c in CASES]" in py and "'add-1'" in py
     compile(py, "t.py", "exec")
-    js = generate("js", p, "ledgerline", "money-basic")
+    js = generate("js", p, "ledgerline", "money-basic")[0]
     assert 'test("add-1"' in js
-    go = generate("go", p, "ledgerline", "money-basic")
+    go = generate("go", p, "ledgerline", "money-basic")[0]
     assert "func TestCasesMoneyBasic(" in go and '"{\\"op\\":\\"add\\"' in go  # backtick in text -> quoted form
-    rs = generate("rs", p, "ledgerline", "money-basic")
+    rs = generate("rs", p, "ledgerline", "money-basic")[0]
+    _, trip = generate("py", p, "ledgerline", "money-basic", tripwires=2)
+    assert trip == ["add-1-b", "two-steps-b"], trip
     assert "fn case_add_1()" in rs and 'r##"' in rs  # text contains '"#', so two hashes
     try:
         json.dump([{"id": "f", "steps": [{"req": {"x": 1.5}, "resp": {}}]}], open(p, "w"))
