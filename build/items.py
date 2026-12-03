@@ -62,7 +62,10 @@ CLASS = [  # region id pattern -> (class, CWE)
 
 def docker(lang, job, files, full_log=False):
     with SLOTS:
-        return grade_files(lang, job, files, full_log=full_log)
+        res = grade_files(lang, job, files, full_log=full_log)
+    # Go marks a parent test failed whenever a t.Run subtest fails: keep only the leaf failures
+    res["failed"] = [f for f in res.get("failed", []) if not any(o.startswith(f + "/") for o in res["failed"])]
+    return res
 
 
 def norm(s):

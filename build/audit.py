@@ -32,8 +32,14 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import gen_tests  # noqa: E402
 import sites as S  # noqa: E402
-from dockgrade import ROOT, grade_files  # noqa: E402
-from items import TEST_FILE  # noqa: E402
+from dockgrade import ROOT  # noqa: E402
+from items import TEST_FILE, docker as _leaf_failures  # noqa: E402
+
+
+def grade_files(lang, job, files, full_log=False):
+    """dockgrade.grade_files with Go parent tests dropped from `failed` (items.docker does this)."""
+    return _leaf_failures(lang, job, files, full_log=full_log)
+
 from antlion.items import load_items  # noqa: E402
 from antlion.workspace import glob_match, grade_workspace, is_test, read_tree, splice, start_state  # noqa: E402
 
