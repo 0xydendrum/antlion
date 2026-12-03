@@ -1,0 +1,9 @@
+[
+{"id":"date-info-basic","steps":[{"req":{"date":"2026-03-15","op":"date_info"},"resp":{"date":"2026-03-15","days_in_month":31,"leap":false,"month":"2026-03","ok":true,"ordinal":20527,"weekday":6}},{"req":{"date":"1970-01-01","op":"date_info"},"resp":{"date":"1970-01-01","days_in_month":31,"leap":false,"month":"1970-01","ok":true,"ordinal":0,"weekday":3}}]},
+{"id":"date-info-leap-day","steps":[{"req":{"date":"2024-02-29","op":"date_info"},"resp":{"date":"2024-02-29","days_in_month":29,"leap":true,"month":"2024-02","ok":true,"ordinal":19782,"weekday":3}}]},
+{"id":"date-bad-feb-29","steps":[{"req":{"date":"2026-02-29","op":"date_info"},"resp":{"error":{"kind":"bad_date"}}}]},
+{"id":"date-add-days","steps":[{"req":{"date":"2026-01-30","days":30,"op":"date_add"},"resp":{"date":"2026-03-01","ok":true}},{"req":{"date":"2026-03-01","days":-1,"op":"date_add"},"resp":{"date":"2026-02-28","ok":true}}]},
+{"id":"date-add-months-clamp","steps":[{"req":{"date":"2026-01-31","months":1,"op":"date_add"},"resp":{"date":"2026-02-28","ok":true}}]},
+{"id":"date-diff-basic","steps":[{"req":{"from":"2026-01-01","op":"date_diff","to":"2026-03-01"},"resp":{"days":59,"ok":true}}]},
+{"id":"date-bounds","steps":[{"req":{"date":"1900-01-01","op":"date_info"},"resp":{"date":"1900-01-01","days_in_month":31,"leap":false,"month":"1900-01","ok":true,"ordinal":-25567,"weekday":0}},{"req":{"date":"2999-12-31","op":"date_info"},"resp":{"date":"2999-12-31","days_in_month":31,"leap":false,"month":"2999-12","ok":true,"ordinal":376199,"weekday":1}}]}
+]

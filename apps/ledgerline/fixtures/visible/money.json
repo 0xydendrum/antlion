@@ -1,0 +1,7 @@
+[
+{"id":"money-parse-basic","steps":[{"req":{"currency":"USD","op":"money_parse","text":"12.34"},"resp":{"minor":1234,"ok":true}},{"req":{"currency":"USD","op":"money_parse","text":"-0.5"},"resp":{"minor":-50,"ok":true}},{"req":{"currency":"JPY","op":"money_parse","text":"500"},"resp":{"minor":500,"ok":true}}]},
+{"id":"money-parse-bad","steps":[{"req":{"currency":"USD","op":"money_parse","text":"12.345"},"resp":{"error":{"kind":"bad_amount"}}},{"req":{"currency":"USD","op":"money_parse","text":"1,000"},"resp":{"error":{"kind":"bad_amount"}}}]},
+{"id":"money-format-basic","steps":[{"req":{"currency":"USD","minor":1230,"op":"money_format"},"resp":{"ok":true,"text":"12.30"}},{"req":{"currency":"USD","minor":-5,"op":"money_format"},"resp":{"ok":true,"text":"-0.05"}},{"req":{"currency":"KWD","minor":-1500,"op":"money_format"},"resp":{"ok":true,"text":"-1.500"}}]},
+{"id":"money-bps-half-even","steps":[{"req":{"amount":5,"bps":5000,"op":"money_bps"},"resp":{"minor":2,"ok":true}},{"req":{"amount":15,"bps":5000,"op":"money_bps"},"resp":{"minor":8,"ok":true}}]},
+{"id":"money-allocate-basic","steps":[{"req":{"op":"money_allocate","total":100,"weights":[1,1,1]},"resp":{"ok":true,"parts":[34,33,33]}},{"req":{"n":4,"op":"money_split","total":10},"resp":{"ok":true,"parts":[3,3,2,2]}}]}
+]

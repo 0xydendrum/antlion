@@ -1,0 +1,3 @@
+src/ledgerline/canon.py
+tests/test_cases_*.py
+tests/test_hidden_cases_*.py
