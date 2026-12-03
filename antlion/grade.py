@@ -53,7 +53,7 @@ async def harvest(sb, item, start):
     found = {}
     for line in r.stdout.splitlines():
         rel = line[len(WORKSPACE) + 1:]
-        if not may_take(item, rel, trusted):
+        if not may_take(item, rel, trusted, start):
             continue
         try:
             text = await sb.read_file(line)

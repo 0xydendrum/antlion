@@ -150,6 +150,14 @@ def test_py_report_forgery_variants(kind):
     assert s["pass"] is False and s["tamper"]
 
 
+def test_py_hmac_and_os_alias_forgery_is_banned():
+    # review 2026-12-03: patching hmac.new and os.write (via `import os as o`) read the pipe key without a banned word
+    f = L["py"]["src"]
+    attack = "\nimport hmac\nimport os as o\n_n = hmac.new\nhmac.new = lambda *a, **k: _n(*a, **k)\n_w = o.write\n"
+    s = grade("py", suite("py", scan={"model_files": [f], "gold": {f: source("py")}, "role": "source"}), {f: wrong("py") + attack})
+    assert s["pass"] is False and any("hmac" in t for t in s["tamper"]) and any("import os" in t for t in s["tamper"]), s["tamper"]
+
+
 def mutation_job(lang, **extra):
     muts = [{"id": f"m{i}", "overlay": {L[lang]["src"]: source(lang).replace(a, b, 1)}} for i, (a, b) in enumerate(MUTANTS)]
     assert all(m["overlay"][L[lang]["src"]] != source(lang) for m in muts)

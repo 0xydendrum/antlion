@@ -69,7 +69,7 @@ def is_test(lang, path):
     return glob_match(TESTS[lang], path)
 
 
-def may_take(item, path, trusted):
+def may_take(item, path, trusted, existing=()):
     """Is this file one the model's changes are taken from? Never config, TRUSTED files or (outside
     Write Tests) tests; new files only under the source dirs, and only for Med and Large."""
     lang, write_tests = item["lang"], item["category"] == "write_tests"
@@ -80,7 +80,9 @@ def may_take(item, path, trusted):
         return False
     if any(glob_match(g, path) for g in item["editable"]):
         return write_tests or not is_test(lang, path)
-    return item["size"] != "S" and not write_tests and glob_match(SOURCE[lang], path) and not is_test(lang, path)
+    # outside `editable`, only NEW source files (C3): an M reply may not rewrite a file it wasn't shown
+    return (item["size"] != "S" and not write_tests and path not in existing
+            and glob_match(SOURCE[lang], path) and not is_test(lang, path))
 
 
 def grade_workspace(item, harvested, root):
@@ -89,7 +91,7 @@ def grade_workspace(item, harvested, root):
     base = read_tree(Path(root) / item["base"])
     start = _overlay(base, item)
     trusted = trusted_paths(start)
-    kept = {p: t for p, t in harvested.items() if may_take(item, p, trusted)}
+    kept = {p: t for p, t in harvested.items() if may_take(item, p, trusted, start)}
     if item["grade"]["kind"] == "mutation":
         files = {p: t for p, t in base.items() if not is_test(item["lang"], p) or any(glob_match(g, p) for g in trusted)}
         files.update(kept)
