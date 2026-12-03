@@ -1,0 +1,23 @@
+# Large items: `default` is the agent (uid 10001, no grader scripts); `grader` stays idle until scoring.
+services:
+  default:
+    image: antlion-sandbox:0.1
+    user: "10001"
+    working_dir: /workspace
+    network_mode: none
+    cpus: 2
+    mem_limit: 2g
+    pids_limit: 512
+    init: true
+    command: ["tail", "-f", "/dev/null"]
+  grader:
+    image: antlion-sandbox:0.1
+    user: root
+    network_mode: none
+    cpus: 2
+    mem_limit: 2g
+    pids_limit: 512
+    init: true
+    volumes:
+      - ./grader:/opt/antlion/grader:ro
+    command: ["tail", "-f", "/dev/null"]

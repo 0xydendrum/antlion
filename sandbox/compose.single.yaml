@@ -1,0 +1,13 @@
+# One container: the grader. Used for items with no agent (Small, Medium).
+services:
+  default:
+    image: antlion-sandbox:0.1
+    user: root
+    network_mode: none
+    cpus: 2
+    mem_limit: 2g
+    pids_limit: 512
+    init: true
+    volumes:
+      - ./grader:/opt/antlion/grader:ro
+    command: ["tail", "-f", "/dev/null"]
