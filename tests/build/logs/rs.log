@@ -1,0 +1,36 @@
+   Compiling ledgerline v0.1.0 (/workspace)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+────────────
+ Nextest run ID bfa784a3-e4ff-48d3-8f5f-3a6d886a5d9e with nextest profile: default
+    Starting 2 tests across 2 binaries
+        PASS [   0.003s] (1/2) ledgerline::cases case_c_one
+        FAIL [   0.003s] (2/2) ledgerline::cases case_c_two
+  output ───
+
+    running 1 test
+
+    thread 'case_c_two' (170) panicked at tests/cases.rs:7:9:
+    assertion `left == right` failed: request {"op":"bad","t":"x\"y é"}
+      left: "{\"ok\":false,\"q\":\"x\\\"y\"}"
+     right: "{\"n\":1,\"ok\":true}"
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+    test case_c_two ... FAILED
+
+    failures:
+
+    failures:
+        case_c_two
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+{"type":"suite","event":"started","test_count":2}
+{"type":"test","event":"started","name":"ledgerline::cases$case_c_two"}
+{"type":"test","event":"started","name":"ledgerline::cases$case_c_one"}
+{"type":"test","event":"ok","name":"ledgerline::cases$case_c_one","exec_time":0.002991802}
+{"type":"test","event":"failed","name":"ledgerline::cases$case_c_two","exec_time":0.002856735,"stdout":"\nthread 'case_c_two' (170) panicked at tests/cases.rs:7:9:\nassertion `left == right` failed: request {\"op\":\"bad\",\"t\":\"x\\\"y é\"}\n  left: \"{\\\"ok\\\":false,\\\"q\\\":\\\"x\\\\\\\"y\\\"}\"\n right: \"{\\\"n\\\":1,\\\"ok\\\":true}\"\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"}
+{"type":"suite","event":"failed","passed":1,"failed":1,"ignored":0,"measured":0,"filtered_out":0,"exec_time":0.005848537}
+────────────
+     Summary [   0.003s] 2 tests run: 1 passed, 1 failed, 0 skipped
+        FAIL [   0.003s] (2/2) ledgerline::cases case_c_two
+error: test run failed

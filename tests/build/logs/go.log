@@ -1,0 +1,11 @@
+=== RUN   TestCasesCases
+=== RUN   TestCasesCases/c-one
+--- PASS: TestCasesCases/c-one (0.00s)
+=== RUN   TestCasesCases/c-two
+    cases_test.go:20: request {"op":"bad","t":"x\"y é"}
+         got: {"ok":false,"q":"x\"y"}
+        want: {"n":1,"ok":true}
+--- FAIL: TestCasesCases/c-two (0.00s)
+--- FAIL: TestCasesCases (0.00s)
+FAIL
+FAIL	antlion.local/ledgerline	0.001s

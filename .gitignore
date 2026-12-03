@@ -1,8 +1,8 @@
 __pycache__/
 *.pyc
 .venv/
-logs/
-runs/
+/logs/
+/runs/
 target/
 node_modules/
 .claude/

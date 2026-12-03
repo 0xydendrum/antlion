@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="c-one" time="0.000471" classname="test"/>
+	<testcase name="c-two" time="0.000529" classname="test" failure="Expected values to be strictly equal:+ actual - expected+ '{&amp;quot;ok&amp;quot;:false,&amp;quot;q&amp;quot;:&amp;quot;x&amp;quot;y&amp;quot;}'- '{&amp;quot;n&amp;quot;:1,&amp;quot;ok&amp;quot;:true}'     ^">
+		<failure type="testCodeFailure" message="Expected values to be strictly equal:+ actual - expected+ '{&amp;quot;ok&amp;quot;:false,&amp;quot;q&amp;quot;:&amp;quot;x&amp;quot;y&amp;quot;}'- '{&amp;quot;n&amp;quot;:1,&amp;quot;ok&amp;quot;:true}'     ^">
+[Error [ERR_TEST_FAILURE]: Expected values to be strictly equal:
++ actual - expected
+
++ '{"ok":false,"q":"x"y"}'
+- '{"n":1,"ok":true}'
+     ^
+] {
+  code: 'ERR_TEST_FAILURE',
+  failureType: 'testCodeFailure',
+  cause: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"ok":false,"q":"x"y"}'
+  - '{"n":1,"ok":true}'
+       ^
+  
+      at TestContext.&lt;anonymous> (file:///workspace/test/cases.test.mjs:12:141)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1047:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+      at Test.postRun (node:internal/test_runner/test:1173:19)
+      at Test.run (node:internal/test_runner/test:1101:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"ok":false,"q":"x"y"}',
+    expected: '{"n":1,"ok":true}',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+}
+		</failure>
+	</testcase>
+	<!-- tests 2 -->
+	<!-- suites 0 -->
+	<!-- pass 1 -->
+	<!-- fail 1 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 33.399073 -->
+</testsuites>
