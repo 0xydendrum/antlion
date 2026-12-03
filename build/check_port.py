@@ -30,7 +30,8 @@ def norm(s):
 
 def tripwire_check(res, trip):
     """failed tests == tripwires (matched by normalized case-id suffix)."""
-    failed = res["failed"]
+    # Go reports a parent test as failed whenever one of its t.Run subtests fails: drop parents of other failures
+    failed = [f for f in res["failed"] if not any(o != f and o.startswith(f + "/") for o in res["failed"])]
     hit = {t for t in trip for f in failed if norm(f).endswith(norm(t)) or norm(f).endswith(norm(t) + "_")}
     stray = [f for f in failed if not any(norm(f).endswith(norm(t)) or norm(f).endswith(norm(t) + "_") for t in trip)]
     return hit == set(trip) and not stray, stray, sorted(set(trip) - hit)

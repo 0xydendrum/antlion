@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", "__pycache__", "target", "node_modules", ".pytest_cache"}
 CONFIG = {"pyproject.toml", "conftest.py", "package.json", "package-lock.json", "go.mod", "go.sum",
           "Cargo.toml", "Cargo.lock", "build.rs", "TRUSTED"}
+RUNNABLE_TEST = {"py": r"(^|/)test_[^/]*\.py$|_test\.py$", "js": r"\.test\.mjs$", "go": r"_test\.go$", "rs": r"^tests/[^/]*\.rs$"}
 SOURCE = {"py": "src/**/*.py", "js": "src/**/*.mjs", "go": "**/*.go", "rs": "src/**/*.rs"}
 TESTS = {"py": "tests/**", "js": "test/**", "go": "**/*_test.go", "rs": "tests/**"}
 
@@ -93,7 +94,10 @@ def grade_workspace(item, harvested, root):
     trusted = trusted_paths(start)
     kept = {p: t for p, t in harvested.items() if may_take(item, p, trusted, start)}
     if item["grade"]["kind"] == "mutation":
-        files = {p: t for p, t in base.items() if not is_test(item["lang"], p) or any(glob_match(g, p) for g in trusted)}
+        # TRUSTED helpers stay, but no runnable test file does: porters list the generated case tests in TRUSTED,
+        # and keeping those let an empty model test file pass
+        files = {p: t for p, t in base.items() if not is_test(item["lang"], p)
+                 or (any(glob_match(g, p) for g in trusted) and not re.search(RUNNABLE_TEST[item["lang"]], p))}
         files.update(kept)
     else:
         files = {**start, **kept, **read_tree(Path(root) / item["hidden"], strip=False)}

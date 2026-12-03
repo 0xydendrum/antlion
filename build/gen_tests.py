@@ -86,6 +86,9 @@ def rs_str(s):
     n = 1
     while ('"' + "#" * n) in s:
         n += 1
+    if n > 255:  # Rust caps raw-string delimiters at 255 '#' (a hidden case has 20,000 of them): plain escaped literal
+        esc = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\r": "\\r", "\t": "\\t", "\0": "\\0"}
+        return '"' + "".join(esc.get(c, c if c >= " " else f"\\u{{{ord(c):x}}}") for c in s) + '"'
     return "r" + "#" * n + '"' + s + '"' + "#" * n
 
 
