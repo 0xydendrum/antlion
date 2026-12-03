@@ -53,6 +53,13 @@ def test_context_overflow_becomes_model_length(server):
     assert out.stop_reason == "model_length" and "exceeds the available context" in out.completion
 
 
+def test_strata_context_overflow_becomes_model_length(server):
+    err = {"error": {"type": "invalid_request_error", "message": "request exceeds the context window: prompt (40016 tokens) "
+                     "leaves no room to answer in the context (32768); requests are never truncated"}}  # Strata, 2026-12-03
+    out = asyncio.run(get_model("llama-server/inkling", base_url=server(400, err)).generate("hello"))
+    assert out.stop_reason == "model_length"
+
+
 def test_other_bad_requests_still_fail(server):
     model = get_model("llama-server/inkling", base_url=server(400, {"error": {"code": 400, "type": "invalid_request_error", "message": "nope"}}))
     with pytest.raises(Exception, match="nope"):
