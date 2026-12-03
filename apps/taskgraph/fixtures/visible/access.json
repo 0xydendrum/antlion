@@ -1,0 +1,278 @@
+[
+{
+"id": "root-adds-user",
+"steps": [
+{
+"req": {
+"name": "zed",
+"op": "add_user",
+"role": "viewer",
+"user": "root"
+},
+"resp": {
+"role": "viewer",
+"user": "zed"
+}
+},
+{
+"req": {
+"op": "list_users",
+"user": "zed"
+},
+"resp": {
+"users": [
+{
+"name": "root",
+"role": "admin"
+},
+{
+"name": "zed",
+"role": "viewer"
+}
+]
+}
+}
+]
+},
+{
+"id": "viewer-cannot-define",
+"steps": [
+{
+"req": {
+"name": "alice",
+"op": "add_user",
+"role": "operator",
+"user": "root"
+},
+"resp": {
+"role": "operator",
+"user": "alice"
+}
+},
+{
+"req": {
+"name": "bob",
+"op": "add_user",
+"role": "operator",
+"user": "root"
+},
+"resp": {
+"role": "operator",
+"user": "bob"
+}
+},
+{
+"req": {
+"name": "carol",
+"op": "add_user",
+"role": "viewer",
+"user": "root"
+},
+"resp": {
+"role": "viewer",
+"user": "carol"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "x"
+},
+"user": "carol"
+},
+"resp": {
+"error": {
+"kind": "forbidden"
+}
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "x"
+},
+"user": "alice"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "x",
+"owner": "alice",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+}
+]
+},
+{
+"id": "duplicate-user",
+"steps": [
+{
+"req": {
+"name": "root",
+"op": "add_user",
+"role": "admin",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "duplicate_user"
+}
+}
+}
+]
+},
+{
+"id": "unknown-user",
+"steps": [
+{
+"req": {
+"op": "status",
+"user": "ghost"
+},
+"resp": {
+"error": {
+"kind": "forbidden"
+}
+}
+}
+]
+},
+{
+"id": "operator-cancel-own",
+"steps": [
+{
+"req": {
+"name": "alice",
+"op": "add_user",
+"role": "operator",
+"user": "root"
+},
+"resp": {
+"role": "operator",
+"user": "alice"
+}
+},
+{
+"req": {
+"name": "bob",
+"op": "add_user",
+"role": "operator",
+"user": "root"
+},
+"resp": {
+"role": "operator",
+"user": "bob"
+}
+},
+{
+"req": {
+"name": "carol",
+"op": "add_user",
+"role": "viewer",
+"user": "root"
+},
+"resp": {
+"role": "viewer",
+"user": "carol"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "x"
+},
+"user": "alice"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "x",
+"owner": "alice",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"id": "x",
+"op": "cancel",
+"user": "alice"
+},
+"resp": {
+"skipped": [],
+"status": "canceled"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "y"
+},
+"user": "alice"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "y",
+"owner": "alice",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"id": "y",
+"op": "cancel",
+"user": "bob"
+},
+"resp": {
+"error": {
+"kind": "forbidden"
+}
+}
+}
+]
+}
+]

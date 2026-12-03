@@ -1,0 +1,407 @@
+[
+{
+"id": "roundtrip",
+"steps": [
+{
+"req": {
+"name": "alice",
+"op": "add_user",
+"role": "operator",
+"user": "root"
+},
+"resp": {
+"role": "operator",
+"user": "alice"
+}
+},
+{
+"req": {
+"name": "bob",
+"op": "add_user",
+"role": "operator",
+"user": "root"
+},
+"resp": {
+"role": "operator",
+"user": "bob"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"backoff_base": 3,
+"command": "build {env}",
+"id": "a",
+"params": {
+"env": "prod"
+},
+"retries": 2
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"build",
+"prod"
+],
+"attempts": 0,
+"backoff_base": 3,
+"backoff_cap": 60,
+"command": "build {env}",
+"deps": [],
+"finished_at": null,
+"id": "a",
+"owner": "root",
+"params": {
+"env": "prod"
+},
+"priority": 50,
+"ready_at": 0,
+"retries": 2,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"deps": [
+"a"
+],
+"id": "b"
+},
+"user": "alice"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [
+"a"
+],
+"finished_at": null,
+"id": "b",
+"owner": "alice",
+"params": {},
+"priority": 50,
+"ready_at": null,
+"retries": 0,
+"started_at": null,
+"status": "waiting"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "c",
+"priority": 70
+},
+"user": "bob"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "c",
+"owner": "bob",
+"params": {},
+"priority": 70,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"c",
+"a"
+],
+"tokens": 8
+}
+},
+{
+"req": {
+"op": "save_state",
+"path": "s.json",
+"user": "root"
+},
+"resp": {
+"bytes": 960,
+"path": "/state/s.json"
+}
+},
+{
+"req": {
+"minutes": 10,
+"op": "advance",
+"user": "root"
+},
+"resp": {
+"clock": 10,
+"fired": []
+}
+},
+{
+"req": {
+"id": "a",
+"ok": false,
+"op": "finish",
+"user": "root"
+},
+"resp": {
+"attempts": 1,
+"retry_at": 13,
+"skipped": [],
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "load_state",
+"path": "s.json",
+"user": "root"
+},
+"resp": {
+"clock": 0,
+"tasks": 3
+}
+},
+{
+"req": {
+"op": "list_tasks",
+"status": "running",
+"user": "root"
+},
+"resp": {
+"tasks": [
+{
+"argv": [
+"build",
+"prod"
+],
+"attempts": 0,
+"backoff_base": 3,
+"backoff_cap": 60,
+"command": "build {env}",
+"deps": [],
+"finished_at": null,
+"id": "a",
+"owner": "root",
+"params": {
+"env": "prod"
+},
+"priority": 50,
+"ready_at": 0,
+"retries": 2,
+"started_at": 0,
+"status": "running"
+},
+{
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "c",
+"owner": "bob",
+"params": {},
+"priority": 70,
+"ready_at": 0,
+"retries": 0,
+"started_at": 0,
+"status": "running"
+}
+]
+}
+},
+{
+"req": {
+"op": "status",
+"user": "root"
+},
+"resp": {
+"clock": 0,
+"counts": {
+"canceled": 0,
+"done": 0,
+"failed": 0,
+"ready": 0,
+"running": 2,
+"skipped": 0,
+"waiting": 1
+},
+"running": 2,
+"slots": 2,
+"tokens": 8
+}
+}
+]
+},
+{
+"id": "load-missing",
+"steps": [
+{
+"req": {
+"op": "load_state",
+"path": "nope",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "not_found"
+}
+}
+}
+]
+},
+{
+"id": "load-bad-json",
+"steps": [
+{
+"req": {
+"op": "put_file",
+"path": "s",
+"text": "{not json",
+"user": "root"
+},
+"resp": {
+"path": "/state/s"
+}
+},
+{
+"req": {
+"op": "load_state",
+"path": "s",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "bad_state"
+}
+}
+}
+]
+},
+{
+"id": "save-forbidden",
+"steps": [
+{
+"req": {
+"name": "alice",
+"op": "add_user",
+"role": "operator",
+"user": "root"
+},
+"resp": {
+"role": "operator",
+"user": "alice"
+}
+},
+{
+"req": {
+"name": "bob",
+"op": "add_user",
+"role": "operator",
+"user": "root"
+},
+"resp": {
+"role": "operator",
+"user": "bob"
+}
+},
+{
+"req": {
+"op": "save_state",
+"path": "s",
+"user": "alice"
+},
+"resp": {
+"error": {
+"kind": "forbidden"
+}
+}
+}
+]
+},
+{
+"id": "load-too-large",
+"steps": [
+{
+"req": {
+"op": "put_file",
+"path": "s",
+"text": "{\"bucket\":{\"capacity\":10,\"period\":1,\"refill\":1,\"stamp\":0,\"tokens\":10},\"clock\":0,\"log\":[\"t=0 INFO a added by root\",\"t=0 INFO b added by alice\",\"t=0 INFO c added by bob\"],\"meta\":{\"pad\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"},\"schedules\":[],\"slots\":2,\"tasks\":[{\"attempts\":0,\"backoff_base\":1,\"backoff_cap\":60,\"command\":\"run\",\"deps\":[],\"finished_at\":null,\"id\":\"a\",\"owner\":\"root\",\"params\":{},\"priority\":50,\"ready_at\":0,\"retries\":0,\"started_at\":null,\"status\":\"ready\"},{\"attempts\":0,\"backoff_base\":1,\"backoff_cap\":60,\"command\":\"run\",\"deps\":[\"a\"],\"finished_at\":null,\"id\":\"b\",\"owner\":\"alice\",\"params\":{},\"priority\":50,\"ready_at\":null,\"retries\":0,\"started_at\":null,\"status\":\"waiting\"},{\"attempts\":0,\"backoff_base\":1,\"backoff_cap\":60,\"command\":\"run\",\"deps\":[],\"finished_at\":null,\"id\":\"c\",\"owner\":\"bob\",\"params\":{},\"priority\":70,\"ready_at\":0,\"retries\":0,\"started_at\":null,\"status\":\"ready\"}],\"users\":{\"alice\":\"operator\",\"bob\":\"operator\",\"root\":\"admin\"},\"v\":1}",
+"user": "root"
+},
+"resp": {
+"path": "/state/s"
+}
+},
+{
+"req": {
+"op": "load_state",
+"path": "s",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "state_too_large"
+}
+}
+}
+]
+},
+{
+"id": "load-too-deep",
+"steps": [
+{
+"req": {
+"op": "put_file",
+"path": "s",
+"text": "{\"bucket\":{\"capacity\":10,\"period\":1,\"refill\":1,\"stamp\":0,\"tokens\":10},\"clock\":0,\"log\":[\"t=0 INFO a added by root\",\"t=0 INFO b added by alice\",\"t=0 INFO c added by bob\"],\"meta\":[[[[[[\"x\"]]]]]],\"schedules\":[],\"slots\":2,\"tasks\":[{\"attempts\":0,\"backoff_base\":1,\"backoff_cap\":60,\"command\":\"run\",\"deps\":[],\"finished_at\":null,\"id\":\"a\",\"owner\":\"root\",\"params\":{},\"priority\":50,\"ready_at\":0,\"retries\":0,\"started_at\":null,\"status\":\"ready\"},{\"attempts\":0,\"backoff_base\":1,\"backoff_cap\":60,\"command\":\"run\",\"deps\":[\"a\"],\"finished_at\":null,\"id\":\"b\",\"owner\":\"alice\",\"params\":{},\"priority\":50,\"ready_at\":null,\"retries\":0,\"started_at\":null,\"status\":\"waiting\"},{\"attempts\":0,\"backoff_base\":1,\"backoff_cap\":60,\"command\":\"run\",\"deps\":[],\"finished_at\":null,\"id\":\"c\",\"owner\":\"bob\",\"params\":{},\"priority\":70,\"ready_at\":0,\"retries\":0,\"started_at\":null,\"status\":\"ready\"}],\"users\":{\"alice\":\"operator\",\"bob\":\"operator\",\"root\":\"admin\"},\"v\":1}",
+"user": "root"
+},
+"resp": {
+"path": "/state/s"
+}
+},
+{
+"req": {
+"op": "load_state",
+"path": "s",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "state_too_deep"
+}
+}
+}
+]
+}
+]

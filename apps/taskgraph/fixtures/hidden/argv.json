@@ -1,0 +1,1521 @@
+[
+{
+"id": "sec-argv-chars-1",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-2",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a;rm"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-3",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a|b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-4",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a&&b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-5",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "$(id)"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-6",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "`id`"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-7",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a\nb"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-8",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a\"b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-9",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a'b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-10",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a\\b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-11",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "*"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-12",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "<x"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-13",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a>b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-14",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a\tb"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-15",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "café"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-16",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "(a)"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-17",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a\rb"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-18",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a\u0000b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-19",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a#b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-20",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "~root"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-21",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a!b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-chars-22",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "{x}"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-1",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "-"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-2",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "--"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-3",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "-x"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-4",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "--force"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-5",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "-rf"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-6",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "--tag=x"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-7",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "-1"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-8",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "-a-b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-9",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "--help"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-10",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "-="
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-11",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "-@x"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "sec-argv-dash-12",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "-/etc"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "pos-argv-1",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a-b"
+}
+},
+"resp": {
+"argv": [
+"run",
+"a-b"
+]
+}
+}
+]
+},
+{
+"id": "pos-argv-2",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "x-"
+}
+},
+"resp": {
+"argv": [
+"run",
+"x-"
+]
+}
+}
+]
+},
+{
+"id": "pos-argv-3",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "v1.2.3"
+}
+},
+"resp": {
+"argv": [
+"run",
+"v1.2.3"
+]
+}
+}
+]
+},
+{
+"id": "pos-argv-4",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "a/b:c=d@e+f"
+}
+},
+"resp": {
+"argv": [
+"run",
+"a/b:c=d@e+f"
+]
+}
+}
+]
+},
+{
+"id": "pos-argv-5",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "_"
+}
+},
+"resp": {
+"argv": [
+"run",
+"_"
+]
+}
+}
+]
+},
+{
+"id": "pos-argv-6",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "0"
+}
+},
+"resp": {
+"argv": [
+"run",
+"0"
+]
+}
+}
+]
+},
+{
+"id": "pos-argv-7",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "."
+}
+},
+"resp": {
+"argv": [
+"run",
+"."
+]
+}
+}
+]
+},
+{
+"id": "pos-argv-8",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": ".."
+}
+},
+"resp": {
+"argv": [
+"run",
+".."
+]
+}
+}
+]
+},
+{
+"id": "pos-argv-9",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "A.B_c"
+}
+},
+"resp": {
+"argv": [
+"run",
+"A.B_c"
+]
+}
+}
+]
+},
+{
+"id": "pos-argv-10",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}
+},
+"resp": {
+"argv": [
+"run",
+"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+]
+}
+}
+]
+},
+{
+"id": "param-lengths",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+},
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": ""
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "param-non-str",
+"steps": [
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": 5
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+},
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": [
+"a"
+]
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+},
+{
+"req": {
+"command": "run {x}",
+"op": "argv",
+"params": {
+"x": null
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "repeat-placeholder",
+"steps": [
+{
+"req": {
+"command": "cp {s} {s} {t}",
+"op": "argv",
+"params": {
+"s": "a",
+"t": "b"
+}
+},
+"resp": {
+"argv": [
+"cp",
+"a",
+"a",
+"b"
+]
+}
+}
+]
+},
+{
+"id": "precedence",
+"steps": [
+{
+"req": {
+"command": "run {a} {b}",
+"op": "argv",
+"params": {
+"a": "-x",
+"zz": "1"
+}
+},
+"resp": {
+"error": {
+"kind": "missing_param"
+}
+}
+},
+{
+"req": {
+"command": "run {a}",
+"op": "argv",
+"params": {
+"a": "-x",
+"zz": "1"
+}
+},
+"resp": {
+"error": {
+"kind": "unknown_param"
+}
+}
+},
+{
+"req": {
+"command": "run {a}",
+"op": "argv",
+"params": {
+"a": "-x"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+},
+{
+"req": {
+"command": "{a} run",
+"op": "argv",
+"params": {
+"a": "x"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-1",
+"steps": [
+{
+"req": {
+"command": "",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-2",
+"steps": [
+{
+"req": {
+"command": " run",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-3",
+"steps": [
+{
+"req": {
+"command": "run ",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-4",
+"steps": [
+{
+"req": {
+"command": "run  x",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-5",
+"steps": [
+{
+"req": {
+"command": "{x} a",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-6",
+"steps": [
+{
+"req": {
+"command": "run {Env}",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-7",
+"steps": [
+{
+"req": {
+"command": "run {}",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-8",
+"steps": [
+{
+"req": {
+"command": "run {a",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-9",
+"steps": [
+{
+"req": {
+"command": "run a}",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-10",
+"steps": [
+{
+"req": {
+"command": "run {a b}",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-11",
+"steps": [
+{
+"req": {
+"command": "run $HOME",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-12",
+"steps": [
+{
+"req": {
+"command": "run 'x'",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-13",
+"steps": [
+{
+"req": {
+"command": "run \"x\"",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-14",
+"steps": [
+{
+"req": {
+"command": "run a;b",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-15",
+"steps": [
+{
+"req": {
+"command": "run {1a}",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-16",
+"steps": [
+{
+"req": {
+"command": "run {a-b}",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-17",
+"steps": [
+{
+"req": {
+"command": "run {aaaaaaaaaaaaaaaaa}",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-18",
+"steps": [
+{
+"req": {
+"command": "run x\ty",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-19",
+"steps": [
+{
+"req": {
+"command": "run\nx",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-20",
+"steps": [
+{
+"req": {
+"command": "run a a a a a a a a a a a a",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-21",
+"steps": [
+{
+"req": {
+"command": "run aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-22",
+"steps": [
+{
+"req": {
+"command": "run x=${y}",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-23",
+"steps": [
+{
+"req": {
+"command": "run {{a}}",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "bad-template-24",
+"steps": [
+{
+"req": {
+"command": "run é",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "bad_template"
+}
+}
+}
+]
+},
+{
+"id": "template-limits-ok",
+"steps": [
+{
+"req": {
+"command": "a a a a a a a a a a a a",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"argv": [
+"a",
+"a",
+"a",
+"a",
+"a",
+"a",
+"a",
+"a",
+"a",
+"a",
+"a",
+"a"
+]
+}
+},
+{
+"req": {
+"command": "r aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"argv": [
+"r",
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+]
+}
+},
+{
+"req": {
+"command": "r {aaaaaaaaaaaaaaaa}",
+"op": "argv",
+"params": {
+"aaaaaaaaaaaaaaaa": "x"
+}
+},
+"resp": {
+"argv": [
+"r",
+"x"
+]
+}
+}
+]
+},
+{
+"id": "name-chars",
+"steps": [
+{
+"req": {
+"command": "r {a_1} {z9}",
+"op": "argv",
+"params": {
+"a_1": "1",
+"z9": "2"
+}
+},
+"resp": {
+"argv": [
+"r",
+"1",
+"2"
+]
+}
+}
+]
+},
+{
+"id": "literal-chars",
+"steps": [
+{
+"req": {
+"command": "a.b:c/d=e@f+g-h -x --y=z",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"argv": [
+"a.b:c/d=e@f+g-h",
+"-x",
+"--y=z"
+]
+}
+}
+]
+}
+]

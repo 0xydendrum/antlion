@@ -1,0 +1,117 @@
+[
+{
+"id": "deploy",
+"steps": [
+{
+"req": {
+"command": "deploy {env} --tag {tag}",
+"op": "argv",
+"params": {
+"env": "prod",
+"tag": "v1.2"
+}
+},
+"resp": {
+"argv": [
+"deploy",
+"prod",
+"--tag",
+"v1.2"
+]
+}
+}
+]
+},
+{
+"id": "literal-only",
+"steps": [
+{
+"req": {
+"command": "ls -la",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"argv": [
+"ls",
+"-la"
+]
+}
+}
+]
+},
+{
+"id": "missing-param",
+"steps": [
+{
+"req": {
+"command": "deploy {env}",
+"op": "argv",
+"params": {}
+},
+"resp": {
+"error": {
+"kind": "missing_param"
+}
+}
+}
+]
+},
+{
+"id": "unknown-param",
+"steps": [
+{
+"req": {
+"command": "deploy",
+"op": "argv",
+"params": {
+"env": "x"
+}
+},
+"resp": {
+"error": {
+"kind": "unknown_param"
+}
+}
+}
+]
+},
+{
+"id": "dash-param",
+"steps": [
+{
+"req": {
+"command": "deploy {env}",
+"op": "argv",
+"params": {
+"env": "--force"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+},
+{
+"id": "space-param",
+"steps": [
+{
+"req": {
+"command": "deploy {env}",
+"op": "argv",
+"params": {
+"env": "a b"
+}
+},
+"resp": {
+"error": {
+"kind": "bad_param"
+}
+}
+}
+]
+}
+]
