@@ -54,3 +54,14 @@ Mistakes found and fixed: symptom, wrong assumption, evidence, root cause, fix, 
 - **Fix:** Unlabeled SEARCH/REPLACE blocks are applied to the one shown file whose text contains the SEARCH text exactly once; zero or several matches stay a format failure.
 - **Rule:** Read a sample of real replies for every failure kind before trusting it; a format failure is a grader suspect until shown otherwise.
 - **Verification:** tests/host/test_extract.py::test_unlabeled_search_replace_finds_its_file; 110 host tests pass
+
+## Flash refactor smells all rejected: tripwire IDs never matched, struct job refused (al-2026-12-03-7)
+- **Symptom:** Every Flash smell came back REJECT; the first item used 3 Flash rounds (~11 min) on a correct answer.
+- **Wrong assumption:** That endswith(case id) finds a tripwire in a test ID, and that a suite+struct job may have empty expect_ids.
+- **Evidence:** manual refactor_check run: the 18 failures were exactly the tripwires; grade.py raises on a suite job without expect_ids (kind: run)
+- **Root cause:** pytest IDs end in ']' so the suffix never matched; and the grader's guard turned the struct run into an error with struct = [].
+- **Fix:** Normalised suffix match (as check_port) incl. Go parents; struct runs pass the IDs that passed in the behaviour run.
+- **Rule:** Before burning model rounds on a new check, run the check on one known-good and one known-bad input by hand.
+- **Verification:** Both earlier Flash smells re-checked: ACCEPT
+- **Also:** `pgrep -f '[x]yz'` still matches the calling shell when the same command line contains `xyz` elsewhere
+  (exit 144 twice today): list PIDs in one command, kill them in another.
