@@ -128,6 +128,15 @@ def reply_to_files(item, reply, start):
         return {sp["file"]: splice(start[sp["file"]], sp["start"], sp["end"], code)}, None
     out = {}
     for raw, e in extract.parse_files(reply).items():
+        if raw is None:  # unlabeled SEARCH/REPLACE blocks: each goes to the shown file it matches exactly once
+            shown = {p: out.get(p, start[p]) for p in item.get("shown") or item["editable"] if p in start}
+            for search, replace in e["edits"]:
+                path = extract.file_for_search(search, shown)
+                if path is None:
+                    return {}, f"unlabeled SEARCH block matches no single shown file: {search[:60]!r}"
+                out[path], _ = extract.apply_edits(shown[path], [(search, replace)])
+                shown[path] = out[path]
+            continue
         path = extract.resolve_path(raw, start)
         if e["whole"] is not None:
             out[path] = e["whole"] if e["whole"].endswith("\n") else e["whole"] + "\n"

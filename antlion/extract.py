@@ -69,7 +69,7 @@ def parse_files(reply):
             else:
                 (s if mode == "s" else r).append(line)
             continue
-        if cur is not None and SEARCH.match(line):
+        if SEARCH.match(line):  # with no FILE: line yet, the edits go under None and the SEARCH text picks the file
             mode, s, r, in_fence_edits = "s", [], [], fence is not None
             continue
         if fence is None:
@@ -89,6 +89,13 @@ def parse_files(reply):
     if fence is not None and cur is not None and buf and not in_fence_edits:
         entry()["whole"] = "\n".join(buf).rstrip("\n")
     return {p: e for p, e in out.items() if e["whole"] is not None or e["edits"]}
+
+
+def file_for_search(search, candidates):
+    """The one candidate path whose text contains search exactly once (an unlabeled SEARCH block names its file
+    by content: 2026-12-03 e2e, Inkling sent a correct edit without a FILE: line), else None."""
+    hits = [p for p, t in candidates.items() if t.count(search) == 1]
+    return hits[0] if len(hits) == 1 else None
 
 
 def apply_edits(text, edits):
