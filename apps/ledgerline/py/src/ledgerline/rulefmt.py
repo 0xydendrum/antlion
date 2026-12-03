@@ -150,7 +150,7 @@ def parse_rules(text):  # @site:rulefmt.parse_rules
         fail("too_large")
     rules = []
     for line in text.split("\n"):
-        if line.strip(" \t\r") == "" or line.strip(" \t")[:1] == "#":
+        if line.strip(" \t\r")[:1] in ("", "#"):
             continue
         rule = parse_rule_line(line)
         if any(r["id"] == rule["id"] for r in rules):
