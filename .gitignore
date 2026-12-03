@@ -6,3 +6,4 @@ runs/
 target/
 node_modules/
 .claude/
+build/.cache/
