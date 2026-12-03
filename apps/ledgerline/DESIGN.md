@@ -19,7 +19,8 @@ U+0020 (`\n \r \t \b \f`, all others as `\u00xx` with lowercase hex); everything
 non-BMP characters, is written as raw UTF-8. Python's canonical module is `src/ledgerline/canon.py` (TRUSTED).
 
 **JSON in.** Strict RFC 8259 text. A number with a fraction or exponent (`1.5`, `1e3`, `1E0`), `NaN`, `Infinity`,
-raw control characters in a string, trailing commas, comments, trailing garbage: the request is `bad_json`. Integers
+raw control characters in a string, trailing commas, comments, trailing garbage, nesting deeper than 64 levels of
+`[`/`{` (counted outside strings): the request is `bad_json`. Integers
 may be arbitrarily long in the text; only the field checks below reject them (`|value| > 10^15` is `bad_field`), so a
 port must not overflow while parsing an integer literal. Duplicate object keys and lone surrogate escapes are
 unspecified (never tested). A request that is not an object: `bad_request`. `op` missing, not a string or unknown:

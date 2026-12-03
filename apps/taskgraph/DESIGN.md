@@ -72,7 +72,7 @@ a defect site on the function's `def` line.
 
 ### canon (trusted)
 - `loads(text)`: standard JSON, but floats (any `.`/exponent number), `NaN`/`Infinity`, duplicate object keys, ints outside int64
-  and over-deep nesting are `bad_json`. `dumps(obj)`: canonical form of section 1.
+  and nesting deeper than 64 levels of `[`/`{` (counted outside strings; `MAX_JSON_DEPTH`) are `bad_json`. `dumps(obj)`: canonical form of section 1.
 
 ### heap
 - `Heap.push(item)`: append, then swap with the parent while the parent is strictly greater. `Heap.pop()`: remove the root,
