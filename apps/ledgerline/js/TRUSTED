@@ -1,0 +1,3 @@
+src/canon.mjs
+test/cases_*.test.mjs
+test/hidden_cases_*.test.mjs
