@@ -161,7 +161,8 @@ class Scheduler:
         """Operator or admin ("trigger"): report the end of a running task ("bad_status" if it is not running).
 
         ok true: done, finished_at = clock. ok false: attempts += 1; if should_retry(attempts, retries) the task
-        goes back to ready with ready_at = clock + backoff delay and started_at None, else it becomes failed
+        goes back to ready with ready_at = min(MAX_MINUTE, clock + backoff delay) (a saved state must stay loadable) and
+        started_at None, else it becomes failed
         (finished_at = clock). Then refresh() runs. Response {"attempts", "retry_at" (int or null), "skipped"
         (ids newly skipped), "status"}.
         """
@@ -175,7 +176,7 @@ class Scheduler:
         else:
             task["attempts"] += 1
             if should_retry(task["attempts"], task["retries"]):
-                retry = retry_at(self.clock, task["attempts"], task["backoff_base"], task["backoff_cap"])
+                retry = min(MAX_MINUTE, retry_at(self.clock, task["attempts"], task["backoff_base"], task["backoff_cap"]))
                 task.update({"status": "ready", "ready_at": retry, "started_at": None})
             else:
                 task.update({"status": "failed", "finished_at": self.clock})

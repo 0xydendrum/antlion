@@ -1374,6 +1374,131 @@
 ]
 },
 {
+"id": "dup-id-bad-priority",
+"steps": [
+{
+"req": {
+"nodes": [
+{
+"deps": [],
+"id": "a",
+"priority": 50
+},
+{
+"deps": [],
+"id": "a",
+"priority": 999
+}
+],
+"op": "graph"
+},
+"resp": {
+"error": {
+"kind": "bad_task"
+}
+}
+},
+{
+"req": {
+"nodes": [
+{
+"deps": [],
+"id": "a",
+"priority": 50
+},
+{
+"deps": [],
+"id": "a",
+"priority": "x"
+}
+],
+"op": "graph"
+},
+"resp": {
+"error": {
+"kind": "bad_task"
+}
+}
+}
+]
+},
+{
+"id": "dup-id-bad-deps",
+"steps": [
+{
+"req": {
+"nodes": [
+{
+"deps": [],
+"id": "a",
+"priority": 50
+},
+{
+"deps": "x",
+"id": "a",
+"priority": 1
+}
+],
+"op": "graph"
+},
+"resp": {
+"error": {
+"kind": "bad_task"
+}
+}
+},
+{
+"req": {
+"nodes": [
+{
+"deps": [],
+"id": "a",
+"priority": 50
+},
+{
+"deps": [
+"b",
+"b"
+],
+"id": "a",
+"priority": 1
+}
+],
+"op": "graph"
+},
+"resp": {
+"error": {
+"kind": "bad_task"
+}
+}
+},
+{
+"req": {
+"nodes": [
+{
+"deps": [],
+"id": "a",
+"priority": 50
+},
+{
+"deps": [
+"a"
+],
+"id": "a",
+"priority": 1
+}
+],
+"op": "graph"
+},
+"resp": {
+"error": {
+"kind": "duplicate_task"
+}
+}
+}
+]
+},
+{
 "id": "bad-id-1",
 "steps": [
 {

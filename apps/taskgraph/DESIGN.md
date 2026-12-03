@@ -7,7 +7,8 @@ Read `docs/CONTRACTS.md` (C1 toolchains, C2 facade and case format) first. Canar
 ## 1. Conventions
 - **Time** is an integer minute counter. Minute 0 is 1970-01-01 00:00, a Thursday. Largest minute `MAX_MINUTE` =
   120000000 (2198-02-27 08:00). No wall clock anywhere; the clock moves only through `advance`.
-- **Integers only.** No floats in requests, responses, state or code. Request ints must fit 64 bits signed, else `bad_json`.
+- **Integers only.** No floats in requests, responses, state or code. Request ints must fit 64 bits signed, else `bad_json`. A lone UTF-16 surrogate (U+D800..U+DFFF, e.g. the escape `\ud800`) in any request string, key or
+  value, is also `bad_json` (it has no UTF-8 form, so no response could carry it); an escaped valid pair like `\ud83d\ude00` is one character.
   All divisions are on non-negative ints, so floor, truncate and Euclid division agree.
 - **Strings** are compared by code point (for ASCII text that is byte order). Lengths count code points (chars), not bytes.
   Ids and names are ASCII; user text (log text, state text, params) may be any Unicode.
@@ -102,7 +103,7 @@ Five fields `minute 0-59`, `hour 0-23`, `dom 1-31`, `month 1-12`, `dow 0-6` (0 =
 ### dag
 A graph is `deps`: id -> sorted dep ids, with `prio`: id -> int.
 - `from_nodes(nodes)`: > 24 nodes `limit_exceeded` (first); per node in order: not an object with exactly `id`, `priority`, `deps` `bad_request`;
-  bad id/priority/deps `bad_task`; repeated id `duplicate_task`; then a dep naming no node `unknown_dep`. Self and mutual deps are allowed here.
+  bad id, then priority, then deps `bad_task` (all three are checked before the repeat test); repeated id `duplicate_task`; then a dep naming no node `unknown_dep`. Self and mutual deps are allowed here.
 - `find_cycle(deps)`: depth-first from each id ascending, deps ascending; the first edge into a node still on the stack gives the cycle
   (the stack from that node up), rotated to begin with its smallest id; `[a,b,c]` = a waits for b, b for c, c for a. A self-dependency is `[id]`. No cycle: `[]`.
 - `topo_order(deps, prio)`: Kahn's algorithm with a heap keyed `(-priority, id)`: all deps placed first; among available tasks the highest
@@ -157,7 +158,7 @@ Permissions: admin read, define, trigger, cancel, admin; operator read, define, 
 - `validate_task(spec)`: object with `id` and `command` and no keys outside the 8 definition keys else `bad_task`; defaults as section 4; `retries` int 0..10 else
   `bad_task`; backoff `bad_backoff`; `params` an object else `bad_task`; finally `build_argv(command, params)` must succeed (its errors surface).
 - `new_task(defn, owner)`, `task_view(task)`, `validate_stored(obj, users)`: exact keys (8 + 6 runtime), definition re-validates to itself (so deps sorted), owner a
-  known user, status valid, attempts 0..11, the three times null or 0..MAX_MINUTE.
+  known user, status valid, attempts 0..11, the three times null or 0..MAX_MINUTE, and `ready_at` not null when the status is `ready`.
 
 ### state
 - `json_depth(text)`: deepest `[`/`{` nesting, ignoring brackets inside strings (a `"` ends a string unless escaped by `\`); works on invalid JSON.
@@ -177,7 +178,7 @@ Permission names: read, define, trigger, cancel, admin (section "roles"). A fail
 - `start_next` (trigger): candidates = ready tasks with `ready_at <= clock`, order priority desc then id asc. While running < slots and a candidate remains: `take(bucket, clock, 1)`
   (false: stop), start the best (running, `started_at = clock`, log "started"). Returns `started`, `tokens` (`tokens_at`).
 - `queue` (read): the candidates in start order.
-- `finish(user, id, ok)` (trigger): task must be running (`bad_status`). ok: done. Not ok: attempts += 1; `should_retry` -> ready, `ready_at = retry_at(clock, attempts, base, cap)`,
+- `finish(user, id, ok)` (trigger): task must be running (`bad_status`). ok: done. Not ok: attempts += 1; `should_retry` -> ready, `ready_at = min(MAX_MINUTE, retry_at(clock, attempts, base, cap))` (so a saved state stays loadable; `retry_at` in the response is that value),
   `started_at` null; else failed. Log, refresh. Returns `attempts`, `retry_at`, `skipped`, `status`.
 - `cancel` (looks the task up first, `unknown_task`; **sec-authz-cancel** `can_cancel` else `forbidden`): terminal task `bad_status`; becomes canceled; refresh.
 - `trigger` (**sec-authz-trigger** requires trigger, before the lookup): terminal tasks only (`bad_status`); reset to waiting, attempts 0, times null; refresh.

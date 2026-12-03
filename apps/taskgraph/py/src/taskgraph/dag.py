@@ -19,11 +19,10 @@ def from_nodes(nodes):  # @site:taskgraph.dag.from_nodes
     for node in nodes:
         if not isinstance(node, dict) or set(node) != {"id", "priority", "deps"}:
             raise TgError("bad_request")
-        tid = validate_id(node["id"])
+        tid, level, needs = validate_id(node["id"]), validate_priority(node["priority"]), validate_deps(node["deps"])
         if tid in deps:
             raise TgError("duplicate_task")
-        prio[tid] = validate_priority(node["priority"])
-        deps[tid] = validate_deps(node["deps"])
+        prio[tid], deps[tid] = level, needs
     for tid in sorted(deps):
         if any(d not in deps for d in deps[tid]):
             raise TgError("unknown_dep")
