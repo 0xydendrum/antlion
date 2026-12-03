@@ -45,3 +45,12 @@ Mistakes found and fixed: symptom, wrong assumption, evidence, root cause, fix, 
 - **Fix:** Look up PIDs with pgrep, then kill them by PID.
 - **Rule:** Never pkill -f a pattern that also appears in the calling command line; use pgrep + kill PID.
 - **Verification:** Flash stopped by PID; GPUs freed
+
+## A correct Med fix scored as a format failure (no FILE: line) (al-2026-12-03-6)
+- **Symptom:** Inkling's Med reply named the bug and gave a correct SEARCH/REPLACE block, scored 'format'.
+- **Wrong assumption:** That models label every edit block with FILE: <path> because the prompt asks for it.
+- **Evidence:** e2e run on Inkling via Strata, sample e2e.bug_hunt.M (kind: real model reply)
+- **Root cause:** parse_files only started a SEARCH block after a FILE: line, so unlabeled blocks were dropped.
+- **Fix:** Unlabeled SEARCH/REPLACE blocks are applied to the one shown file whose text contains the SEARCH text exactly once; zero or several matches stay a format failure.
+- **Rule:** Read a sample of real replies for every failure kind before trusting it; a format failure is a grader suspect until shown otherwise.
+- **Verification:** tests/host/test_extract.py::test_unlabeled_search_replace_finds_its_file; 110 host tests pass
