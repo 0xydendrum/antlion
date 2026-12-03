@@ -1,0 +1,124 @@
+[
+{
+"id": "normalize-basic",
+"steps": [
+{
+"req": {
+"op": "normalize_path",
+"path": "a.json"
+},
+"resp": {
+"path": "/state/a.json"
+}
+},
+{
+"req": {
+"op": "normalize_path",
+"path": "x/y.json"
+},
+"resp": {
+"path": "/state/x/y.json"
+}
+}
+]
+},
+{
+"id": "put-get",
+"steps": [
+{
+"req": {
+"op": "put_file",
+"path": "a.json",
+"text": "hello",
+"user": "root"
+},
+"resp": {
+"path": "/state/a.json"
+}
+},
+{
+"req": {
+"op": "get_file",
+"path": "a.json",
+"user": "root"
+},
+"resp": {
+"text": "hello"
+}
+}
+]
+},
+{
+"id": "get-missing",
+"steps": [
+{
+"req": {
+"op": "get_file",
+"path": "nope",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "not_found"
+}
+}
+}
+]
+},
+{
+"id": "traversal",
+"steps": [
+{
+"req": {
+"op": "normalize_path",
+"path": "../x"
+},
+"resp": {
+"error": {
+"kind": "bad_path"
+}
+}
+}
+]
+},
+{
+"id": "list",
+"steps": [
+{
+"req": {
+"op": "put_file",
+"path": "b/x",
+"text": "1",
+"user": "root"
+},
+"resp": {
+"path": "/state/b/x"
+}
+},
+{
+"req": {
+"op": "put_file",
+"path": "a",
+"text": "2",
+"user": "root"
+},
+"resp": {
+"path": "/state/a"
+}
+},
+{
+"req": {
+"op": "list_files",
+"prefix": "",
+"user": "root"
+},
+"resp": {
+"paths": [
+"/state/a",
+"/state/b/x"
+]
+}
+}
+]
+}
+]

@@ -1,0 +1,207 @@
+[
+{
+"id": "chain",
+"steps": [
+{
+"req": {
+"nodes": [
+{
+"deps": [
+"b"
+],
+"id": "c",
+"priority": 50
+},
+{
+"deps": [
+"a"
+],
+"id": "b",
+"priority": 50
+},
+{
+"deps": [],
+"id": "a",
+"priority": 50
+}
+],
+"op": "graph"
+},
+"resp": {
+"cycle": [],
+"levels": {
+"a": 0,
+"b": 1,
+"c": 2
+},
+"order": [
+"a",
+"b",
+"c"
+]
+}
+}
+]
+},
+{
+"id": "tie-break",
+"steps": [
+{
+"req": {
+"nodes": [
+{
+"deps": [],
+"id": "b",
+"priority": 50
+},
+{
+"deps": [],
+"id": "lo",
+"priority": 10
+},
+{
+"deps": [],
+"id": "a",
+"priority": 50
+},
+{
+"deps": [],
+"id": "hi",
+"priority": 90
+}
+],
+"op": "graph"
+},
+"resp": {
+"cycle": [],
+"levels": {
+"a": 0,
+"b": 0,
+"hi": 0,
+"lo": 0
+},
+"order": [
+"hi",
+"a",
+"b",
+"lo"
+]
+}
+}
+]
+},
+{
+"id": "cycle",
+"steps": [
+{
+"req": {
+"nodes": [
+{
+"deps": [
+"b"
+],
+"id": "a",
+"priority": 50
+},
+{
+"deps": [
+"c"
+],
+"id": "b",
+"priority": 50
+},
+{
+"deps": [
+"a"
+],
+"id": "c",
+"priority": 50
+}
+],
+"op": "graph"
+},
+"resp": {
+"cycle": [
+"a",
+"b",
+"c"
+],
+"levels": {},
+"order": []
+}
+}
+]
+},
+{
+"id": "unknown-dep",
+"steps": [
+{
+"req": {
+"nodes": [
+{
+"deps": [
+"zz"
+],
+"id": "a",
+"priority": 50
+}
+],
+"op": "graph"
+},
+"resp": {
+"error": {
+"kind": "unknown_dep"
+}
+}
+}
+]
+},
+{
+"id": "reach",
+"steps": [
+{
+"req": {
+"id": "c",
+"nodes": [
+{
+"deps": [],
+"id": "a",
+"priority": 50
+},
+{
+"deps": [
+"a"
+],
+"id": "b",
+"priority": 50
+},
+{
+"deps": [
+"b"
+],
+"id": "c",
+"priority": 50
+},
+{
+"deps": [
+"c"
+],
+"id": "d",
+"priority": 50
+}
+],
+"op": "reach"
+},
+"resp": {
+"ancestors": [
+"a",
+"b"
+],
+"descendants": [
+"d"
+]
+}
+}
+]
+}
+]

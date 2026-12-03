@@ -1,0 +1,101 @@
+[
+{
+"id": "format-basic",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 5,
+"op": "format_log",
+"task": "build",
+"text": "hello world"
+},
+"resp": {
+"line": "t=5 INFO build hello world"
+}
+}
+]
+},
+{
+"id": "format-no-task",
+"steps": [
+{
+"req": {
+"level": "warn",
+"minute": 0,
+"op": "format_log",
+"task": "",
+"text": "careful"
+},
+"resp": {
+"line": "t=0 WARN - careful"
+}
+}
+]
+},
+{
+"id": "format-strips-crlf",
+"steps": [
+{
+"req": {
+"level": "error",
+"minute": 1,
+"op": "format_log",
+"task": "",
+"text": "a\r\nb"
+},
+"resp": {
+"line": "t=1 ERROR - a  b"
+}
+}
+]
+},
+{
+"id": "format-bad-level",
+"steps": [
+{
+"req": {
+"level": "INFO",
+"minute": 1,
+"op": "format_log",
+"task": "",
+"text": ""
+},
+"resp": {
+"error": {
+"kind": "bad_level"
+}
+}
+}
+]
+},
+{
+"id": "log-op",
+"steps": [
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "hi",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - hi"
+}
+},
+{
+"req": {
+"count": 5,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 INFO - hi"
+]
+}
+}
+]
+}
+]

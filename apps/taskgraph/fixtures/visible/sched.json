@@ -1,0 +1,927 @@
+[
+{
+"id": "add-and-start",
+"steps": [
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "deploy {env}",
+"id": "a",
+"params": {
+"env": "prod"
+},
+"priority": 10
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"deploy",
+"prod"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "deploy {env}",
+"deps": [],
+"finished_at": null,
+"id": "a",
+"owner": "root",
+"params": {
+"env": "prod"
+},
+"priority": 10,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"a"
+],
+"tokens": 9
+}
+},
+{
+"req": {
+"id": "a",
+"op": "get_task",
+"user": "root"
+},
+"resp": {
+"argv": [
+"deploy",
+"prod"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "deploy {env}",
+"deps": [],
+"finished_at": null,
+"id": "a",
+"owner": "root",
+"params": {
+"env": "prod"
+},
+"priority": 10,
+"ready_at": 0,
+"retries": 0,
+"started_at": 0,
+"status": "running"
+}
+}
+]
+},
+{
+"id": "dependency-release",
+"steps": [
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "a"
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "a",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"deps": [
+"a"
+],
+"id": "b"
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [
+"a"
+],
+"finished_at": null,
+"id": "b",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": null,
+"retries": 0,
+"started_at": null,
+"status": "waiting"
+}
+},
+{
+"req": {
+"id": "b",
+"op": "get_task",
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [
+"a"
+],
+"finished_at": null,
+"id": "b",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": null,
+"retries": 0,
+"started_at": null,
+"status": "waiting"
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"a"
+],
+"tokens": 9
+}
+},
+{
+"req": {
+"id": "a",
+"ok": true,
+"op": "finish",
+"user": "root"
+},
+"resp": {
+"attempts": 0,
+"retry_at": null,
+"skipped": [],
+"status": "done"
+}
+},
+{
+"req": {
+"id": "b",
+"op": "get_task",
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [
+"a"
+],
+"finished_at": null,
+"id": "b",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+}
+]
+},
+{
+"id": "retry-backoff",
+"steps": [
+{
+"req": {
+"op": "add_task",
+"task": {
+"backoff_base": 2,
+"backoff_cap": 8,
+"command": "run",
+"id": "a",
+"retries": 2
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 2,
+"backoff_cap": 8,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "a",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 2,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"a"
+],
+"tokens": 9
+}
+},
+{
+"req": {
+"id": "a",
+"ok": false,
+"op": "finish",
+"user": "root"
+},
+"resp": {
+"attempts": 1,
+"retry_at": 2,
+"skipped": [],
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [],
+"tokens": 9
+}
+},
+{
+"req": {
+"minutes": 2,
+"op": "advance",
+"user": "root"
+},
+"resp": {
+"clock": 2,
+"fired": []
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"a"
+],
+"tokens": 9
+}
+},
+{
+"req": {
+"id": "a",
+"ok": false,
+"op": "finish",
+"user": "root"
+},
+"resp": {
+"attempts": 2,
+"retry_at": 6,
+"skipped": [],
+"status": "ready"
+}
+},
+{
+"req": {
+"minutes": 4,
+"op": "advance",
+"user": "root"
+},
+"resp": {
+"clock": 6,
+"fired": []
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"a"
+],
+"tokens": 9
+}
+},
+{
+"req": {
+"id": "a",
+"ok": false,
+"op": "finish",
+"user": "root"
+},
+"resp": {
+"attempts": 3,
+"retry_at": null,
+"skipped": [],
+"status": "failed"
+}
+}
+]
+},
+{
+"id": "fail-skips-dependents",
+"steps": [
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "a"
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "a",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"deps": [
+"a"
+],
+"id": "b"
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [
+"a"
+],
+"finished_at": null,
+"id": "b",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": null,
+"retries": 0,
+"started_at": null,
+"status": "waiting"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"deps": [
+"b"
+],
+"id": "c"
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [
+"b"
+],
+"finished_at": null,
+"id": "c",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": null,
+"retries": 0,
+"started_at": null,
+"status": "waiting"
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"a"
+],
+"tokens": 9
+}
+},
+{
+"req": {
+"id": "a",
+"ok": false,
+"op": "finish",
+"user": "root"
+},
+"resp": {
+"attempts": 1,
+"retry_at": null,
+"skipped": [
+"b",
+"c"
+],
+"status": "failed"
+}
+},
+{
+"req": {
+"op": "status",
+"user": "root"
+},
+"resp": {
+"clock": 0,
+"counts": {
+"canceled": 0,
+"done": 0,
+"failed": 1,
+"ready": 0,
+"running": 0,
+"skipped": 2,
+"waiting": 0
+},
+"running": 0,
+"slots": 2,
+"tokens": 9
+}
+}
+]
+},
+{
+"id": "slots-and-priority",
+"steps": [
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "lo",
+"priority": 1
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "lo",
+"owner": "root",
+"params": {},
+"priority": 1,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "hi",
+"priority": 90
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "hi",
+"owner": "root",
+"params": {},
+"priority": 90,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "mid",
+"priority": 50
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "mid",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"hi",
+"mid"
+],
+"tokens": 8
+}
+},
+{
+"req": {
+"id": "hi",
+"ok": true,
+"op": "finish",
+"user": "root"
+},
+"resp": {
+"attempts": 0,
+"retry_at": null,
+"skipped": [],
+"status": "done"
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"lo"
+],
+"tokens": 7
+}
+}
+]
+},
+{
+"id": "trigger-reruns",
+"steps": [
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "a"
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "a",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"a"
+],
+"tokens": 9
+}
+},
+{
+"req": {
+"id": "a",
+"ok": true,
+"op": "finish",
+"user": "root"
+},
+"resp": {
+"attempts": 0,
+"retry_at": null,
+"skipped": [],
+"status": "done"
+}
+},
+{
+"req": {
+"id": "a",
+"op": "trigger",
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "a",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+}
+]
+},
+{
+"id": "schedule-fires",
+"steps": [
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "job"
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "job",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"cron": "*/5 * * * *",
+"id": "five",
+"op": "add_schedule",
+"task": "job",
+"user": "root"
+},
+"resp": {
+"id": "five",
+"next": 5
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"job"
+],
+"tokens": 9
+}
+},
+{
+"req": {
+"id": "job",
+"ok": true,
+"op": "finish",
+"user": "root"
+},
+"resp": {
+"attempts": 0,
+"retry_at": null,
+"skipped": [],
+"status": "done"
+}
+},
+{
+"req": {
+"minutes": 10,
+"op": "advance",
+"user": "root"
+},
+"resp": {
+"clock": 10,
+"fired": [
+{
+"at": 5,
+"reset": true,
+"schedule": "five",
+"task": "job"
+}
+]
+}
+}
+]
+},
+{
+"id": "cycle-rejected",
+"steps": [
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "a"
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "a",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"deps": [
+"a"
+],
+"id": "b"
+},
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [
+"a"
+],
+"finished_at": null,
+"id": "b",
+"owner": "root",
+"params": {},
+"priority": 50,
+"ready_at": null,
+"retries": 0,
+"started_at": null,
+"status": "waiting"
+}
+},
+{
+"req": {
+"deps": [
+"b"
+],
+"id": "a",
+"op": "set_deps",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "cycle"
+}
+}
+}
+]
+}
+]

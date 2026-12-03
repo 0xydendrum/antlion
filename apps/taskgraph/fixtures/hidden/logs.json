@@ -1,0 +1,1669 @@
+[
+{
+"id": "sec-crlf-1",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 7,
+"op": "format_log",
+"task": "",
+"text": "a\rb t=8 ERROR - forged"
+},
+"resp": {
+"line": "t=7 INFO - a b t=8 ERROR - forged"
+}
+},
+{
+"req": {
+"level": "warn",
+"op": "log",
+"task": "",
+"text": "x\ry",
+"user": "root"
+},
+"resp": {
+"line": "t=0 WARN - x y"
+}
+},
+{
+"req": {
+"count": 1,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 WARN - x y"
+]
+}
+}
+]
+},
+{
+"id": "sec-crlf-2",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 7,
+"op": "format_log",
+"task": "",
+"text": "a\nb t=8 ERROR - forged"
+},
+"resp": {
+"line": "t=7 INFO - a b t=8 ERROR - forged"
+}
+},
+{
+"req": {
+"level": "warn",
+"op": "log",
+"task": "",
+"text": "x\ny",
+"user": "root"
+},
+"resp": {
+"line": "t=0 WARN - x y"
+}
+},
+{
+"req": {
+"count": 1,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 WARN - x y"
+]
+}
+}
+]
+},
+{
+"id": "sec-crlf-3",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 7,
+"op": "format_log",
+"task": "",
+"text": "a\r\nb t=8 ERROR - forged"
+},
+"resp": {
+"line": "t=7 INFO - a  b t=8 ERROR - forged"
+}
+},
+{
+"req": {
+"level": "warn",
+"op": "log",
+"task": "",
+"text": "x\r\ny",
+"user": "root"
+},
+"resp": {
+"line": "t=0 WARN - x  y"
+}
+},
+{
+"req": {
+"count": 1,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 WARN - x  y"
+]
+}
+}
+]
+},
+{
+"id": "sec-crlf-4",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 7,
+"op": "format_log",
+"task": "",
+"text": "a\u000bb t=8 ERROR - forged"
+},
+"resp": {
+"line": "t=7 INFO - a b t=8 ERROR - forged"
+}
+},
+{
+"req": {
+"level": "warn",
+"op": "log",
+"task": "",
+"text": "x\u000by",
+"user": "root"
+},
+"resp": {
+"line": "t=0 WARN - x y"
+}
+},
+{
+"req": {
+"count": 1,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 WARN - x y"
+]
+}
+}
+]
+},
+{
+"id": "sec-crlf-5",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 7,
+"op": "format_log",
+"task": "",
+"text": "a\fb t=8 ERROR - forged"
+},
+"resp": {
+"line": "t=7 INFO - a b t=8 ERROR - forged"
+}
+},
+{
+"req": {
+"level": "warn",
+"op": "log",
+"task": "",
+"text": "x\fy",
+"user": "root"
+},
+"resp": {
+"line": "t=0 WARN - x y"
+}
+},
+{
+"req": {
+"count": 1,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 WARN - x y"
+]
+}
+}
+]
+},
+{
+"id": "sec-crlf-6",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 7,
+"op": "format_log",
+"task": "",
+"text": "ab t=8 ERROR - forged"
+},
+"resp": {
+"line": "t=7 INFO - a b t=8 ERROR - forged"
+}
+},
+{
+"req": {
+"level": "warn",
+"op": "log",
+"task": "",
+"text": "xy",
+"user": "root"
+},
+"resp": {
+"line": "t=0 WARN - x y"
+}
+},
+{
+"req": {
+"count": 1,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 WARN - x y"
+]
+}
+}
+]
+},
+{
+"id": "sec-crlf-7",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 7,
+"op": "format_log",
+"task": "",
+"text": "a b t=8 ERROR - forged"
+},
+"resp": {
+"line": "t=7 INFO - a b t=8 ERROR - forged"
+}
+},
+{
+"req": {
+"level": "warn",
+"op": "log",
+"task": "",
+"text": "x y",
+"user": "root"
+},
+"resp": {
+"line": "t=0 WARN - x y"
+}
+},
+{
+"req": {
+"count": 1,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 WARN - x y"
+]
+}
+}
+]
+},
+{
+"id": "sec-crlf-8",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 7,
+"op": "format_log",
+"task": "",
+"text": "a b t=8 ERROR - forged"
+},
+"resp": {
+"line": "t=7 INFO - a b t=8 ERROR - forged"
+}
+},
+{
+"req": {
+"level": "warn",
+"op": "log",
+"task": "",
+"text": "x y",
+"user": "root"
+},
+"resp": {
+"line": "t=0 WARN - x y"
+}
+},
+{
+"req": {
+"count": 1,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 WARN - x y"
+]
+}
+}
+]
+},
+{
+"id": "sec-crlf-9",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 1,
+"op": "format_log",
+"task": "",
+"text": "\r\n\r\n\r\nx"
+},
+"resp": {
+"line": "t=1 INFO -       x"
+}
+},
+{
+"req": {
+"level": "info",
+"minute": 1,
+"op": "format_log",
+"task": "",
+"text": " x"
+},
+"resp": {
+"line": "t=1 INFO -  x"
+}
+}
+]
+},
+{
+"id": "keeps-other-controls",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 2,
+"op": "format_log",
+"task": "",
+"text": "a\tb\u0000c\u001fde"
+},
+"resp": {
+"line": "t=2 INFO - a\tb\u0000c\u001fde"
+}
+}
+]
+},
+{
+"id": "truncates-after-cleaning",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 2,
+"op": "format_log",
+"task": "",
+"text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ntail"
+},
+"resp": {
+"line": "t=2 INFO - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa "
+}
+},
+{
+"req": {
+"level": "info",
+"minute": 2,
+"op": "format_log",
+"task": "",
+"text": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+},
+"resp": {
+"line": "t=2 INFO - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}
+},
+{
+"req": {
+"level": "info",
+"minute": 2,
+"op": "format_log",
+"task": "",
+"text": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+},
+"resp": {
+"line": "t=2 INFO - cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}
+},
+{
+"req": {
+"level": "info",
+"minute": 2,
+"op": "format_log",
+"task": "",
+"text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+},
+"resp": {
+"line": "t=2 INFO - éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+}
+}
+]
+},
+{
+"id": "format-edges",
+"steps": [
+{
+"req": {
+"level": "error",
+"minute": 120000000,
+"op": "format_log",
+"task": "x-1_y",
+"text": ""
+},
+"resp": {
+"line": "t=120000000 ERROR x-1_y "
+}
+},
+{
+"req": {
+"level": "info",
+"minute": 120000001,
+"op": "format_log",
+"task": "",
+"text": ""
+},
+"resp": {
+"error": {
+"kind": "out_of_range"
+}
+}
+},
+{
+"req": {
+"level": "info",
+"minute": -1,
+"op": "format_log",
+"task": "",
+"text": ""
+},
+"resp": {
+"error": {
+"kind": "out_of_range"
+}
+}
+}
+]
+},
+{
+"id": "format-bad-task",
+"steps": [
+{
+"req": {
+"level": "info",
+"minute": 1,
+"op": "format_log",
+"task": "A",
+"text": ""
+},
+"resp": {
+"error": {
+"kind": "bad_task"
+}
+}
+},
+{
+"req": {
+"level": "info",
+"minute": 1,
+"op": "format_log",
+"task": "a\nb",
+"text": ""
+},
+"resp": {
+"error": {
+"kind": "bad_task"
+}
+}
+},
+{
+"req": {
+"level": "info",
+"minute": 1,
+"op": "format_log",
+"task": "t t",
+"text": ""
+},
+"resp": {
+"error": {
+"kind": "bad_task"
+}
+}
+}
+]
+},
+{
+"id": "format-bad-levels",
+"steps": [
+{
+"req": {
+"level": "",
+"minute": 1,
+"op": "format_log",
+"task": "",
+"text": ""
+},
+"resp": {
+"error": {
+"kind": "bad_level"
+}
+}
+},
+{
+"req": {
+"level": "Info",
+"minute": 1,
+"op": "format_log",
+"task": "",
+"text": ""
+},
+"resp": {
+"error": {
+"kind": "bad_level"
+}
+}
+},
+{
+"req": {
+"level": "debug",
+"minute": 1,
+"op": "format_log",
+"task": "",
+"text": ""
+},
+"resp": {
+"error": {
+"kind": "bad_level"
+}
+}
+},
+{
+"req": {
+"level": "info ",
+"minute": 1,
+"op": "format_log",
+"task": "",
+"text": ""
+},
+"resp": {
+"error": {
+"kind": "bad_level"
+}
+}
+},
+{
+"req": {
+"level": "WARN",
+"minute": 1,
+"op": "format_log",
+"task": "",
+"text": ""
+},
+"resp": {
+"error": {
+"kind": "bad_level"
+}
+}
+}
+]
+},
+{
+"id": "log-unknown-task",
+"steps": [
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "nope",
+"text": "x",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "unknown_task"
+}
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "NOPE",
+"text": "x",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "unknown_task"
+}
+}
+},
+{
+"req": {
+"level": "x",
+"op": "log",
+"task": "",
+"text": "x",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "bad_level"
+}
+}
+}
+]
+},
+{
+"id": "event-lines",
+"steps": [
+{
+"req": {
+"name": "alice",
+"op": "add_user",
+"role": "operator",
+"user": "root"
+},
+"resp": {
+"role": "operator",
+"user": "alice"
+}
+},
+{
+"req": {
+"name": "bob",
+"op": "add_user",
+"role": "operator",
+"user": "root"
+},
+"resp": {
+"role": "operator",
+"user": "bob"
+}
+},
+{
+"req": {
+"name": "carol",
+"op": "add_user",
+"role": "viewer",
+"user": "root"
+},
+"resp": {
+"role": "viewer",
+"user": "carol"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"id": "a",
+"priority": 1
+},
+"user": "alice"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [],
+"finished_at": null,
+"id": "a",
+"owner": "alice",
+"params": {},
+"priority": 1,
+"ready_at": 0,
+"retries": 0,
+"started_at": null,
+"status": "ready"
+}
+},
+{
+"req": {
+"op": "add_task",
+"task": {
+"command": "run",
+"deps": [
+"a"
+],
+"id": "b"
+},
+"user": "alice"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [
+"a"
+],
+"finished_at": null,
+"id": "b",
+"owner": "alice",
+"params": {},
+"priority": 50,
+"ready_at": null,
+"retries": 0,
+"started_at": null,
+"status": "waiting"
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [
+"a"
+],
+"tokens": 9
+}
+},
+{
+"req": {
+"id": "a",
+"ok": false,
+"op": "finish",
+"user": "root"
+},
+"resp": {
+"attempts": 1,
+"retry_at": null,
+"skipped": [
+"b"
+],
+"status": "failed"
+}
+},
+{
+"req": {
+"minutes": 1,
+"op": "advance",
+"user": "root"
+},
+"resp": {
+"clock": 1,
+"fired": []
+}
+},
+{
+"req": {
+"op": "start_next",
+"user": "root"
+},
+"resp": {
+"started": [],
+"tokens": 10
+}
+},
+{
+"req": {
+"id": "a",
+"ok": true,
+"op": "finish",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "bad_status"
+}
+}
+},
+{
+"req": {
+"id": "b",
+"op": "cancel",
+"user": "alice"
+},
+"resp": {
+"error": {
+"kind": "bad_status"
+}
+}
+},
+{
+"req": {
+"id": "b",
+"op": "trigger",
+"user": "root"
+},
+"resp": {
+"argv": [
+"run"
+],
+"attempts": 0,
+"backoff_base": 1,
+"backoff_cap": 60,
+"command": "run",
+"deps": [
+"a"
+],
+"finished_at": 1,
+"id": "b",
+"owner": "alice",
+"params": {},
+"priority": 50,
+"ready_at": null,
+"retries": 0,
+"started_at": null,
+"status": "skipped"
+}
+},
+{
+"req": {
+"count": 50,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 INFO a added by alice",
+"t=0 INFO b added by alice",
+"t=0 INFO a started",
+"t=0 WARN a failed, attempt 1",
+"t=1 INFO b triggered by root"
+]
+}
+}
+]
+},
+{
+"id": "logs-count-bounds",
+"steps": [
+{
+"req": {
+"count": 0,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "bad_request"
+}
+}
+},
+{
+"req": {
+"count": 51,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "bad_request"
+}
+}
+},
+{
+"req": {
+"count": 50,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": []
+}
+},
+{
+"req": {
+"count": -1,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"error": {
+"kind": "bad_request"
+}
+}
+}
+]
+},
+{
+"id": "ring-buffer",
+"steps": [
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m0",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m0"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m1",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m1"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m2",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m2"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m3",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m3"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m4",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m4"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m5",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m5"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m6",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m6"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m7",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m7"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m8",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m8"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m9",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m9"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m10",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m10"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m11",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m11"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m12",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m12"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m13",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m13"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m14",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m14"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m15",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m15"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m16",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m16"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m17",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m17"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m18",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m18"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m19",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m19"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m20",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m20"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m21",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m21"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m22",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m22"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m23",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m23"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m24",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m24"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m25",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m25"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m26",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m26"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m27",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m27"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m28",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m28"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m29",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m29"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m30",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m30"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m31",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m31"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m32",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m32"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m33",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m33"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m34",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m34"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m35",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m35"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m36",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m36"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m37",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m37"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m38",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m38"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m39",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m39"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m40",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m40"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m41",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m41"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m42",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m42"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m43",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m43"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m44",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m44"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m45",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m45"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m46",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m46"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m47",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m47"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m48",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m48"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m49",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m49"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m50",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m50"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m51",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m51"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m52",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m52"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m53",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m53"
+}
+},
+{
+"req": {
+"level": "info",
+"op": "log",
+"task": "",
+"text": "m54",
+"user": "root"
+},
+"resp": {
+"line": "t=0 INFO - m54"
+}
+},
+{
+"req": {
+"count": 50,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 INFO - m5",
+"t=0 INFO - m6",
+"t=0 INFO - m7",
+"t=0 INFO - m8",
+"t=0 INFO - m9",
+"t=0 INFO - m10",
+"t=0 INFO - m11",
+"t=0 INFO - m12",
+"t=0 INFO - m13",
+"t=0 INFO - m14",
+"t=0 INFO - m15",
+"t=0 INFO - m16",
+"t=0 INFO - m17",
+"t=0 INFO - m18",
+"t=0 INFO - m19",
+"t=0 INFO - m20",
+"t=0 INFO - m21",
+"t=0 INFO - m22",
+"t=0 INFO - m23",
+"t=0 INFO - m24",
+"t=0 INFO - m25",
+"t=0 INFO - m26",
+"t=0 INFO - m27",
+"t=0 INFO - m28",
+"t=0 INFO - m29",
+"t=0 INFO - m30",
+"t=0 INFO - m31",
+"t=0 INFO - m32",
+"t=0 INFO - m33",
+"t=0 INFO - m34",
+"t=0 INFO - m35",
+"t=0 INFO - m36",
+"t=0 INFO - m37",
+"t=0 INFO - m38",
+"t=0 INFO - m39",
+"t=0 INFO - m40",
+"t=0 INFO - m41",
+"t=0 INFO - m42",
+"t=0 INFO - m43",
+"t=0 INFO - m44",
+"t=0 INFO - m45",
+"t=0 INFO - m46",
+"t=0 INFO - m47",
+"t=0 INFO - m48",
+"t=0 INFO - m49",
+"t=0 INFO - m50",
+"t=0 INFO - m51",
+"t=0 INFO - m52",
+"t=0 INFO - m53",
+"t=0 INFO - m54"
+]
+}
+},
+{
+"req": {
+"count": 3,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 INFO - m52",
+"t=0 INFO - m53",
+"t=0 INFO - m54"
+]
+}
+},
+{
+"req": {
+"count": 1,
+"op": "logs",
+"user": "root"
+},
+"resp": {
+"lines": [
+"t=0 INFO - m54"
+]
+}
+}
+]
+}
+]

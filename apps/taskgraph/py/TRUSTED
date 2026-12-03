@@ -1,0 +1,11 @@
+src/taskgraph/canon.py
+tests/test_cases_access.py
+tests/test_cases_argv.py
+tests/test_cases_cron.py
+tests/test_cases_graph.py
+tests/test_cases_logs.py
+tests/test_cases_pacing.py
+tests/test_cases_sched.py
+tests/test_cases_state.py
+tests/test_cases_store.py
+tests/test_cases_time.py

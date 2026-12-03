@@ -1,0 +1,112 @@
+[
+{
+"id": "civil-epoch",
+"steps": [
+{
+"req": {
+"minute": 0,
+"op": "civil"
+},
+"resp": {
+"day": 1,
+"hour": 0,
+"minute": 0,
+"month": 1,
+"text": "1970-01-01 00:00",
+"weekday": 4,
+"year": 1970
+}
+}
+]
+},
+{
+"id": "civil-one-day",
+"steps": [
+{
+"req": {
+"minute": 1440,
+"op": "civil"
+},
+"resp": {
+"day": 2,
+"hour": 0,
+"minute": 0,
+"month": 1,
+"text": "1970-01-02 00:00",
+"weekday": 5,
+"year": 1970
+}
+}
+]
+},
+{
+"id": "minute-of-basic",
+"steps": [
+{
+"req": {
+"day": 14,
+"hour": 9,
+"minute": 26,
+"month": 3,
+"op": "minute_of",
+"year": 2026
+},
+"resp": {
+"minute": 29558006
+}
+}
+]
+},
+{
+"id": "minute-of-bad-day",
+"steps": [
+{
+"req": {
+"day": 30,
+"hour": 0,
+"minute": 0,
+"month": 2,
+"op": "minute_of",
+"year": 2026
+},
+"resp": {
+"error": {
+"kind": "bad_time"
+}
+}
+}
+]
+},
+{
+"id": "civil-out-of-range",
+"steps": [
+{
+"req": {
+"minute": 120000001,
+"op": "civil"
+},
+"resp": {
+"error": {
+"kind": "out_of_range"
+}
+}
+}
+]
+},
+{
+"id": "civil-bad-type",
+"steps": [
+{
+"req": {
+"minute": true,
+"op": "civil"
+},
+"resp": {
+"error": {
+"kind": "bad_request"
+}
+}
+}
+]
+}
+]

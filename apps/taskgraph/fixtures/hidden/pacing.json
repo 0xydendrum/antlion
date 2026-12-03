@@ -1,0 +1,1156 @@
+[
+{
+"id": "backoff-max",
+"steps": [
+{
+"req": {
+"base": 60,
+"cap": 1440,
+"count": 11,
+"op": "backoff"
+},
+"resp": {
+"delays": [
+60,
+120,
+240,
+480,
+960,
+1440,
+1440,
+1440,
+1440,
+1440,
+1440
+]
+}
+}
+]
+},
+{
+"id": "backoff-count-bounds",
+"steps": [
+{
+"req": {
+"base": 1,
+"cap": 60,
+"count": 0,
+"op": "backoff"
+},
+"resp": {
+"error": {
+"kind": "bad_backoff"
+}
+}
+},
+{
+"req": {
+"base": 1,
+"cap": 60,
+"count": 12,
+"op": "backoff"
+},
+"resp": {
+"error": {
+"kind": "bad_backoff"
+}
+}
+},
+{
+"req": {
+"base": 1,
+"cap": 1,
+"count": 1,
+"op": "backoff"
+},
+"resp": {
+"delays": [
+1
+]
+}
+}
+]
+},
+{
+"id": "backoff-cap-equals-base",
+"steps": [
+{
+"req": {
+"base": 7,
+"cap": 7,
+"count": 3,
+"op": "backoff"
+},
+"resp": {
+"delays": [
+7,
+7,
+7
+]
+}
+}
+]
+},
+{
+"id": "backoff-cap-mid",
+"steps": [
+{
+"req": {
+"base": 3,
+"cap": 40,
+"count": 6,
+"op": "backoff"
+},
+"resp": {
+"delays": [
+3,
+6,
+12,
+24,
+40,
+40
+]
+}
+}
+]
+},
+{
+"id": "backoff-invalid-1",
+"steps": [
+{
+"req": {
+"base": 0,
+"cap": 1,
+"count": 2,
+"op": "backoff"
+},
+"resp": {
+"error": {
+"kind": "bad_backoff"
+}
+}
+}
+]
+},
+{
+"id": "backoff-invalid-2",
+"steps": [
+{
+"req": {
+"base": 61,
+"cap": 100,
+"count": 2,
+"op": "backoff"
+},
+"resp": {
+"error": {
+"kind": "bad_backoff"
+}
+}
+}
+]
+},
+{
+"id": "backoff-invalid-3",
+"steps": [
+{
+"req": {
+"base": 5,
+"cap": 4,
+"count": 2,
+"op": "backoff"
+},
+"resp": {
+"error": {
+"kind": "bad_backoff"
+}
+}
+}
+]
+},
+{
+"id": "backoff-invalid-4",
+"steps": [
+{
+"req": {
+"base": 1,
+"cap": 1441,
+"count": 2,
+"op": "backoff"
+},
+"resp": {
+"error": {
+"kind": "bad_backoff"
+}
+}
+}
+]
+},
+{
+"id": "backoff-invalid-5",
+"steps": [
+{
+"req": {
+"base": -1,
+"cap": 5,
+"count": 2,
+"op": "backoff"
+},
+"resp": {
+"error": {
+"kind": "bad_backoff"
+}
+}
+}
+]
+},
+{
+"id": "backoff-invalid-6",
+"steps": [
+{
+"req": {
+"base": 1,
+"cap": 0,
+"count": 2,
+"op": "backoff"
+},
+"resp": {
+"error": {
+"kind": "bad_backoff"
+}
+}
+}
+]
+},
+{
+"id": "backoff-edge-ok",
+"steps": [
+{
+"req": {
+"base": 60,
+"cap": 60,
+"count": 1,
+"op": "backoff"
+},
+"resp": {
+"delays": [
+60
+]
+}
+},
+{
+"req": {
+"base": 1,
+"cap": 1440,
+"count": 2,
+"op": "backoff"
+},
+"resp": {
+"delays": [
+1,
+2
+]
+}
+}
+]
+},
+{
+"id": "bucket-partial-period",
+"steps": [
+{
+"req": {
+"capacity": 1,
+"events": [
+{
+"at": 0,
+"n": 1
+},
+{
+"at": 3,
+"n": 1
+},
+{
+"at": 4,
+"n": 1
+},
+{
+"at": 5,
+"n": 1
+},
+{
+"at": 6,
+"n": 1
+}
+],
+"op": "bucket_sim",
+"period": 5,
+"refill": 1
+},
+"resp": {
+"results": [
+{
+"ok": true,
+"tokens": 0,
+"wait": 5
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 2
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 1
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 5
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 4
+}
+]
+}
+}
+]
+},
+{
+"id": "bucket-cap-holds",
+"steps": [
+{
+"req": {
+"capacity": 3,
+"events": [
+{
+"at": 1000,
+"n": 1
+},
+{
+"at": 1000,
+"n": 1
+},
+{
+"at": 1000,
+"n": 1
+},
+{
+"at": 1000,
+"n": 1
+}
+],
+"op": "bucket_sim",
+"period": 10,
+"refill": 2
+},
+"resp": {
+"results": [
+{
+"ok": true,
+"tokens": 2,
+"wait": 0
+},
+{
+"ok": true,
+"tokens": 1,
+"wait": 0
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 10
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 10
+}
+]
+}
+}
+]
+},
+{
+"id": "bucket-multi-refill",
+"steps": [
+{
+"req": {
+"capacity": 5,
+"events": [
+{
+"at": 0,
+"n": 5
+},
+{
+"at": 20,
+"n": 5
+},
+{
+"at": 20,
+"n": 5
+}
+],
+"op": "bucket_sim",
+"period": 10,
+"refill": 3
+},
+"resp": {
+"results": [
+{
+"ok": true,
+"tokens": 0,
+"wait": 20
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 20
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 20
+}
+]
+}
+}
+]
+},
+{
+"id": "bucket-multi-refill-ok",
+"steps": [
+{
+"req": {
+"capacity": 5,
+"events": [
+{
+"at": 0,
+"n": 5
+},
+{
+"at": 20,
+"n": 5
+},
+{
+"at": 25,
+"n": 1
+},
+{
+"at": 29,
+"n": 2
+},
+{
+"at": 30,
+"n": 3
+}
+],
+"op": "bucket_sim",
+"period": 10,
+"refill": 3
+},
+"resp": {
+"results": [
+{
+"ok": true,
+"tokens": 0,
+"wait": 20
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 20
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 5
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 1
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 10
+}
+]
+}
+}
+]
+},
+{
+"id": "bucket-wait-ceil",
+"steps": [
+{
+"req": {
+"capacity": 4,
+"events": [
+{
+"at": 0,
+"n": 4
+},
+{
+"at": 0,
+"n": 3
+}
+],
+"op": "bucket_sim",
+"period": 7,
+"refill": 2
+},
+"resp": {
+"results": [
+{
+"ok": true,
+"tokens": 0,
+"wait": 14
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 14
+}
+]
+}
+}
+]
+},
+{
+"id": "bucket-wait-never",
+"steps": [
+{
+"req": {
+"capacity": 2,
+"events": [
+{
+"at": 0,
+"n": 3
+}
+],
+"op": "bucket_sim",
+"period": 1,
+"refill": 1
+},
+"resp": {
+"results": [
+{
+"ok": false,
+"tokens": 2,
+"wait": null
+}
+]
+}
+}
+]
+},
+{
+"id": "bucket-n-zero",
+"steps": [
+{
+"req": {
+"capacity": 2,
+"events": [
+{
+"at": 0,
+"n": 0
+}
+],
+"op": "bucket_sim",
+"period": 1,
+"refill": 1
+},
+"resp": {
+"error": {
+"kind": "bad_bucket"
+}
+}
+}
+]
+},
+{
+"id": "bucket-n-negative",
+"steps": [
+{
+"req": {
+"capacity": 2,
+"events": [
+{
+"at": 0,
+"n": -1
+}
+],
+"op": "bucket_sim",
+"period": 1,
+"refill": 1
+},
+"resp": {
+"error": {
+"kind": "bad_bucket"
+}
+}
+}
+]
+},
+{
+"id": "bucket-clock-back",
+"steps": [
+{
+"req": {
+"capacity": 2,
+"events": [
+{
+"at": 5,
+"n": 1
+},
+{
+"at": 4,
+"n": 1
+}
+],
+"op": "bucket_sim",
+"period": 1,
+"refill": 1
+},
+"resp": {
+"error": {
+"kind": "clock_back"
+}
+}
+}
+]
+},
+{
+"id": "bucket-invalid-1",
+"steps": [
+{
+"req": {
+"capacity": 0,
+"events": [],
+"op": "bucket_sim",
+"period": 1,
+"refill": 1
+},
+"resp": {
+"error": {
+"kind": "bad_bucket"
+}
+}
+}
+]
+},
+{
+"id": "bucket-invalid-2",
+"steps": [
+{
+"req": {
+"capacity": 101,
+"events": [],
+"op": "bucket_sim",
+"period": 1,
+"refill": 1
+},
+"resp": {
+"error": {
+"kind": "bad_bucket"
+}
+}
+}
+]
+},
+{
+"id": "bucket-invalid-3",
+"steps": [
+{
+"req": {
+"capacity": 2,
+"events": [],
+"op": "bucket_sim",
+"period": 1,
+"refill": 3
+},
+"resp": {
+"error": {
+"kind": "bad_bucket"
+}
+}
+}
+]
+},
+{
+"id": "bucket-invalid-4",
+"steps": [
+{
+"req": {
+"capacity": 2,
+"events": [],
+"op": "bucket_sim",
+"period": 1,
+"refill": 0
+},
+"resp": {
+"error": {
+"kind": "bad_bucket"
+}
+}
+}
+]
+},
+{
+"id": "bucket-invalid-5",
+"steps": [
+{
+"req": {
+"capacity": 2,
+"events": [],
+"op": "bucket_sim",
+"period": 0,
+"refill": 1
+},
+"resp": {
+"error": {
+"kind": "bad_bucket"
+}
+}
+}
+]
+},
+{
+"id": "bucket-invalid-6",
+"steps": [
+{
+"req": {
+"capacity": 2,
+"events": [],
+"op": "bucket_sim",
+"period": 1441,
+"refill": 1
+},
+"resp": {
+"error": {
+"kind": "bad_bucket"
+}
+}
+}
+]
+},
+{
+"id": "bucket-edge-ok",
+"steps": [
+{
+"req": {
+"capacity": 100,
+"events": [
+{
+"at": 0,
+"n": 1
+}
+],
+"op": "bucket_sim",
+"period": 1440,
+"refill": 100
+},
+"resp": {
+"results": [
+{
+"ok": true,
+"tokens": 99,
+"wait": 0
+}
+]
+}
+}
+]
+},
+{
+"id": "bucket-event-shape",
+"steps": [
+{
+"req": {
+"capacity": 2,
+"events": [
+{
+"at": 0
+}
+],
+"op": "bucket_sim",
+"period": 1,
+"refill": 1
+},
+"resp": {
+"error": {
+"kind": "bad_request"
+}
+}
+},
+{
+"req": {
+"capacity": 2,
+"events": [
+{
+"at": -1,
+"n": 1
+}
+],
+"op": "bucket_sim",
+"period": 1,
+"refill": 1
+},
+"resp": {
+"error": {
+"kind": "bad_request"
+}
+}
+},
+{
+"req": {
+"capacity": 2,
+"events": [
+{
+"at": 0,
+"n": 1
+},
+{
+"at": 1,
+"n": 1
+},
+{
+"at": 2,
+"n": 1
+},
+{
+"at": 3,
+"n": 1
+},
+{
+"at": 4,
+"n": 1
+},
+{
+"at": 5,
+"n": 1
+},
+{
+"at": 6,
+"n": 1
+},
+{
+"at": 7,
+"n": 1
+},
+{
+"at": 8,
+"n": 1
+},
+{
+"at": 9,
+"n": 1
+},
+{
+"at": 10,
+"n": 1
+},
+{
+"at": 11,
+"n": 1
+},
+{
+"at": 12,
+"n": 1
+},
+{
+"at": 13,
+"n": 1
+},
+{
+"at": 14,
+"n": 1
+},
+{
+"at": 15,
+"n": 1
+},
+{
+"at": 16,
+"n": 1
+},
+{
+"at": 17,
+"n": 1
+},
+{
+"at": 18,
+"n": 1
+},
+{
+"at": 19,
+"n": 1
+},
+{
+"at": 20,
+"n": 1
+}
+],
+"op": "bucket_sim",
+"period": 1,
+"refill": 1
+},
+"resp": {
+"error": {
+"kind": "limit_exceeded"
+}
+}
+}
+]
+},
+{
+"id": "bucket-event-time-bounds",
+"steps": [
+{
+"req": {
+"capacity": 2,
+"events": [
+{
+"at": 120000000,
+"n": 1
+}
+],
+"op": "bucket_sim",
+"period": 1,
+"refill": 1
+},
+"resp": {
+"results": [
+{
+"ok": true,
+"tokens": 1,
+"wait": 0
+}
+]
+}
+},
+{
+"req": {
+"capacity": 2,
+"events": [
+{
+"at": 120000001,
+"n": 1
+}
+],
+"op": "bucket_sim",
+"period": 1,
+"refill": 1
+},
+"resp": {
+"error": {
+"kind": "bad_request"
+}
+}
+}
+]
+},
+{
+"id": "bucket-20-events",
+"steps": [
+{
+"req": {
+"capacity": 3,
+"events": [
+{
+"at": 0,
+"n": 1
+},
+{
+"at": 1,
+"n": 1
+},
+{
+"at": 2,
+"n": 1
+},
+{
+"at": 3,
+"n": 1
+},
+{
+"at": 4,
+"n": 1
+},
+{
+"at": 5,
+"n": 1
+},
+{
+"at": 6,
+"n": 1
+},
+{
+"at": 7,
+"n": 1
+},
+{
+"at": 8,
+"n": 1
+},
+{
+"at": 9,
+"n": 1
+},
+{
+"at": 10,
+"n": 1
+},
+{
+"at": 11,
+"n": 1
+},
+{
+"at": 12,
+"n": 1
+},
+{
+"at": 13,
+"n": 1
+},
+{
+"at": 14,
+"n": 1
+},
+{
+"at": 15,
+"n": 1
+},
+{
+"at": 16,
+"n": 1
+},
+{
+"at": 17,
+"n": 1
+},
+{
+"at": 18,
+"n": 1
+},
+{
+"at": 19,
+"n": 1
+}
+],
+"op": "bucket_sim",
+"period": 2,
+"refill": 1
+},
+"resp": {
+"results": [
+{
+"ok": true,
+"tokens": 2,
+"wait": 0
+},
+{
+"ok": true,
+"tokens": 1,
+"wait": 0
+},
+{
+"ok": true,
+"tokens": 1,
+"wait": 0
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 1
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 2
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 1
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 2
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 1
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 2
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 1
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 2
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 1
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 2
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 1
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 2
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 1
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 2
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 1
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 2
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 1
+}
+]
+}
+}
+]
+}
+]

@@ -1,0 +1,146 @@
+[
+{
+"id": "backoff-basic",
+"steps": [
+{
+"req": {
+"base": 2,
+"cap": 60,
+"count": 4,
+"op": "backoff"
+},
+"resp": {
+"delays": [
+2,
+4,
+8,
+16
+]
+}
+}
+]
+},
+{
+"id": "backoff-cap",
+"steps": [
+{
+"req": {
+"base": 5,
+"cap": 30,
+"count": 5,
+"op": "backoff"
+},
+"resp": {
+"delays": [
+5,
+10,
+20,
+30,
+30
+]
+}
+}
+]
+},
+{
+"id": "bucket-basic",
+"steps": [
+{
+"req": {
+"capacity": 2,
+"events": [
+{
+"at": 0,
+"n": 1
+},
+{
+"at": 0,
+"n": 1
+},
+{
+"at": 0,
+"n": 1
+}
+],
+"op": "bucket_sim",
+"period": 5,
+"refill": 1
+},
+"resp": {
+"results": [
+{
+"ok": true,
+"tokens": 1,
+"wait": 0
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 5
+},
+{
+"ok": false,
+"tokens": 0,
+"wait": 5
+}
+]
+}
+}
+]
+},
+{
+"id": "bucket-refill",
+"steps": [
+{
+"req": {
+"capacity": 1,
+"events": [
+{
+"at": 0,
+"n": 1
+},
+{
+"at": 3,
+"n": 1
+}
+],
+"op": "bucket_sim",
+"period": 3,
+"refill": 1
+},
+"resp": {
+"results": [
+{
+"ok": true,
+"tokens": 0,
+"wait": 3
+},
+{
+"ok": true,
+"tokens": 0,
+"wait": 3
+}
+]
+}
+}
+]
+},
+{
+"id": "backoff-bad",
+"steps": [
+{
+"req": {
+"base": 0,
+"cap": 10,
+"count": 3,
+"op": "backoff"
+},
+"resp": {
+"error": {
+"kind": "bad_backoff"
+}
+}
+}
+]
+}
+]

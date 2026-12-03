@@ -1,0 +1,17 @@
+[project]
+name = "taskgraph"
+version = "0.1.0"
+description = "antlion app 2: a job scheduler on a simulated clock (no dependencies)"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
