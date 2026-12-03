@@ -1,0 +1,9 @@
+services:
+  default:
+    image: antlion-sandbox:0.1
+    user: root
+    command: tail -f /dev/null
+    network_mode: none
+    init: true
+    volumes:
+      - ./grader:/opt/antlion/grader:ro
