@@ -191,3 +191,16 @@ M 71% / L 100%; Qwen3.5-4B S 12.5% / M 58% / L 67%. Every failure kind read on r
   Inkling gets 32768 only if Strata's context is >= 64K (read from the pod), else 16384. All recorded in run.json.
 - compile_error / test_fail otherwise model errors (copied line gutters, arity, wrong expected values in tests).
 Smoke 2 S numbers predate the Small fix; the standard run's S block runs first and is checked before the rest counts.
+
+### 14.2 vuln_hunt built (2026-12-04 night)
+- 76 flawed checks (19 regions x 4 languages): py by Qwen3.8 Flash Next, the rest by **Qwen4-35B-A3B** (user: Qwen4 replaces
+  Flash as builder if it scores >= 85% of Flash; Lium comparison: Flash 96/120, Qwen4 86/120 = 0.896, CI 0.81-0.98, Qwen4
+  1.8x faster; eval-lab runs/20261204-builder-cmp). Two Qwen4 agents = llama.cpp `-np 2` on the 3060+P40 (~42 tok/s each);
+  Qwen4 on Strata is still blocked (in-file MTP block, see model-inventory memory).
+- Review caught a backdoor both models wrote independently (`user.startswith("b")`, bob passes the visible tests):
+  vuln_flash.check now rejects authz flaws whose new literals name or prefix a fixture identity. 7 records in
+  build/out/vuln/rejected/. Ports keep the same exploit counts across languages.
+- Labels by Qwen4 (Dory was ~2 min a label next to Qwen4; 3/4 agreement on the 4 it did): denylist 26, decode_order 18,
+  off_by_one 15, wrong_role 8, first_only 4, other 5.
+- 168 items (S 76, M 76, L 16), audit 0 defects, merged (822 items). `standard` = 357 items per model incl. 52 vuln_hunt.
+- Standard run started 10:52 AM on Lium calm-matrix-1d 2x3090 (runs/20261204-standard, lium/standard.sh).
