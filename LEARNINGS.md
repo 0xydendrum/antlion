@@ -92,3 +92,18 @@ Mistakes found and fixed: symptom, wrong assumption, evidence, root cause, fix, 
 - **Fix:** select() interleaves sites by app (seed), sorted inside each app; the first app depends on the category.
 - **Rule:** After writing any sampler, count what it picks along every axis the benchmark claims to cover.
 - **Verification:** tests/host/test_items.py::test_select_alternates_apps; standard now 3+3 sites per category (S/M)
+
+## Small hid what a deleted check or a stub needs, so S scored below M (al-2026-12-04-2)
+- **Symptom:** Smoke 2: both models scored lower at S than at M (Qwen 12.5% vs 58%, Inkling 54% vs 71%); security_fix S
+  failed in nearly every language while M passed 4/4; build_spec S failed to compile in go/js/rs.
+- **Wrong assumption:** That "signatures of the functions it calls" covers what the fix needs.
+- **Evidence:** security_fix.S.ledgerline.sec-authz-void.go: the gold is `Require(c.Ledger, c.User, "write")`, the prompt
+  showed no Require, no role model; the reply invented roles admin/owner. build_spec.S.taskgraph.clock.from_parts.go:
+  no callees (a stub calls nothing), TgError shown without its pointer-receiver Error(), MaxMinute unknown (kind: real model replies)
+- **Root cause:** Callees came from the start-state function only; a stub or a deleted check calls nothing. Type
+  context had no methods (Go/Rust) and no constants.
+- **Fix:** Small also lists the callees of the base function (one level deeper for helpers only the base calls), each
+  with its first doc lines; type context adds Go/Rust method signatures and named constants. Bodies never leave the base.
+- **Rule:** When a size scores above a smaller one, read the smaller size's prompts before believing the numbers.
+- **Verification:** tests/host/test_prompts.py::test_small_context_lists_what_the_original_function_needs; rendered
+  S prompts for the failing items now show Require + Can (read, write, admin), DaysInMonth, *TgError, MaxMinute
