@@ -147,3 +147,18 @@ OK and an API key. GitHub push.
 ## 12. Not in v1
 TypeScript and other languages, real open-source repos, LLM-judged qualities, multi-turn user simulation, a
 leaderboard site, PyPI release, a model launcher, harness-vs-weights studies.
+
+## 13. Status at pause (2026-12-03 ~9:40 PM EST, paused by the user after the audits)
+Done:
+- 2 apps x 4 languages, every tree passes build/check_port.py; ports fuzzed against the Python reference, 0 mismatches.
+- Grader (54 tests), host side (113 tests), tamper suite on real items (16/16 attacks fail), metrics + HTML report.
+- **654 audited items, all 6 categories x S/M/L x 4 languages** (items/AUDIT.md, MANIFEST.sha256): bug_hunt 112,
+  build_spec 112, debug_log 112, security_fix 110, write_tests 112, refactor 96 (smells written by Qwen Flash).
+- Smoke run 1 on Lium (runs/20261203-smoke): harness_error 0 on both models, but NOT publishable: most "format"
+  failures were replies cut off by the servers' default reply cap, and Small prompts lacked type definitions. Both
+  fixed (--max-tokens 16384 + token_limit failure kind; Small shows used types). LEARNINGS 8-9.
+Next (in order):
+1. Rent the 2x3090 pod (lium/pod.sh, ~8 min setup), run smoke 2 (gate), remove the pod if anything needs fixing.
+2. `standard` on both models (~2-3 h on the pod), then remove the pod.
+3. Final full audit (freeze), docs from the Flash drafts (docs/drafts/) + real numbers, scrub, Fable gate, commit.
+Lium spend so far: $1.05 + $0.39.
