@@ -162,3 +162,21 @@ Next (in order):
 2. `standard` on both models (~2-3 h on the pod), then remove the pod.
 3. Final full audit (freeze), docs from the Flash drafts (docs/drafts/) + real numbers, scrub, Fable gate, commit.
 Lium spend so far: $1.05 + $0.39.
+
+## 14. Security arm v2: vuln_hunt (user, 2026-12-04: "a much stronger security arm for the next pass")
+Why: security_fix deletes the whole check and the prompt names the function/feature, so the model only restores an
+obvious gap (smoke 1: Qwen3.5-4B 3/4 at M, 1/1 at L). Real vulnerabilities are usually a check that exists but is
+incomplete, found without a pointer.
+- New category `vuln_hunt` on the same 19 security regions (ledgerline 9, taskgraph 10) x 4 languages: the check is
+  present but flawed (incomplete denylist, decode order, off-by-one, partial match, wrong role, first-only), written by
+  Qwen Flash locally and accepted only by the mechanical rule in docs/ITEM-BUILD.md (no model judges acceptance).
+- Blind at every size (scope is the only hint), FAULT localization (M5v), graded by the existing exploit batteries
+  (6-22 hidden attack cases per region) plus the full functional suite, so narrow patches still fail.
+- Built locally: Flash writes, Dory labels flaw kinds (metadata). Inkling is a test subject, so it neither writes nor
+  filters items (author bias). Lium runs only the tests. Test subjects stay Inkling 2 Mini + Qwen3.5-4B; Qwen3.8-27B is
+  added on a pod only if the small ones score too low (user, 2026-12-04).
+- Also fixed: `select()` picked only ledgerline sites for smoke/standard (LEARNINGS al-2026-12-04-1).
+Order tonight: smoke 2 (gate, pod) -> remove pod -> Flash writes vuln_hunt (py, then js/go/rs) -> Dory labels ->
+vuln_items + audit (staged, merged) -> standard on both models incl. vuln_hunt (new pod) -> remove pod.
+Not in this pass: new security regions in the apps (would change every base tree and need a full re-audit), clean
+"no vulnerability" controls for a false-positive rate, exploit-writing (security regression test) items.

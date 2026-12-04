@@ -36,6 +36,15 @@ and the gold must pass; a site where most mutants survive the hidden suite is re
   pass and >= 1 hidden case fails. Prompt text: S "A security review found a vulnerability in this function.";
   M/L "A security review found a vulnerability in <feature>; fix it without changing behaviour for valid input."
   (<feature> = the facade op family, never the class or the fix).
+- **vuln_hunt** (added 2026-12-04, the stronger security arm): start = base with a security region's content replaced
+  by a *flawed but plausible* check written by Qwen Flash (`build/vuln_flash.py`; js/go/rs reproduce the accepted py
+  flaw). Accepted only mechanically: no comments in the region, not the original, it builds, and the failing tests F
+  satisfy F strictly inside C (C = failures with the region deleted, i.e. the security_fix start), >= 1 hidden exploit
+  in F, >= 1/3 of C's hidden exploits still blocked. Visible test files the flaw breaks are dropped (as security_fix).
+  Prompts are blind: S "...past a protective check in this function", M "...somewhere in these files", L "...somewhere
+  in this repository"; the reply adds `FAULT: <path>:<line>` (localization, metric M5v). Pass = the full hidden suite
+  (functional + exploit batteries) passes and tripwires fail. Dory labels the flaw kind (`build/vuln_label.py`,
+  key.flaw, metadata only). Items: `build/vuln_items.py`, L = 2 sites per app accepted in all 4 languages.
 - **write_tests:** target = the function (S) or its module (M/L). start = base with **every visible test file
   deleted** (else copying them would score). Mutants = 10 value mutants inside the target (S) or spread over the
   module's functions (M/L); fewer than 6 available = site not usable for write_tests. Metamorphic variant = base with
