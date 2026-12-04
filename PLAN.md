@@ -180,3 +180,14 @@ Order tonight: smoke 2 (gate, pod) -> remove pod -> Flash writes vuln_hunt (py, 
 vuln_items + audit (staged, merged) -> standard on both models incl. vuln_hunt (new pod) -> remove pod.
 Not in this pass: new security regions in the apps (would change every base tree and need a full re-audit), clean
 "no vulnerability" controls for a false-positive rate, exploit-writing (security regression test) items.
+
+### 14.1 Smoke 2 (2026-12-04, 12:30-1:32 AM EST, runs/20261204-smoke2, pod golden-eagle-23 ~$0.51)
+Gate met: 52 items per model (6 categories x S/M/L x 4 languages, both apps), harness_error 0 on both. Inkling S 54% /
+M 71% / L 100%; Qwen3.5-4B S 12.5% / M 58% / L 67%. Every failure kind read on real replies:
+- S below M for both models was an item-context gap, fixed after the run (LEARNINGS al-2026-12-04-2): Small now lists
+  the base function's callees (+1 level, with doc lines), Go/Rust methods and constants.
+- token_limit: Qwen 13 (5 degenerate loops, 4 real reasoning cut at 16384 on debug_log days_from_civil), Inkling 7
+  (counting an 80-char memo letter by letter). Standard: reply cap 32768 (Qwen's recommendation) with 64K Qwen slots;
+  Inkling gets 32768 only if Strata's context is >= 64K (read from the pod), else 16384. All recorded in run.json.
+- compile_error / test_fail otherwise model errors (copied line gutters, arity, wrong expected values in tests).
+Smoke 2 S numbers predate the Small fix; the standard run's S block runs first and is checked before the rest counts.

@@ -8,3 +8,6 @@ node_modules/
 .claude/
 build/.cache/
 build/out/vuln/**/_*.json
+build/out/vuln/flash.pid
+build/out/vuln/*.log
+build/out/vuln/stage/
