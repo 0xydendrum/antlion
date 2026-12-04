@@ -104,3 +104,7 @@ Note: shuffled test order is not available through the grader; gold is run 3 tim
 - security_fix S rs: 2 items, v1 minimum 8
 
 Write Tests reference score: min 0.9, mean 1.00 over 112 items.
+
+## Re-audit 2026-12-03 ~6:30 PM
+
+build_spec and security_fix rebuilt after two fixes (brace-language stub end line, Rust test binary) and re-audited alone: 224 audited, 2 defective dropped (security_fix S/M taskgraph sec-cron-range go: gold build_error), 222 kept. The final full audit replaces this file before the release.
