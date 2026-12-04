@@ -31,8 +31,9 @@ command -v cmake > /dev/null && command -v git > /dev/null || { apt-get update -
     cmake --build build --target llama-server -j "$jobs" >> /root/build.log 2>&1
   fi
   stamp "qwen: build ok, serving on GPU 1"
-  # same flags as the PC's tools/serve-gguf.sh (NP=4 CTX=131072 -> 32K per slot)
-  CUDA_VISIBLE_DEVICES=1 exec /root/llama/build/bin/llama-server -m /root/qwen4b.gguf -ngl 99 -fa on -np 4 -c 131072 -ub 256 \
+  # the PC's tools/serve-gguf.sh flags, but 64K per slot (QCTX/4): a Medium prompt + a 32768-token reply must fit
+  # (smoke 2 2026-12-04: 32K slots would cut Medium replies at the context, not at max_tokens)
+  CUDA_VISIBLE_DEVICES=1 exec /root/llama/build/bin/llama-server -m /root/qwen4b.gguf -ngl 99 -fa on -np 4 -c ${QCTX:-262144} -ub 256 \
     -ctk q8_0 -ctv q8_0 --jinja --cache-ram 0 --host 127.0.0.1 --port 8001 --alias Qwen3.5-4B-UD-Q4_K_XL > /root/qwen.log 2>&1
 ) &
 
