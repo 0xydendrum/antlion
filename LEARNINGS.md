@@ -65,3 +65,21 @@ Mistakes found and fixed: symptom, wrong assumption, evidence, root cause, fix, 
 - **Verification:** Both earlier Flash smells re-checked: ACCEPT
 - **Also:** `pgrep -f '[x]yz'` still matches the calling shell when the same command line contains `xyz` elsewhere
   (exit 144 twice today): list PIDs in one command, kill them in another.
+
+## Smoke 'format' failures were replies cut off while thinking (al-2026-12-03-8)
+- **Symptom:** Smoke run 1: 8-9 format failures per model; the reply text was Strata's 'No answer: the model used all of the reply's token limit while thinking'.
+- **Wrong assumption:** That the servers' default reply cap is large enough for thinking models, so no max_tokens was set.
+- **Evidence:** runs/20261203-smoke eval logs: stop_reason max_tokens on the format failures (kind: real model replies)
+- **Root cause:** antlion run passed no max_tokens; Strata's default cap is small; the scorer filed the empty reply as a format error.
+- **Fix:** --max-tokens (default 16384) on every model call; a reply that ends at max_tokens is scored token_limit, not format.
+- **Rule:** Set the reply cap explicitly for every model and record it in the run manifest; never let a server default decide.
+- **Verification:** tests/host/test_grade.py::test_reply_cut_off_while_thinking_is_token_limit; smoke run 2
+
+## Small items in typed languages asked the model to guess types (al-2026-12-03-9)
+- **Symptom:** Smoke run 1: Small Rust replies used invented fields, error types and conversions (E0609, E0425, E0277).
+- **Wrong assumption:** That a function plus its callees' signatures is enough context in every language.
+- **Evidence:** compiler output in the smoke logs for build_spec/security_fix/bug_hunt S rs (kind: real model replies)
+- **Root cause:** The Small prompt had no type definitions; Python hides this, Rust and Go do not.
+- **Fix:** Small prompts add the declarations of the app's own types the function or its callee signatures name (<= 60 lines).
+- **Rule:** Check that each scope gives a careful reader everything needed in every language, not just in Python.
+- **Verification:** tests/host/test_prompts.py::test_small_prompt_includes_used_type_definitions; smoke run 2
