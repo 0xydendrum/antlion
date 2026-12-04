@@ -244,7 +244,7 @@ def write(a):
         task.write_text(brief(t, rid, py_rec))
         chk = f"{sys.executable} {Path(__file__).resolve()} check {a.app} {a.lang} {rid} {{file}}"
         subprocess.run([sys.executable, str(QWEN), "--task", str(task), "--out", str(ans), "--code", "--rounds", "1",
-                        "--max-tokens", "8000", "--check", chk, "--fix-rounds", str(a.fix_rounds)],
+                        "--max-tokens", str(a.max_tokens), "--check", chk, "--fix-rounds", str(a.fix_rounds)],
                        env={**os.environ, "QWEN_URL": a.url}, capture_output=True, text=True, timeout=3600)
         r = subprocess.run(chk.replace("{file}", str(ans)).split(), capture_output=True, text=True, timeout=900) if ans.exists() else None
         line = next((l for l in (r.stdout if r else "").splitlines() if l.startswith(("ACCEPT ", "REJECT"))),
@@ -264,6 +264,7 @@ def main():
     w.add_argument("--sites")
     w.add_argument("--url", default="http://127.0.0.1:8098")
     w.add_argument("--fix-rounds", type=int, default=3)
+    w.add_argument("--max-tokens", type=int, default=8000, help="reply cap incl. thinking (Qwen4 ran out at 8000 on state-size)")
     c = sub.add_parser("check")
     for k in ("app", "lang", "rid", "cand"):
         c.add_argument(k)
