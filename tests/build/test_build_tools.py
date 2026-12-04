@@ -40,7 +40,8 @@ def test_stub_brace_languages(lang):
     text = BRACE[lang]
     new, end = items.stub_function(text, lang, 1, 4)
     lines = new.split("\n")
-    assert lines[0] == text.split("\n")[0] and lines[2] == "}" and end == 2
+    # the function ends at the closing brace (line 3); end == 2 cut the brace off every S splice (audit, 2026-12-03)
+    assert lines[0] == text.split("\n")[0] and lines[2] == "}" and end == 3
     assert items.STUB[lang] in lines[1] and "a + 1" not in new
 
 

@@ -1,6 +1,6 @@
 # antlion item audit
 
-121 items audited in 238 s wall time (4 containers at a time); 0 defective (dropped), 121 kept, defects among kept: 0.
+560 items audited in 2856 s wall time (4 containers at a time); 61 defective (dropped), 499 kept, defects among kept: 0.
 
 Refactor items are authored later and are not in this audit.
 
@@ -8,30 +8,90 @@ Note: shuffled test order is not available through the grader; gold is run 3 tim
 
 ## Kept items
 
-| category | size | py |
-|---|---|---|
-| bug_hunt | S | 12 |
-| bug_hunt | M | 12 |
-| bug_hunt | L | 4 |
-| debug_log | S | 12 |
-| debug_log | M | 12 |
-| debug_log | L | 4 |
-| build_spec | S | 12 |
-| build_spec | M | 12 |
-| build_spec | L | 4 |
-| security_fix | S | 3 |
-| security_fix | M | 3 |
-| security_fix | L | 3 |
-| write_tests | S | 12 |
-| write_tests | M | 12 |
-| write_tests | L | 4 |
-| refactor | S | 0 |
-| refactor | M | 0 |
-| refactor | L | 0 |
+| category | size | py | js | go | rs |
+|---|---|---|---|---|---|
+| bug_hunt | S | 12 | 12 | 12 | 12 |
+| bug_hunt | M | 12 | 12 | 12 | 12 |
+| bug_hunt | L | 4 | 4 | 4 | 4 |
+| debug_log | S | 12 | 12 | 12 | 12 |
+| debug_log | M | 12 | 12 | 12 | 12 |
+| debug_log | L | 4 | 4 | 4 | 4 |
+| build_spec | S | 12 | 0 | 0 | 0 |
+| build_spec | M | 12 | 12 | 12 | 12 |
+| build_spec | L | 4 | 4 | 4 | 4 |
+| security_fix | S | 12 | 12 | 11 | 2 |
+| security_fix | M | 12 | 12 | 11 | 2 |
+| security_fix | L | 4 | 4 | 4 | 1 |
+| write_tests | S | 12 | 12 | 12 | 12 |
+| write_tests | M | 12 | 12 | 12 | 12 |
+| write_tests | L | 4 | 4 | 4 | 4 |
+| refactor | S | 0 | 0 | 0 | 0 |
+| refactor | M | 0 | 0 | 0 | 0 |
+| refactor | L | 0 | 0 | 0 | 0 |
 
 ## Defects
 
-(none)
+- build_spec.S.ledgerline.reports.running_balance.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rulefmt.enter.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rulefmt.parse_and.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rulefmt.parse_or.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rules.apply_rules.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rules.eval_expr.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.clock.from_parts.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.pacing.delay.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.pacing.delay_table.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.sched.set_deps.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.sched.set_limits.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.state.json_depth.go: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.reports.running_balance.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rulefmt.enter.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rulefmt.parse_and.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rulefmt.parse_or.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rules.apply_rules.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rules.eval_expr.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.clock.from_parts.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.pacing.delay.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.pacing.delay_table.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.sched.set_deps.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.sched.set_limits.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.state.json_depth.js: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.reports.running_balance.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rulefmt.enter.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rulefmt.parse_and.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rulefmt.parse_or.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rules.apply_rules.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.ledgerline.rules.eval_expr.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.clock.from_parts.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.pacing.delay.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.pacing.delay_table.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.sched.set_deps.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.sched.set_limits.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- build_spec.S.taskgraph.state.json_depth.rs: splice span does not reproduce the base file with the gold function; gold run status build_error
+- security_fix.L.ledgerline.sec-csv-formula.rs: visible tests fail on the start state: ['ledgerline::cases::case_csv__csv_format_guard', 'ledgerline::cases::case_files__export_csv']
+- security_fix.L.ledgerline.sec-html.rs: visible tests fail on the start state: ['ledgerline::cases::case_files__export_html', 'ledgerline::cases::case_files__html_escape_op']
+- security_fix.L.taskgraph.sec-state-depth.rs: visible tests fail on the start state: ['taskgraph::cases::case_state__load_too_deep', 'taskgraph::unit::state_limits_and_depth']
+- security_fix.M.taskgraph.sec-cron-range.go: gold run status build_error
+- security_fix.M.ledgerline.sec-authz-void.rs: visible tests fail on the start state: ['ledgerline::cases::case_auth__auth_viewer_read_only']
+- security_fix.M.ledgerline.sec-csv-formula.rs: visible tests fail on the start state: ['ledgerline::cases::case_csv__csv_format_guard', 'ledgerline::cases::case_files__export_csv']
+- security_fix.M.ledgerline.sec-html.rs: visible tests fail on the start state: ['ledgerline::cases::case_files__export_html', 'ledgerline::cases::case_files__html_escape_op']
+- security_fix.M.ledgerline.sec-limit-nest.rs: visible tests fail on the start state: ['ledgerline::cases::case_rules__rules_nest_limit', 'ledgerline::unit::rule_nest_limit']
+- security_fix.M.ledgerline.sec-path-abs.rs: visible tests fail on the start state: ['ledgerline::cases::case_files__files_path_reject', 'ledgerline::unit::path_normalize']
+- security_fix.M.taskgraph.sec-argv-chars.rs: visible tests fail on the start state: ['taskgraph::cases::case_argv__space_param', 'taskgraph::unit::argv_never_splits_and_rejects_injection']
+- security_fix.M.taskgraph.sec-crlf.rs: visible tests fail on the start state: ['taskgraph::cases::case_logs__format_strips_crlf', 'taskgraph::unit::log_line_cannot_be_split']
+- security_fix.M.taskgraph.sec-cron-range.rs: visible tests fail on the start state: ['taskgraph::cases::case_cron__parse_range_error', 'taskgraph::unit::cron_fields_and_next_fire']
+- security_fix.M.taskgraph.sec-path.rs: visible tests fail on the start state: ['taskgraph::cases::case_store__traversal', 'taskgraph::unit::store_paths']
+- security_fix.M.taskgraph.sec-state-depth.rs: visible tests fail on the start state: ['taskgraph::cases::case_state__load_too_deep', 'taskgraph::unit::state_limits_and_depth']
+- security_fix.S.taskgraph.sec-cron-range.go: gold run status build_error
+- security_fix.S.ledgerline.sec-authz-void.rs: visible tests fail on the start state: ['ledgerline::cases::case_auth__auth_viewer_read_only']
+- security_fix.S.ledgerline.sec-csv-formula.rs: visible tests fail on the start state: ['ledgerline::cases::case_csv__csv_format_guard', 'ledgerline::cases::case_files__export_csv']
+- security_fix.S.ledgerline.sec-html.rs: visible tests fail on the start state: ['ledgerline::cases::case_files__export_html', 'ledgerline::cases::case_files__html_escape_op']
+- security_fix.S.ledgerline.sec-limit-nest.rs: visible tests fail on the start state: ['ledgerline::cases::case_rules__rules_nest_limit', 'ledgerline::unit::rule_nest_limit']
+- security_fix.S.ledgerline.sec-path-abs.rs: visible tests fail on the start state: ['ledgerline::cases::case_files__files_path_reject', 'ledgerline::unit::path_normalize']
+- security_fix.S.taskgraph.sec-argv-chars.rs: visible tests fail on the start state: ['taskgraph::cases::case_argv__space_param', 'taskgraph::unit::argv_never_splits_and_rejects_injection']
+- security_fix.S.taskgraph.sec-crlf.rs: visible tests fail on the start state: ['taskgraph::cases::case_logs__format_strips_crlf', 'taskgraph::unit::log_line_cannot_be_split']
+- security_fix.S.taskgraph.sec-cron-range.rs: visible tests fail on the start state: ['taskgraph::cases::case_cron__parse_range_error', 'taskgraph::unit::cron_fields_and_next_fire']
+- security_fix.S.taskgraph.sec-path.rs: visible tests fail on the start state: ['taskgraph::cases::case_store__traversal', 'taskgraph::unit::store_paths']
+- security_fix.S.taskgraph.sec-state-depth.rs: visible tests fail on the start state: ['taskgraph::cases::case_state__load_too_deep', 'taskgraph::unit::state_limits_and_depth']
 
 ## Weak sites (most mutants survive the hidden suite)
 
@@ -39,7 +99,8 @@ Note: shuffled test order is not available through the grader; gold is run 3 tim
 
 ## Below the v1 minimum
 
-- security_fix M py: 3 items, v1 minimum 8
-- security_fix S py: 3 items, v1 minimum 8
+- security_fix L rs: 1 items, v1 minimum 2
+- security_fix M rs: 2 items, v1 minimum 8
+- security_fix S rs: 2 items, v1 minimum 8
 
-Write Tests reference score: min 1.0, mean 1.00 over 28 items.
+Write Tests reference score: min 0.9, mean 1.00 over 112 items.

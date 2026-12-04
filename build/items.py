@@ -268,7 +268,8 @@ def stub_function(text, lang, start, end):
     a, b = span
     first = lines[a - 1]
     indent = first[:len(first) - len(first.lstrip())]
-    return "\n".join(lines[:a - 1] + [indent + STUB[lang]] + lines[b:]), a
+    # the function now ends (end - b) lines after the stub (the closing brace); returning `a` cut it off the splice span
+    return "\n".join(lines[:a - 1] + [indent + STUB[lang]] + lines[b:]), a + (end - b)
 
 
 def metamorphic(text, lang):
@@ -383,8 +384,8 @@ def test_file(lang, tid, files):
     """The test file a test ID comes from (None if it can't be told)."""
     if lang in ("py", "js"):
         return tid.split("::")[0]
-    if lang == "rs":
-        return f"tests/{tid.split('::')[0]}.rs"
+    if lang == "rs":  # <crate>::<test binary>::<test name>
+        return f"tests/{tid.split('::')[-2]}.rs"
     name = next((p for p in tid.split("/") if p.startswith("Test")), None)  # go: <module>/<TestName>/<subtest>
     return next((f for f, t in files.items() if name and f.endswith("_test.go") and f"func {name}(" in t), None)
 

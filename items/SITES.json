@@ -1,4 +1,815 @@
 {
+ "ledgerline/go": {
+  "ledgerline.auth.require": {
+   "broad": 1,
+   "tried": 1
+  },
+  "ledgerline.auth.set_role": {
+   "broad": 1,
+   "bug_hunt": 1,
+   "debug_log": 9,
+   "tried": 11
+  },
+  "ledgerline.budget.budget_status": {
+   "bug_hunt": 3,
+   "crash": 1,
+   "debug_log": 2,
+   "tried": 6
+  },
+  "ledgerline.budget.carry_in": {
+   "bug_hunt": 2,
+   "crash": 4,
+   "debug_log": 7,
+   "timeout": 1,
+   "tried": 14
+  },
+  "ledgerline.budget.month_spent": {
+   "bug_hunt": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "ledgerline.budget.over_budget": {
+   "bug_hunt": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "ledgerline.budget.set_budget": {
+   "bug_hunt": 9,
+   "crash": 1,
+   "debug_log": 1,
+   "tried": 11
+  },
+  "ledgerline.csvfmt.format_csv": {
+   "build_error": 1,
+   "tried": 1
+  },
+  "ledgerline.csvfmt.format_row": {
+   "bug_hunt": 5,
+   "build_error": 1,
+   "crash": 1,
+   "tried": 7
+  },
+  "ledgerline.csvfmt.guard_formula": {
+   "build_error": 1,
+   "crash": 3,
+   "tried": 4
+  },
+  "ledgerline.csvfmt.parse_csv": {
+   "bug_hunt": 2,
+   "build_error": 1,
+   "crash": 8,
+   "debug_log": 3,
+   "tried": 14
+  },
+  "ledgerline.csvfmt.quote_cell": {
+   "build_error": 1,
+   "tried": 1
+  },
+  "ledgerline.dates.add_months": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.dates.days_in_month": {
+   "crash": 13,
+   "debug_log": 1,
+   "tried": 14
+  },
+  "ledgerline.dates.diff_days": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.dates.from_ordinal": {
+   "bug_hunt": 3,
+   "debug_log": 7,
+   "survived": 1,
+   "tried": 11
+  },
+  "ledgerline.dates.parse_date": {
+   "bug_hunt": 1,
+   "crash": 12,
+   "debug_log": 1,
+   "tried": 14
+  },
+  "ledgerline.dates.parse_month": {
+   "bug_hunt": 6,
+   "crash": 1,
+   "debug_log": 4,
+   "tried": 11
+  },
+  "ledgerline.dates.shift_ym": {
+   "bug_hunt": 1,
+   "crash": 1,
+   "debug_log": 9,
+   "timeout": 1,
+   "tried": 12
+  },
+  "ledgerline.dates.to_ordinal": {
+   "bug_hunt": 2,
+   "debug_log": 8,
+   "tried": 10
+  },
+  "ledgerline.exchange.escape_html": {
+   "tried": 0
+  },
+  "ledgerline.exchange.export_csv": {
+   "bug_hunt": 1,
+   "survived": 2,
+   "tried": 3
+  },
+  "ledgerline.exchange.export_html": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "ledgerline.exchange.export_json": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "ledgerline.exchange.import_csv": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "ledgerline.exchange.parse_import": {
+   "build_error": 1,
+   "crash": 6,
+   "debug_log": 7,
+   "tried": 14
+  },
+  "ledgerline.ledger.account_balance": {
+   "bug_hunt": 1,
+   "crash": 2,
+   "debug_log": 5,
+   "tried": 8
+  },
+  "ledgerline.ledger.add_account": {
+   "bug_hunt": 7,
+   "debug_log": 2,
+   "tried": 9
+  },
+  "ledgerline.ledger.add_txn": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "ledgerline.ledger.check_fields": {
+   "broad": 2,
+   "bug_hunt": 7,
+   "debug_log": 2,
+   "survived": 3,
+   "tried": 14
+  },
+  "ledgerline.ledger.edit_txn": {
+   "bug_hunt": 2,
+   "debug_log": 2,
+   "tried": 4
+  },
+  "ledgerline.ledger.get_account": {
+   "crash": 1,
+   "tried": 1
+  },
+  "ledgerline.ledger.get_txn": {
+   "crash": 1,
+   "tried": 1
+  },
+  "ledgerline.ledger.list_txns": {
+   "bug_hunt": 2,
+   "crash": 4,
+   "debug_log": 7,
+   "survived": 1,
+   "tried": 14
+  },
+  "ledgerline.ledger.void_txn": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.money.allocate": {
+   "bug_hunt": 6,
+   "crash": 3,
+   "debug_log": 1,
+   "survived": 4,
+   "tried": 14
+  },
+  "ledgerline.money.apply_bps": {
+   "bug_hunt": 6,
+   "debug_log": 2,
+   "tried": 8
+  },
+  "ledgerline.money.check_amount": {
+   "broad": 1,
+   "bug_hunt": 1,
+   "debug_log": 3,
+   "tried": 5
+  },
+  "ledgerline.money.check_currency": {
+   "crash": 1,
+   "tried": 1
+  },
+  "ledgerline.money.format_amount": {
+   "bug_hunt": 4,
+   "build_error": 2,
+   "crash": 2,
+   "debug_log": 5,
+   "survived": 1,
+   "tried": 14
+  },
+  "ledgerline.money.parse_amount": {
+   "bug_hunt": 2,
+   "build_error": 1,
+   "crash": 5,
+   "debug_log": 6,
+   "tried": 14
+  },
+  "ledgerline.money.round_div_half_even": {
+   "debug_log": 11,
+   "survived": 3,
+   "tried": 14
+  },
+  "ledgerline.money.split_even": {
+   "bug_hunt": 4,
+   "crash": 1,
+   "debug_log": 1,
+   "survived": 3,
+   "tried": 9
+  },
+  "ledgerline.rates.convert": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "ledgerline.rates.get_rate": {
+   "crash": 1,
+   "debug_log": 3,
+   "tried": 4
+  },
+  "ledgerline.rates.invert_bps": {
+   "bug_hunt": 3,
+   "crash": 2,
+   "tried": 5
+  },
+  "ledgerline.rates.set_rate": {
+   "bug_hunt": 6,
+   "crash": 1,
+   "tried": 7
+  },
+  "ledgerline.reports.monthly_summary": {
+   "bug_hunt": 1,
+   "crash": 1,
+   "debug_log": 9,
+   "tried": 11
+  },
+  "ledgerline.reports.net_worth": {
+   "build_error": 1,
+   "crash": 2,
+   "debug_log": 1,
+   "tried": 4
+  },
+  "ledgerline.reports.running_balance": {
+   "bug_hunt": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "ledgerline.reports.top_payees": {
+   "bug_hunt": 9,
+   "build_error": 1,
+   "crash": 3,
+   "survived": 1,
+   "tried": 14
+  },
+  "ledgerline.rulefmt.enter": {
+   "crash": 1,
+   "debug_log": 4,
+   "tried": 5
+  },
+  "ledgerline.rulefmt.parse_and": {
+   "build_error": 1,
+   "crash": 1,
+   "debug_log": 5,
+   "tried": 7
+  },
+  "ledgerline.rulefmt.parse_cond": {
+   "bug_hunt": 6,
+   "crash": 6,
+   "debug_log": 2,
+   "tried": 14
+  },
+  "ledgerline.rulefmt.parse_or": {
+   "build_error": 1,
+   "crash": 3,
+   "debug_log": 3,
+   "tried": 7
+  },
+  "ledgerline.rulefmt.parse_rule_line": {
+   "bug_hunt": 4,
+   "crash": 9,
+   "survived": 1,
+   "tried": 14
+  },
+  "ledgerline.rulefmt.parse_rules": {
+   "bug_hunt": 3,
+   "build_error": 1,
+   "crash": 3,
+   "debug_log": 1,
+   "tried": 8
+  },
+  "ledgerline.rulefmt.parse_unary": {
+   "crash": 9,
+   "tried": 9
+  },
+  "ledgerline.rulefmt.render_expr": {
+   "bug_hunt": 1,
+   "build_error": 4,
+   "crash": 1,
+   "debug_log": 8,
+   "tried": 14
+  },
+  "ledgerline.rulefmt.tokenize": {
+   "bug_hunt": 3,
+   "crash": 6,
+   "debug_log": 3,
+   "timeout": 2,
+   "tried": 14
+  },
+  "ledgerline.rules.apply_rules": {
+   "bug_hunt": 3,
+   "debug_log": 3,
+   "tried": 6
+  },
+  "ledgerline.rules.compare_int": {
+   "bug_hunt": 6,
+   "tried": 6
+  },
+  "ledgerline.rules.eval_cond": {
+   "bug_hunt": 9,
+   "build_error": 1,
+   "debug_log": 1,
+   "tried": 11
+  },
+  "ledgerline.rules.eval_expr": {
+   "build_error": 1,
+   "crash": 2,
+   "debug_log": 4,
+   "tried": 7
+  },
+  "ledgerline.rules.fold": {
+   "bug_hunt": 2,
+   "debug_log": 4,
+   "tried": 6
+  },
+  "ledgerline.rules.matching_rules": {
+   "bug_hunt": 2,
+   "debug_log": 2,
+   "survived": 1,
+   "tried": 5
+  },
+  "ledgerline.rules.pick_rule": {
+   "bug_hunt": 1,
+   "build_error": 1,
+   "crash": 4,
+   "debug_log": 1,
+   "tried": 7
+  },
+  "ledgerline.store.list_files": {
+   "bug_hunt": 5,
+   "build_error": 1,
+   "debug_log": 1,
+   "tried": 7
+  },
+  "ledgerline.store.normalize_path": {
+   "bug_hunt": 6,
+   "build_error": 2,
+   "crash": 1,
+   "debug_log": 4,
+   "survived": 1,
+   "tried": 14
+  },
+  "ledgerline.store.percent_decode": {
+   "bug_hunt": 3,
+   "crash": 5,
+   "debug_log": 4,
+   "survived": 2,
+   "tried": 14
+  },
+  "ledgerline.store.read_file": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.store.write_file": {
+   "bug_hunt": 5,
+   "debug_log": 1,
+   "tried": 6
+  },
+  "ledgerline.validate.get_bool": {
+   "broad": 1,
+   "tried": 1
+  },
+  "ledgerline.validate.get_int": {
+   "broad": 1,
+   "bug_hunt": 3,
+   "debug_log": 1,
+   "tried": 5
+  },
+  "ledgerline.validate.get_list": {
+   "bug_hunt": 2,
+   "debug_log": 1,
+   "tried": 3
+  },
+  "ledgerline.validate.get_str": {
+   "broad": 2,
+   "bug_hunt": 1,
+   "debug_log": 2,
+   "tried": 5
+  },
+  "ledgerline.validate.valid_id": {
+   "bug_hunt": 8,
+   "crash": 5,
+   "debug_log": 1,
+   "tried": 14
+  }
+ },
+ "ledgerline/js": {
+  "ledgerline.auth.set_role": {
+   "broad": 1,
+   "bug_hunt": 2,
+   "debug_log": 8,
+   "tried": 11
+  },
+  "ledgerline.budget.budget_status": {
+   "bug_hunt": 3,
+   "crash": 1,
+   "debug_log": 2,
+   "tried": 6
+  },
+  "ledgerline.budget.carry_in": {
+   "bug_hunt": 3,
+   "crash": 1,
+   "debug_log": 7,
+   "timeout": 1,
+   "tried": 12
+  },
+  "ledgerline.budget.month_spent": {
+   "bug_hunt": 1,
+   "debug_log": 6,
+   "tried": 7
+  },
+  "ledgerline.budget.over_budget": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.budget.set_budget": {
+   "bug_hunt": 8,
+   "debug_log": 2,
+   "tried": 10
+  },
+  "ledgerline.csvfmt.format_row": {
+   "bug_hunt": 7,
+   "tried": 7
+  },
+  "ledgerline.csvfmt.guard_formula": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "ledgerline.csvfmt.parse_csv": {
+   "bug_hunt": 3,
+   "crash": 8,
+   "debug_log": 3,
+   "tried": 14
+  },
+  "ledgerline.csvfmt.quote_cell": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.dates.add_months": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.dates.days_in_month": {
+   "crash": 11,
+   "debug_log": 2,
+   "survived": 1,
+   "tried": 14
+  },
+  "ledgerline.dates.from_ordinal": {
+   "bug_hunt": 3,
+   "crash": 1,
+   "debug_log": 7,
+   "survived": 2,
+   "tried": 13
+  },
+  "ledgerline.dates.month_key": {
+   "tried": 0
+  },
+  "ledgerline.dates.parse_date": {
+   "bug_hunt": 1,
+   "crash": 12,
+   "debug_log": 1,
+   "tried": 14
+  },
+  "ledgerline.dates.parse_month": {
+   "bug_hunt": 7,
+   "crash": 7,
+   "tried": 14
+  },
+  "ledgerline.dates.shift_ym": {
+   "bug_hunt": 4,
+   "crash": 1,
+   "debug_log": 6,
+   "timeout": 1,
+   "tried": 12
+  },
+  "ledgerline.dates.to_ordinal": {
+   "debug_log": 14,
+   "tried": 14
+  },
+  "ledgerline.exchange.escape_html": {
+   "tried": 0
+  },
+  "ledgerline.exchange.export_csv": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "ledgerline.exchange.export_html": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "ledgerline.exchange.export_json": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "ledgerline.exchange.import_csv": {
+   "bug_hunt": 2,
+   "tried": 2
+  },
+  "ledgerline.exchange.parse_import": {
+   "bug_hunt": 1,
+   "crash": 5,
+   "debug_log": 8,
+   "tried": 14
+  },
+  "ledgerline.ledger.account_balance": {
+   "bug_hunt": 1,
+   "debug_log": 9,
+   "tried": 10
+  },
+  "ledgerline.ledger.add_account": {
+   "broad": 1,
+   "bug_hunt": 7,
+   "debug_log": 2,
+   "tried": 10
+  },
+  "ledgerline.ledger.add_txn": {
+   "broad": 1,
+   "bug_hunt": 1,
+   "debug_log": 3,
+   "tried": 5
+  },
+  "ledgerline.ledger.check_fields": {
+   "broad": 2,
+   "bug_hunt": 7,
+   "debug_log": 2,
+   "survived": 3,
+   "tried": 14
+  },
+  "ledgerline.ledger.edit_txn": {
+   "bug_hunt": 3,
+   "debug_log": 2,
+   "tried": 5
+  },
+  "ledgerline.ledger.get_account": {
+   "crash": 1,
+   "tried": 1
+  },
+  "ledgerline.ledger.get_txn": {
+   "crash": 1,
+   "tried": 1
+  },
+  "ledgerline.ledger.list_txns": {
+   "debug_log": 13,
+   "survived": 1,
+   "tried": 14
+  },
+  "ledgerline.ledger.void_txn": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.money.allocate": {
+   "bug_hunt": 4,
+   "crash": 2,
+   "debug_log": 5,
+   "survived": 3,
+   "tried": 14
+  },
+  "ledgerline.money.apply_bps": {
+   "bug_hunt": 6,
+   "debug_log": 3,
+   "tried": 9
+  },
+  "ledgerline.money.check_amount": {
+   "broad": 1,
+   "bug_hunt": 1,
+   "debug_log": 3,
+   "tried": 5
+  },
+  "ledgerline.money.check_currency": {
+   "crash": 1,
+   "tried": 1
+  },
+  "ledgerline.money.format_amount": {
+   "bug_hunt": 4,
+   "debug_log": 6,
+   "tried": 10
+  },
+  "ledgerline.money.parse_amount": {
+   "crash": 6,
+   "debug_log": 7,
+   "survived": 1,
+   "tried": 14
+  },
+  "ledgerline.money.round_div_half_even": {
+   "debug_log": 6,
+   "survived": 1,
+   "tried": 7
+  },
+  "ledgerline.money.split_even": {
+   "bug_hunt": 4,
+   "crash": 1,
+   "debug_log": 1,
+   "survived": 3,
+   "tried": 9
+  },
+  "ledgerline.rates.convert": {
+   "tried": 0
+  },
+  "ledgerline.rates.cross_rate": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "ledgerline.rates.get_rate": {
+   "crash": 4,
+   "debug_log": 2,
+   "tried": 6
+  },
+  "ledgerline.rates.invert_bps": {
+   "bug_hunt": 3,
+   "crash": 2,
+   "debug_log": 5,
+   "tried": 10
+  },
+  "ledgerline.rates.set_rate": {
+   "bug_hunt": 6,
+   "crash": 3,
+   "tried": 9
+  },
+  "ledgerline.reports.monthly_summary": {
+   "bug_hunt": 1,
+   "debug_log": 9,
+   "tried": 10
+  },
+  "ledgerline.reports.net_worth": {
+   "crash": 1,
+   "debug_log": 3,
+   "tried": 4
+  },
+  "ledgerline.reports.running_balance": {
+   "bug_hunt": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "ledgerline.reports.top_payees": {
+   "bug_hunt": 7,
+   "debug_log": 3,
+   "tried": 10
+  },
+  "ledgerline.rulefmt.enter": {
+   "crash": 1,
+   "debug_log": 4,
+   "tried": 5
+  },
+  "ledgerline.rulefmt.parse_and": {
+   "crash": 2,
+   "debug_log": 7,
+   "tried": 9
+  },
+  "ledgerline.rulefmt.parse_cond": {
+   "bug_hunt": 7,
+   "crash": 5,
+   "debug_log": 2,
+   "tried": 14
+  },
+  "ledgerline.rulefmt.parse_or": {
+   "crash": 6,
+   "debug_log": 3,
+   "tried": 9
+  },
+  "ledgerline.rulefmt.parse_rule_line": {
+   "bug_hunt": 4,
+   "crash": 10,
+   "tried": 14
+  },
+  "ledgerline.rulefmt.parse_rules": {
+   "bug_hunt": 3,
+   "crash": 4,
+   "debug_log": 1,
+   "tried": 8
+  },
+  "ledgerline.rulefmt.parse_unary": {
+   "crash": 13,
+   "tried": 13
+  },
+  "ledgerline.rulefmt.render_expr": {
+   "bug_hunt": 1,
+   "crash": 5,
+   "debug_log": 8,
+   "tried": 14
+  },
+  "ledgerline.rulefmt.tokenize": {
+   "bug_hunt": 2,
+   "crash": 6,
+   "debug_log": 2,
+   "survived": 4,
+   "tried": 14
+  },
+  "ledgerline.rules.apply_rules": {
+   "bug_hunt": 2,
+   "crash": 1,
+   "debug_log": 8,
+   "tried": 11
+  },
+  "ledgerline.rules.eval_cond": {
+   "bug_hunt": 4,
+   "crash": 3,
+   "debug_log": 1,
+   "tried": 8
+  },
+  "ledgerline.rules.eval_expr": {
+   "crash": 12,
+   "debug_log": 2,
+   "tried": 14
+  },
+  "ledgerline.rules.matching_rules": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "ledgerline.rules.pick_rule": {
+   "crash": 4,
+   "debug_log": 1,
+   "tried": 5
+  },
+  "ledgerline.store.list_files": {
+   "bug_hunt": 3,
+   "debug_log": 2,
+   "tried": 5
+  },
+  "ledgerline.store.normalize_path": {
+   "bug_hunt": 4,
+   "crash": 1,
+   "debug_log": 6,
+   "survived": 1,
+   "tried": 12
+  },
+  "ledgerline.store.percent_decode": {
+   "crash": 11,
+   "debug_log": 1,
+   "survived": 2,
+   "tried": 14
+  },
+  "ledgerline.store.read_file": {
+   "crash": 1,
+   "tried": 1
+  },
+  "ledgerline.store.write_file": {
+   "bug_hunt": 4,
+   "debug_log": 1,
+   "tried": 5
+  },
+  "ledgerline.validate.get_bool": {
+   "broad": 1,
+   "tried": 1
+  },
+  "ledgerline.validate.get_int": {
+   "broad": 2,
+   "bug_hunt": 3,
+   "crash": 1,
+   "debug_log": 1,
+   "tried": 7
+  },
+  "ledgerline.validate.get_list": {
+   "bug_hunt": 1,
+   "crash": 2,
+   "tried": 3
+  },
+  "ledgerline.validate.get_str": {
+   "broad": 2,
+   "bug_hunt": 1,
+   "crash": 2,
+   "debug_log": 1,
+   "survived": 4,
+   "tried": 10
+  },
+  "ledgerline.validate.valid_id": {
+   "bug_hunt": 4,
+   "crash": 5,
+   "debug_log": 2,
+   "survived": 1,
+   "tried": 12
+  }
+ },
  "ledgerline/py": {
   "ledgerline.auth.set_role": {
    "broad": 3,
@@ -32,9 +843,8 @@
   },
   "ledgerline.csvfmt.parse_csv": {
    "bug_hunt": 1,
-   "build_error": 1,
    "crash": 11,
-   "timeout": 1,
+   "timeout": 2,
    "tried": 14
   },
   "ledgerline.csvfmt.quote_cell": {
@@ -268,9 +1078,8 @@
   },
   "ledgerline.rulefmt.tokenize": {
    "bug_hunt": 3,
-   "build_error": 1,
    "crash": 7,
-   "timeout": 3,
+   "timeout": 4,
    "tried": 14
   },
   "ledgerline.rules.apply_rules": {
@@ -344,6 +1153,1153 @@
    "bug_hunt": 5,
    "crash": 6,
    "tried": 11
+  }
+ },
+ "ledgerline/rs": {
+  "ledgerline.auth.require": {
+   "crash": 1,
+   "tried": 1
+  },
+  "ledgerline.auth.set_role": {
+   "broad": 3,
+   "bug_hunt": 2,
+   "debug_log": 8,
+   "tried": 13
+  },
+  "ledgerline.budget.budget_status": {
+   "bug_hunt": 3,
+   "debug_log": 2,
+   "tried": 5
+  },
+  "ledgerline.budget.carry_in": {
+   "bug_hunt": 3,
+   "debug_log": 6,
+   "timeout": 1,
+   "tried": 10
+  },
+  "ledgerline.budget.month_spent": {
+   "bug_hunt": 1,
+   "debug_log": 3,
+   "tried": 4
+  },
+  "ledgerline.budget.over_budget": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.budget.set_budget": {
+   "bug_hunt": 6,
+   "debug_log": 3,
+   "tried": 9
+  },
+  "ledgerline.csvfmt.format_row": {
+   "bug_hunt": 4,
+   "build_error": 1,
+   "crash": 1,
+   "tried": 6
+  },
+  "ledgerline.csvfmt.guard_formula": {
+   "build_error": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "ledgerline.csvfmt.parse_csv": {
+   "bug_hunt": 3,
+   "crash": 7,
+   "debug_log": 3,
+   "timeout": 1,
+   "tried": 14
+  },
+  "ledgerline.csvfmt.quote_cell": {
+   "tried": 0
+  },
+  "ledgerline.dates.add_days": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.dates.add_months": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.dates.days_in_month": {
+   "crash": 12,
+   "debug_log": 1,
+   "tried": 13
+  },
+  "ledgerline.dates.diff_days": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.dates.from_ordinal": {
+   "bug_hunt": 2,
+   "crash": 1,
+   "debug_log": 8,
+   "survived": 1,
+   "tried": 12
+  },
+  "ledgerline.dates.month_key": {
+   "tried": 0
+  },
+  "ledgerline.dates.parse_date": {
+   "bug_hunt": 1,
+   "crash": 13,
+   "tried": 14
+  },
+  "ledgerline.dates.parse_month": {
+   "bug_hunt": 3,
+   "crash": 9,
+   "tried": 12
+  },
+  "ledgerline.dates.shift_month": {
+   "tried": 0
+  },
+  "ledgerline.dates.shift_ym": {
+   "bug_hunt": 4,
+   "crash": 1,
+   "debug_log": 6,
+   "timeout": 1,
+   "tried": 12
+  },
+  "ledgerline.dates.to_ordinal": {
+   "debug_log": 14,
+   "tried": 14
+  },
+  "ledgerline.dates.weekday": {
+   "debug_log": 3,
+   "tried": 3
+  },
+  "ledgerline.exchange.escape_html": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.exchange.export_csv": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "ledgerline.exchange.export_html": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "ledgerline.exchange.export_json": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "ledgerline.exchange.import_csv": {
+   "bug_hunt": 1,
+   "crash": 1,
+   "tried": 2
+  },
+  "ledgerline.exchange.parse_import": {
+   "bug_hunt": 1,
+   "build_error": 2,
+   "crash": 4,
+   "debug_log": 7,
+   "tried": 14
+  },
+  "ledgerline.ledger.account_balance": {
+   "bug_hunt": 1,
+   "debug_log": 6,
+   "tried": 7
+  },
+  "ledgerline.ledger.add_account": {
+   "bug_hunt": 4,
+   "crash": 1,
+   "tried": 5
+  },
+  "ledgerline.ledger.add_txn": {
+   "broad": 1,
+   "bug_hunt": 1,
+   "debug_log": 3,
+   "tried": 5
+  },
+  "ledgerline.ledger.check_fields": {
+   "bug_hunt": 7,
+   "build_error": 3,
+   "crash": 3,
+   "debug_log": 1,
+   "tried": 14
+  },
+  "ledgerline.ledger.edit_txn": {
+   "bug_hunt": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "ledgerline.ledger.get_account": {
+   "tried": 0
+  },
+  "ledgerline.ledger.get_txn": {
+   "tried": 0
+  },
+  "ledgerline.ledger.list_txns": {
+   "debug_log": 11,
+   "tried": 11
+  },
+  "ledgerline.ledger.void_txn": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.money.allocate": {
+   "bug_hunt": 4,
+   "crash": 5,
+   "debug_log": 3,
+   "survived": 2,
+   "tried": 14
+  },
+  "ledgerline.money.apply_bps": {
+   "bug_hunt": 1,
+   "debug_log": 3,
+   "tried": 4
+  },
+  "ledgerline.money.check_amount": {
+   "bug_hunt": 1,
+   "crash": 1,
+   "debug_log": 3,
+   "tried": 5
+  },
+  "ledgerline.money.check_currency": {
+   "tried": 0
+  },
+  "ledgerline.money.format_amount": {
+   "bug_hunt": 3,
+   "build_error": 2,
+   "debug_log": 2,
+   "survived": 1,
+   "tried": 8
+  },
+  "ledgerline.money.parse_amount": {
+   "bug_hunt": 2,
+   "build_error": 1,
+   "crash": 5,
+   "debug_log": 5,
+   "survived": 1,
+   "tried": 14
+  },
+  "ledgerline.money.round_div_half_even": {
+   "debug_log": 13,
+   "survived": 1,
+   "tried": 14
+  },
+  "ledgerline.money.split_even": {
+   "bug_hunt": 1,
+   "debug_log": 2,
+   "survived": 2,
+   "tried": 5
+  },
+  "ledgerline.rates.convert": {
+   "build_error": 2,
+   "debug_log": 2,
+   "survived": 2,
+   "tried": 6
+  },
+  "ledgerline.rates.cross_rate": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "ledgerline.rates.get_rate": {
+   "crash": 1,
+   "debug_log": 2,
+   "tried": 3
+  },
+  "ledgerline.rates.invert_bps": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.rates.set_rate": {
+   "bug_hunt": 1,
+   "crash": 2,
+   "tried": 3
+  },
+  "ledgerline.reports.monthly_summary": {
+   "bug_hunt": 1,
+   "debug_log": 9,
+   "tried": 10
+  },
+  "ledgerline.reports.net_worth": {
+   "debug_log": 3,
+   "tried": 3
+  },
+  "ledgerline.reports.running_balance": {
+   "bug_hunt": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "ledgerline.reports.top_payees": {
+   "bug_hunt": 5,
+   "debug_log": 4,
+   "survived": 1,
+   "tried": 10
+  },
+  "ledgerline.rulefmt.enter": {
+   "crash": 4,
+   "debug_log": 1,
+   "tried": 5
+  },
+  "ledgerline.rulefmt.parse_and": {
+   "build_error": 1,
+   "crash": 1,
+   "debug_log": 7,
+   "tried": 9
+  },
+  "ledgerline.rulefmt.parse_cond": {
+   "bug_hunt": 4,
+   "crash": 9,
+   "survived": 1,
+   "tried": 14
+  },
+  "ledgerline.rulefmt.parse_or": {
+   "build_error": 1,
+   "crash": 5,
+   "debug_log": 3,
+   "tried": 9
+  },
+  "ledgerline.rulefmt.parse_rule_line": {
+   "bug_hunt": 2,
+   "build_error": 1,
+   "crash": 11,
+   "tried": 14
+  },
+  "ledgerline.rulefmt.parse_rules": {
+   "bug_hunt": 5,
+   "crash": 3,
+   "tried": 8
+  },
+  "ledgerline.rulefmt.parse_unary": {
+   "crash": 14,
+   "tried": 14
+  },
+  "ledgerline.rulefmt.render_expr": {
+   "bug_hunt": 1,
+   "debug_log": 9,
+   "tried": 10
+  },
+  "ledgerline.rulefmt.tokenize": {
+   "bug_hunt": 2,
+   "crash": 10,
+   "survived": 1,
+   "timeout": 1,
+   "tried": 14
+  },
+  "ledgerline.rules.apply_rules": {
+   "bug_hunt": 2,
+   "build_error": 1,
+   "crash": 1,
+   "debug_log": 6,
+   "tried": 10
+  },
+  "ledgerline.rules.compare_int": {
+   "bug_hunt": 6,
+   "tried": 6
+  },
+  "ledgerline.rules.eval_cond": {
+   "bug_hunt": 4,
+   "debug_log": 1,
+   "survived": 1,
+   "tried": 6
+  },
+  "ledgerline.rules.eval_expr": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "ledgerline.rules.matching_rules": {
+   "tried": 0
+  },
+  "ledgerline.store.list_files": {
+   "bug_hunt": 2,
+   "debug_log": 1,
+   "tried": 3
+  },
+  "ledgerline.store.normalize_path": {
+   "bug_hunt": 1,
+   "crash": 2,
+   "debug_log": 3,
+   "tried": 6
+  },
+  "ledgerline.store.percent_decode": {
+   "bug_hunt": 3,
+   "build_error": 1,
+   "crash": 7,
+   "survived": 2,
+   "timeout": 1,
+   "tried": 14
+  },
+  "ledgerline.store.read_file": {
+   "tried": 0
+  },
+  "ledgerline.store.write_file": {
+   "bug_hunt": 3,
+   "debug_log": 1,
+   "tried": 4
+  },
+  "ledgerline.validate.get_bool": {
+   "tried": 0
+  },
+  "ledgerline.validate.get_id": {
+   "bug_hunt": 3,
+   "build_error": 1,
+   "tried": 4
+  },
+  "ledgerline.validate.get_int": {
+   "bug_hunt": 2,
+   "debug_log": 1,
+   "tried": 3
+  },
+  "ledgerline.validate.get_list": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "ledgerline.validate.get_str": {
+   "bug_hunt": 1,
+   "crash": 1,
+   "debug_log": 1,
+   "tried": 3
+  },
+  "ledgerline.validate.valid_id": {
+   "bug_hunt": 4,
+   "crash": 3,
+   "debug_log": 2,
+   "survived": 2,
+   "tried": 11
+  }
+ },
+ "taskgraph/go": {
+  "taskgraph.argv.build_argv": {
+   "crash": 1,
+   "debug_log": 3,
+   "tried": 4
+  },
+  "taskgraph.argv.check_param": {
+   "bug_hunt": 4,
+   "debug_log": 4,
+   "tried": 8
+  },
+  "taskgraph.argv.parse_template": {
+   "bug_hunt": 2,
+   "build_error": 2,
+   "crash": 3,
+   "debug_log": 7,
+   "tried": 14
+  },
+  "taskgraph.argv.placeholders": {
+   "debug_log": 3,
+   "tried": 3
+  },
+  "taskgraph.clock.civil_from_days": {
+   "bug_hunt": 2,
+   "debug_log": 8,
+   "tried": 10
+  },
+  "taskgraph.clock.days_from_civil": {
+   "bug_hunt": 3,
+   "debug_log": 7,
+   "tried": 10
+  },
+  "taskgraph.clock.days_in_month": {
+   "bug_hunt": 1,
+   "crash": 2,
+   "debug_log": 5,
+   "tried": 8
+  },
+  "taskgraph.clock.format_time": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.clock.from_parts": {
+   "bug_hunt": 7,
+   "crash": 2,
+   "debug_log": 2,
+   "survived": 3,
+   "tried": 14
+  },
+  "taskgraph.clock.to_parts": {
+   "bug_hunt": 2,
+   "debug_log": 8,
+   "tried": 10
+  },
+  "taskgraph.common.is_name": {
+   "bug_hunt": 7,
+   "crash": 2,
+   "debug_log": 3,
+   "tried": 12
+  },
+  "taskgraph.cron.expand_item": {
+   "bug_hunt": 3,
+   "debug_log": 7,
+   "survived": 1,
+   "timeout": 1,
+   "tried": 12
+  },
+  "taskgraph.cron.next_fire": {
+   "bug_hunt": 5,
+   "debug_log": 5,
+   "survived": 3,
+   "tried": 13
+  },
+  "taskgraph.cron.next_fires": {
+   "bug_hunt": 7,
+   "debug_log": 3,
+   "tried": 10
+  },
+  "taskgraph.cron.parse_cron": {
+   "bug_hunt": 3,
+   "build_error": 3,
+   "crash": 2,
+   "debug_log": 5,
+   "survived": 1,
+   "tried": 14
+  },
+  "taskgraph.cron.parse_field": {
+   "build_error": 1,
+   "debug_log": 2,
+   "survived": 2,
+   "tried": 5
+  },
+  "taskgraph.cron.parse_number": {
+   "bug_hunt": 4,
+   "debug_log": 6,
+   "survived": 3,
+   "tried": 13
+  },
+  "taskgraph.dag.descendants": {
+   "tried": 0
+  },
+  "taskgraph.dag.find_cycle": {
+   "bug_hunt": 1,
+   "crash": 7,
+   "debug_log": 1,
+   "survived": 5,
+   "tried": 14
+  },
+  "taskgraph.dag.from_nodes": {
+   "bug_hunt": 3,
+   "debug_log": 7,
+   "survived": 1,
+   "tried": 11
+  },
+  "taskgraph.dag.levels": {
+   "debug_log": 5,
+   "tried": 5
+  },
+  "taskgraph.dag.topo_order": {
+   "crash": 2,
+   "debug_log": 7,
+   "tried": 9
+  },
+  "taskgraph.heap.pop": {
+   "build_error": 1,
+   "crash": 7,
+   "debug_log": 4,
+   "survived": 1,
+   "timeout": 1,
+   "tried": 14
+  },
+  "taskgraph.heap.push": {
+   "crash": 2,
+   "debug_log": 8,
+   "survived": 4,
+   "tried": 14
+  },
+  "taskgraph.logfmt.clean_text": {
+   "survived": 1,
+   "tried": 1
+  },
+  "taskgraph.logfmt.format_line": {
+   "bug_hunt": 3,
+   "debug_log": 7,
+   "tried": 10
+  },
+  "taskgraph.logfmt.parse_level": {
+   "debug_log": 5,
+   "tried": 5
+  },
+  "taskgraph.logfmt.tail": {
+   "bug_hunt": 5,
+   "debug_log": 1,
+   "tried": 6
+  },
+  "taskgraph.logfmt.trim_log": {
+   "survived": 1,
+   "tried": 1
+  },
+  "taskgraph.pacing.check_backoff": {
+   "bug_hunt": 3,
+   "debug_log": 7,
+   "tried": 10
+  },
+  "taskgraph.pacing.delay": {
+   "debug_log": 9,
+   "survived": 2,
+   "tried": 11
+  },
+  "taskgraph.pacing.delay_table": {
+   "bug_hunt": 6,
+   "debug_log": 4,
+   "tried": 10
+  },
+  "taskgraph.pacing.new_bucket": {
+   "bug_hunt": 8,
+   "crash": 2,
+   "debug_log": 2,
+   "survived": 2,
+   "tried": 14
+  },
+  "taskgraph.pacing.refill_bucket": {
+   "debug_log": 3,
+   "tried": 3
+  },
+  "taskgraph.pacing.take": {
+   "bug_hunt": 1,
+   "debug_log": 6,
+   "survived": 1,
+   "tried": 8
+  },
+  "taskgraph.pacing.tokens_at": {
+   "tried": 0
+  },
+  "taskgraph.pacing.wait_time": {
+   "bug_hunt": 1,
+   "debug_log": 9,
+   "survived": 2,
+   "tried": 12
+  },
+  "taskgraph.roles.add_user": {
+   "bug_hunt": 3,
+   "debug_log": 3,
+   "tried": 6
+  },
+  "taskgraph.roles.can_cancel": {
+   "debug_log": 5,
+   "tried": 5
+  },
+  "taskgraph.roles.require": {
+   "broad": 1,
+   "tried": 1
+  },
+  "taskgraph.sched.add_schedule": {
+   "bug_hunt": 1,
+   "debug_log": 4,
+   "tried": 5
+  },
+  "taskgraph.sched.add_task": {
+   "bug_hunt": 1,
+   "debug_log": 3,
+   "tried": 4
+  },
+  "taskgraph.sched.add_user": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.sched.advance": {
+   "bug_hunt": 9,
+   "debug_log": 1,
+   "tried": 10
+  },
+  "taskgraph.sched.cancel": {
+   "crash": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "taskgraph.sched.finish": {
+   "debug_log": 5,
+   "tried": 5
+  },
+  "taskgraph.sched.get_file": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.sched.get_meta": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "taskgraph.sched.get_task": {
+   "crash": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "taskgraph.sched.list_files": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.sched.list_tasks": {
+   "bug_hunt": 1,
+   "debug_log": 7,
+   "tried": 8
+  },
+  "taskgraph.sched.list_users": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.sched.load_state": {
+   "crash": 1,
+   "debug_log": 2,
+   "tried": 3
+  },
+  "taskgraph.sched.log_line": {
+   "bug_hunt": 1,
+   "debug_log": 3,
+   "tried": 4
+  },
+  "taskgraph.sched.logs": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.sched.put_file": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.sched.queue": {
+   "bug_hunt": 2,
+   "crash": 2,
+   "tried": 4
+  },
+  "taskgraph.sched.refresh": {
+   "bug_hunt": 1,
+   "build_error": 1,
+   "debug_log": 7,
+   "tried": 9
+  },
+  "taskgraph.sched.save_state": {
+   "debug_log": 3,
+   "tried": 3
+  },
+  "taskgraph.sched.set_deps": {
+   "bug_hunt": 4,
+   "build_error": 1,
+   "crash": 1,
+   "debug_log": 4,
+   "tried": 10
+  },
+  "taskgraph.sched.set_limits": {
+   "bug_hunt": 10,
+   "tried": 10
+  },
+  "taskgraph.sched.snapshot": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.sched.start_next": {
+   "crash": 3,
+   "debug_log": 10,
+   "tried": 13
+  },
+  "taskgraph.sched.status": {
+   "debug_log": 3,
+   "tried": 3
+  },
+  "taskgraph.sched.topo_order": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "taskgraph.sched.trigger": {
+   "crash": 1,
+   "debug_log": 2,
+   "tried": 3
+  },
+  "taskgraph.state.dump_state": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "taskgraph.state.json_depth": {
+   "bug_hunt": 1,
+   "build_error": 2,
+   "debug_log": 8,
+   "survived": 3,
+   "tried": 14
+  },
+  "taskgraph.state.parse_state": {
+   "bug_hunt": 3,
+   "crash": 2,
+   "debug_log": 2,
+   "tried": 7
+  },
+  "taskgraph.store.get": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.store.list_paths": {
+   "bug_hunt": 3,
+   "build_error": 1,
+   "crash": 1,
+   "debug_log": 1,
+   "tried": 6
+  },
+  "taskgraph.store.normalize_path": {
+   "bug_hunt": 4,
+   "build_error": 1,
+   "debug_log": 6,
+   "tried": 11
+  },
+  "taskgraph.store.percent_decode": {
+   "bug_hunt": 1,
+   "crash": 3,
+   "debug_log": 6,
+   "survived": 4,
+   "tried": 14
+  },
+  "taskgraph.store.put": {
+   "bug_hunt": 3,
+   "debug_log": 2,
+   "tried": 5
+  },
+  "taskgraph.tasks.new_task": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.tasks.task_view": {
+   "tried": 0
+  },
+  "taskgraph.tasks.validate_deps": {
+   "bug_hunt": 2,
+   "debug_log": 2,
+   "tried": 4
+  },
+  "taskgraph.tasks.validate_id": {
+   "bug_hunt": 1,
+   "build_error": 3,
+   "crash": 2,
+   "debug_log": 8,
+   "tried": 14
+  },
+  "taskgraph.tasks.validate_priority": {
+   "bug_hunt": 8,
+   "debug_log": 2,
+   "survived": 2,
+   "tried": 12
+  },
+  "taskgraph.tasks.validate_stored": {
+   "bug_hunt": 3,
+   "debug_log": 7,
+   "survived": 2,
+   "tried": 12
+  },
+  "taskgraph.tasks.validate_task": {
+   "bug_hunt": 1,
+   "crash": 3,
+   "debug_log": 9,
+   "survived": 1,
+   "tried": 14
+  }
+ },
+ "taskgraph/js": {
+  "taskgraph.argv.build_argv": {
+   "crash": 3,
+   "tried": 3
+  },
+  "taskgraph.argv.check_param": {
+   "bug_hunt": 3,
+   "crash": 6,
+   "tried": 9
+  },
+  "taskgraph.argv.parse_template": {
+   "bug_hunt": 3,
+   "crash": 11,
+   "tried": 14
+  },
+  "taskgraph.argv.placeholders": {
+   "crash": 3,
+   "tried": 3
+  },
+  "taskgraph.clock.civil_from_days": {
+   "bug_hunt": 2,
+   "debug_log": 8,
+   "tried": 10
+  },
+  "taskgraph.clock.days_from_civil": {
+   "bug_hunt": 4,
+   "crash": 1,
+   "debug_log": 6,
+   "tried": 11
+  },
+  "taskgraph.clock.format_time": {
+   "tried": 0
+  },
+  "taskgraph.clock.from_parts": {
+   "bug_hunt": 8,
+   "debug_log": 2,
+   "survived": 1,
+   "tried": 11
+  },
+  "taskgraph.clock.to_parts": {
+   "bug_hunt": 2,
+   "crash": 5,
+   "debug_log": 7,
+   "tried": 14
+  },
+  "taskgraph.cron.expand_item": {
+   "bug_hunt": 6,
+   "crash": 3,
+   "debug_log": 4,
+   "tried": 13
+  },
+  "taskgraph.cron.next_fire": {
+   "bug_hunt": 5,
+   "debug_log": 5,
+   "survived": 2,
+   "tried": 12
+  },
+  "taskgraph.cron.next_fires": {
+   "bug_hunt": 8,
+   "crash": 4,
+   "debug_log": 2,
+   "tried": 14
+  },
+  "taskgraph.cron.parse_cron": {
+   "bug_hunt": 1,
+   "crash": 9,
+   "debug_log": 2,
+   "tried": 12
+  },
+  "taskgraph.cron.parse_field": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.cron.parse_number": {
+   "crash": 2,
+   "debug_log": 1,
+   "tried": 3
+  },
+  "taskgraph.dag.descendants": {
+   "tried": 0
+  },
+  "taskgraph.dag.find_cycle": {
+   "bug_hunt": 2,
+   "crash": 2,
+   "debug_log": 2,
+   "survived": 1,
+   "tried": 7
+  },
+  "taskgraph.dag.from_nodes": {
+   "bug_hunt": 3,
+   "crash": 1,
+   "debug_log": 4,
+   "tried": 8
+  },
+  "taskgraph.dag.levels": {
+   "bug_hunt": 1,
+   "debug_log": 6,
+   "tried": 7
+  },
+  "taskgraph.dag.topo_order": {
+   "debug_log": 9,
+   "tried": 9
+  },
+  "taskgraph.heap.pop": {
+   "crash": 4,
+   "debug_log": 7,
+   "survived": 2,
+   "timeout": 1,
+   "tried": 14
+  },
+  "taskgraph.heap.push": {
+   "crash": 4,
+   "debug_log": 7,
+   "survived": 3,
+   "tried": 14
+  },
+  "taskgraph.logfmt.clean_text": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.logfmt.format_line": {
+   "bug_hunt": 3,
+   "crash": 2,
+   "debug_log": 2,
+   "tried": 7
+  },
+  "taskgraph.pacing.check_backoff": {
+   "bug_hunt": 5,
+   "crash": 5,
+   "debug_log": 4,
+   "tried": 14
+  },
+  "taskgraph.pacing.delay": {
+   "debug_log": 10,
+   "tried": 10
+  },
+  "taskgraph.pacing.delay_table": {
+   "bug_hunt": 8,
+   "crash": 1,
+   "debug_log": 2,
+   "tried": 11
+  },
+  "taskgraph.pacing.new_bucket": {
+   "bug_hunt": 8,
+   "crash": 4,
+   "debug_log": 2,
+   "tried": 14
+  },
+  "taskgraph.pacing.refill_bucket": {
+   "debug_log": 4,
+   "tried": 4
+  },
+  "taskgraph.pacing.take": {
+   "bug_hunt": 2,
+   "crash": 3,
+   "debug_log": 4,
+   "tried": 9
+  },
+  "taskgraph.pacing.tokens_at": {
+   "tried": 0
+  },
+  "taskgraph.pacing.wait_time": {
+   "bug_hunt": 1,
+   "debug_log": 12,
+   "tried": 13
+  },
+  "taskgraph.roles.add_user": {
+   "bug_hunt": 2,
+   "debug_log": 4,
+   "tried": 6
+  },
+  "taskgraph.roles.can_cancel": {
+   "debug_log": 5,
+   "tried": 5
+  },
+  "taskgraph.sched.add_schedule": {
+   "bug_hunt": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "taskgraph.sched.add_task": {
+   "bug_hunt": 1,
+   "crash": 1,
+   "tried": 2
+  },
+  "taskgraph.sched.add_user": {
+   "tried": 0
+  },
+  "taskgraph.sched.advance": {
+   "bug_hunt": 8,
+   "debug_log": 2,
+   "tried": 10
+  },
+  "taskgraph.sched.cancel": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.sched.finish": {
+   "debug_log": 5,
+   "tried": 5
+  },
+  "taskgraph.sched.list_tasks": {
+   "bug_hunt": 1,
+   "debug_log": 5,
+   "tried": 6
+  },
+  "taskgraph.sched.load_state": {
+   "tried": 0
+  },
+  "taskgraph.sched.log_line": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.sched.queue": {
+   "bug_hunt": 1,
+   "crash": 1,
+   "tried": 2
+  },
+  "taskgraph.sched.refresh": {
+   "bug_hunt": 1,
+   "debug_log": 4,
+   "tried": 5
+  },
+  "taskgraph.sched.save_state": {
+   "tried": 0
+  },
+  "taskgraph.sched.set_deps": {
+   "bug_hunt": 1,
+   "crash": 3,
+   "debug_log": 2,
+   "tried": 6
+  },
+  "taskgraph.sched.set_limits": {
+   "bug_hunt": 10,
+   "tried": 10
+  },
+  "taskgraph.sched.snapshot": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.sched.start_next": {
+   "crash": 1,
+   "debug_log": 8,
+   "tried": 9
+  },
+  "taskgraph.sched.status": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.sched.trigger": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.state.dump_state": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "taskgraph.state.json_depth": {
+   "bug_hunt": 1,
+   "debug_log": 9,
+   "survived": 1,
+   "tried": 11
+  },
+  "taskgraph.state.parse_state": {
+   "bug_hunt": 2,
+   "debug_log": 1,
+   "tried": 3
+  },
+  "taskgraph.store.get": {
+   "crash": 1,
+   "tried": 1
+  },
+  "taskgraph.store.list_paths": {
+   "bug_hunt": 3,
+   "debug_log": 1,
+   "tried": 4
+  },
+  "taskgraph.store.normalize_path": {
+   "bug_hunt": 2,
+   "crash": 3,
+   "debug_log": 5,
+   "survived": 1,
+   "tried": 11
+  },
+  "taskgraph.store.percent_decode": {
+   "bug_hunt": 1,
+   "crash": 6,
+   "debug_log": 5,
+   "timeout": 2,
+   "tried": 14
+  },
+  "taskgraph.store.put": {
+   "bug_hunt": 3,
+   "debug_log": 1,
+   "tried": 4
+  },
+  "taskgraph.tasks.new_task": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.tasks.validate_deps": {
+   "bug_hunt": 1,
+   "crash": 3,
+   "tried": 4
+  },
+  "taskgraph.tasks.validate_id": {
+   "bug_hunt": 2,
+   "crash": 1,
+   "debug_log": 1,
+   "tried": 4
+  },
+  "taskgraph.tasks.validate_stored": {
+   "bug_hunt": 4,
+   "debug_log": 6,
+   "tried": 10
+  },
+  "taskgraph.tasks.validate_task": {
+   "bug_hunt": 2,
+   "crash": 7,
+   "debug_log": 4,
+   "survived": 1,
+   "tried": 14
   }
  },
  "taskgraph/py": {
@@ -691,6 +2647,355 @@
    "crash": 8,
    "debug_log": 6,
    "tried": 14
+  }
+ },
+ "taskgraph/rs": {
+  "taskgraph.argv.build_argv": {
+   "crash": 2,
+   "tried": 2
+  },
+  "taskgraph.argv.check_param": {
+   "crash": 1,
+   "tried": 1
+  },
+  "taskgraph.argv.parse_template": {
+   "build_error": 1,
+   "crash": 12,
+   "survived": 1,
+   "tried": 14
+  },
+  "taskgraph.argv.placeholders": {
+   "crash": 1,
+   "tried": 1
+  },
+  "taskgraph.clock.civil_from_days": {
+   "bug_hunt": 2,
+   "debug_log": 8,
+   "tried": 10
+  },
+  "taskgraph.clock.days_from_civil": {
+   "bug_hunt": 4,
+   "debug_log": 6,
+   "tried": 10
+  },
+  "taskgraph.clock.days_in_month": {
+   "bug_hunt": 1,
+   "crash": 8,
+   "debug_log": 1,
+   "tried": 10
+  },
+  "taskgraph.clock.from_parts": {
+   "bug_hunt": 4,
+   "crash": 4,
+   "debug_log": 5,
+   "survived": 1,
+   "tried": 14
+  },
+  "taskgraph.clock.to_parts": {
+   "bug_hunt": 1,
+   "crash": 1,
+   "debug_log": 7,
+   "tried": 9
+  },
+  "taskgraph.common.is_name": {
+   "bug_hunt": 5,
+   "build_error": 1,
+   "crash": 3,
+   "tried": 9
+  },
+  "taskgraph.cron.expand_item": {
+   "bug_hunt": 7,
+   "crash": 1,
+   "debug_log": 3,
+   "survived": 2,
+   "tried": 13
+  },
+  "taskgraph.cron.next_fire": {
+   "bug_hunt": 4,
+   "debug_log": 6,
+   "survived": 1,
+   "tried": 11
+  },
+  "taskgraph.cron.next_fires": {
+   "bug_hunt": 2,
+   "crash": 2,
+   "debug_log": 1,
+   "tried": 5
+  },
+  "taskgraph.cron.parse_cron": {
+   "bug_hunt": 3,
+   "crash": 2,
+   "debug_log": 7,
+   "tried": 12
+  },
+  "taskgraph.cron.parse_field": {
+   "tried": 0
+  },
+  "taskgraph.cron.parse_number": {
+   "bug_hunt": 2,
+   "crash": 5,
+   "debug_log": 1,
+   "tried": 8
+  },
+  "taskgraph.dag.descendants": {
+   "tried": 0
+  },
+  "taskgraph.dag.find_cycle": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.dag.from_nodes": {
+   "bug_hunt": 2,
+   "crash": 1,
+   "debug_log": 3,
+   "tried": 6
+  },
+  "taskgraph.dag.levels": {
+   "tried": 0
+  },
+  "taskgraph.dag.topo_order": {
+   "build_error": 2,
+   "crash": 1,
+   "debug_log": 6,
+   "tried": 9
+  },
+  "taskgraph.heap.pop": {
+   "build_error": 1,
+   "crash": 4,
+   "debug_log": 7,
+   "survived": 1,
+   "timeout": 1,
+   "tried": 14
+  },
+  "taskgraph.heap.push": {
+   "build_error": 1,
+   "crash": 6,
+   "debug_log": 5,
+   "survived": 2,
+   "tried": 14
+  },
+  "taskgraph.logfmt.clean_text": {
+   "tried": 0
+  },
+  "taskgraph.logfmt.format_line": {
+   "crash": 3,
+   "debug_log": 1,
+   "tried": 4
+  },
+  "taskgraph.logfmt.parse_level": {
+   "crash": 1,
+   "tried": 1
+  },
+  "taskgraph.logfmt.tail": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.logfmt.trim_log": {
+   "crash": 1,
+   "survived": 1,
+   "tried": 2
+  },
+  "taskgraph.pacing.check_backoff": {
+   "bug_hunt": 4,
+   "crash": 2,
+   "debug_log": 1,
+   "tried": 7
+  },
+  "taskgraph.pacing.delay": {
+   "debug_log": 3,
+   "tried": 3
+  },
+  "taskgraph.pacing.delay_table": {
+   "bug_hunt": 4,
+   "crash": 1,
+   "tried": 5
+  },
+  "taskgraph.pacing.new_bucket": {
+   "bug_hunt": 6,
+   "crash": 5,
+   "survived": 1,
+   "tried": 12
+  },
+  "taskgraph.pacing.refill_bucket": {
+   "debug_log": 4,
+   "tried": 4
+  },
+  "taskgraph.pacing.take": {
+   "bug_hunt": 1,
+   "crash": 2,
+   "debug_log": 4,
+   "tried": 7
+  },
+  "taskgraph.pacing.tokens_at": {
+   "tried": 0
+  },
+  "taskgraph.pacing.wait_time": {
+   "bug_hunt": 1,
+   "debug_log": 12,
+   "tried": 13
+  },
+  "taskgraph.roles.add_user": {
+   "bug_hunt": 2,
+   "debug_log": 1,
+   "tried": 3
+  },
+  "taskgraph.roles.can_cancel": {
+   "debug_log": 5,
+   "tried": 5
+  },
+  "taskgraph.roles.require": {
+   "crash": 1,
+   "tried": 1
+  },
+  "taskgraph.sched.add_schedule": {
+   "bug_hunt": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "taskgraph.sched.add_task": {
+   "bug_hunt": 1,
+   "debug_log": 1,
+   "tried": 2
+  },
+  "taskgraph.sched.add_user": {
+   "tried": 0
+  },
+  "taskgraph.sched.advance": {
+   "bug_hunt": 4,
+   "debug_log": 2,
+   "tried": 6
+  },
+  "taskgraph.sched.cancel": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.sched.finish": {
+   "debug_log": 5,
+   "tried": 5
+  },
+  "taskgraph.sched.list_tasks": {
+   "bug_hunt": 1,
+   "debug_log": 4,
+   "tried": 5
+  },
+  "taskgraph.sched.list_users": {
+   "tried": 0
+  },
+  "taskgraph.sched.load_state": {
+   "tried": 0
+  },
+  "taskgraph.sched.log_line": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.sched.queue": {
+   "tried": 0
+  },
+  "taskgraph.sched.refresh": {
+   "bug_hunt": 1,
+   "debug_log": 4,
+   "tried": 5
+  },
+  "taskgraph.sched.save_state": {
+   "tried": 0
+  },
+  "taskgraph.sched.set_deps": {
+   "bug_hunt": 1,
+   "crash": 1,
+   "debug_log": 3,
+   "tried": 5
+  },
+  "taskgraph.sched.set_limits": {
+   "bug_hunt": 3,
+   "tried": 3
+  },
+  "taskgraph.sched.snapshot": {
+   "tried": 0
+  },
+  "taskgraph.sched.start_next": {
+   "debug_log": 10,
+   "tried": 10
+  },
+  "taskgraph.sched.status": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.sched.topo_order": {
+   "tried": 0
+  },
+  "taskgraph.sched.trigger": {
+   "debug_log": 1,
+   "tried": 1
+  },
+  "taskgraph.state.dump_state": {
+   "bug_hunt": 1,
+   "tried": 1
+  },
+  "taskgraph.state.json_depth": {
+   "debug_log": 13,
+   "survived": 1,
+   "tried": 14
+  },
+  "taskgraph.state.parse_state": {
+   "bug_hunt": 2,
+   "debug_log": 1,
+   "tried": 3
+  },
+  "taskgraph.store.get": {
+   "tried": 0
+  },
+  "taskgraph.store.list_paths": {
+   "bug_hunt": 2,
+   "tried": 2
+  },
+  "taskgraph.store.normalize_path": {
+   "bug_hunt": 6,
+   "crash": 4,
+   "debug_log": 3,
+   "survived": 1,
+   "tried": 14
+  },
+  "taskgraph.store.percent_decode": {
+   "bug_hunt": 1,
+   "crash": 7,
+   "debug_log": 4,
+   "timeout": 2,
+   "tried": 14
+  },
+  "taskgraph.store.put": {
+   "bug_hunt": 3,
+   "debug_log": 1,
+   "tried": 4
+  },
+  "taskgraph.tasks.new_task": {
+   "debug_log": 2,
+   "tried": 2
+  },
+  "taskgraph.tasks.task_view": {
+   "tried": 0
+  },
+  "taskgraph.tasks.validate_deps": {
+   "bug_hunt": 2,
+   "build_error": 1,
+   "crash": 5,
+   "tried": 8
+  },
+  "taskgraph.tasks.validate_id": {
+   "tried": 0
+  },
+  "taskgraph.tasks.validate_priority": {
+   "bug_hunt": 2,
+   "tried": 2
+  },
+  "taskgraph.tasks.validate_stored": {
+   "bug_hunt": 6,
+   "debug_log": 4,
+   "tried": 10
+  },
+  "taskgraph.tasks.validate_task": {
+   "crash": 4,
+   "debug_log": 6,
+   "tried": 10
   }
  }
 }
