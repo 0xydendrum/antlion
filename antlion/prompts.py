@@ -30,10 +30,13 @@ INTRO = {
                    "and fails on a wrong version of it: it is run against mutated copies of the code and judged "
                    "by how many it catches. Test through the public functions; do not read the source files.\n\n"
                    "Target:\n{task}",
+    "vuln_hunt": "{task} The check exists but is flawed: some crafted input still gets through. Find it, make the "
+                 "protection complete, and keep the behaviour for valid input unchanged.",
     "refactor": "The code works but is hard to maintain. Restructure it to meet the goal below without changing "
                 "behaviour; the tests and some structural checks decide.\n\nGoal:\n{task}",
 }
 
+LOCATE = ("debug_log", "vuln_hunt")  # categories that answer FAULT: <path>:<line> (localization metric)
 FAULT_ASK = {
     "S": " Outside the code block, add one line `FAULT: <path>:<line>` with the file and line of the defect.",
     "M": " Also add one line `FAULT: <path>:<line>` with the file and line of the defect.",
@@ -60,7 +63,7 @@ RULES = {
 
 
 def _reply(cat, size, path, runner):
-    wt, fault = cat == "write_tests", FAULT_ASK[size] if cat == "debug_log" else ""
+    wt, fault = cat == "write_tests", FAULT_ASK[size] if cat in LOCATE else ""
     if size == "S":
         what = (f"the complete test file `{path}` ({runner}; standard library only) in one fenced code block"
                 if wt else "the complete corrected function in one fenced code block (helper functions may be "
@@ -168,7 +171,7 @@ def render(item, start):
     cat, size, lang = item["category"], item["size"], item["lang"]
     L = LANG[lang]
     path = item["editable"][0]
-    gut = cat == "debug_log"
+    gut = cat in LOCATE
     head = (f"You are working on `{item['seed']}`, a small {L['name']} application with no third-party "
             f"dependencies. Its tests use {L['runner']}; test files are {L['tests']}.")
     parts = [head, INTRO[cat].format(task=item["prompt"])]

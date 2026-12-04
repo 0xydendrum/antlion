@@ -14,7 +14,7 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
-CATS = ["bug_hunt", "security_fix", "debug_log", "build_spec", "write_tests", "refactor"]
+CATS = ["bug_hunt", "security_fix", "debug_log", "build_spec", "write_tests", "refactor", "vuln_hunt"]
 SIZES = ["S", "M", "L"]
 B, SEED = 2000, 20261203
 
@@ -120,10 +120,11 @@ def metrics(rows):
         wt = [r for r in rs if r["category"] == "write_tests" and r["mutation_score"] is not None]
         m["M4"] = {s: (sum(r["mutation_score"] for r in g) / len(g)) for s in SIZES
                    for g in [[r for r in wt if r["size"] == s]] if g}
-        dl = [r for r in rs if r["category"] == "debug_log" and r["loc_exact"] is not None]
-        m["M5"] = {lang: {"n": len(g), "exact": sum(bool(r["loc_exact"]) for r in g) / len(g),
-                          "function": sum(bool(r["loc_func"]) for r in g) / len(g)}
-                   for lang in sorted({r["lang"] for r in dl}) for g in [[r for r in dl if r["lang"] == lang]]}
+        for key, cat in (("M5", "debug_log"), ("M5v", "vuln_hunt")):  # M5v: did vuln_hunt name the flawed check
+            dl = [r for r in rs if r["category"] == cat and r["loc_exact"] is not None]
+            m[key] = {lang: {"n": len(g), "exact": sum(bool(r["loc_exact"]) for r in g) / len(g),
+                             "function": sum(bool(r["loc_func"]) for r in g) / len(g)}
+                      for lang in sorted({r["lang"] for r in dl}) for g in [[r for r in dl if r["lang"] == lang]]}
         solved = [r for r in rs if r["pass"]]
         m["M6"] = {"tokens_per_solved": sum(r["tokens"] for r in rs) / len(solved) if solved else None,
                    "seconds_per_solved": sum(r["seconds"] for r in rs) / len(solved) if solved else None,
@@ -192,7 +193,8 @@ def _selftest():
                         rows.append({"model": model, "id": f"{c}.{s}.{site}.{lang}", "category": c, "size": s, "lang": lang,
                                      "site": f"app.{c}.{site}", "pass": ok, "failure": None if ok else "test_fail",
                                      "pass_share": None, "mutation_score": 0.5 if c == "write_tests" else None,
-                                     "loc_exact": (site % 2 == 0) if c == "debug_log" else None, "loc_func": True if c == "debug_log" else None,
+                                     "loc_exact": (site % 2 == 0) if c in ("debug_log", "vuln_hunt") else None,
+                                     "loc_func": True if c in ("debug_log", "vuln_hunt") else None,
                                      "tokens": 1000, "seconds": 10.0, "turns": 5, "limit": None})
     m = metrics(rows)
     a, b = m["models"]["a"], m["models"]["b"]

@@ -83,3 +83,12 @@ Mistakes found and fixed: symptom, wrong assumption, evidence, root cause, fix, 
 - **Fix:** Small prompts add the declarations of the app's own types the function or its callee signatures name (<= 60 lines).
 - **Rule:** Check that each scope gives a careful reader everything needed in every language, not just in Python.
 - **Verification:** tests/host/test_prompts.py::test_small_prompt_includes_used_type_definitions; smoke run 2
+
+## smoke and standard never ran taskgraph (al-2026-12-04-1)
+- **Symptom:** select() for smoke (52 items) and standard (299) picked only ledgerline sites in every category.
+- **Wrong assumption:** That taking the first N site ids in sorted order spreads the run over the code.
+- **Evidence:** Counter of select(load_items(...)) by app before the fix: 100% ledgerline (kind: run)
+- **Root cause:** Site ids start with the app name, so every `ledgerline.*` id sorts before any `taskgraph.*` id.
+- **Fix:** select() interleaves sites by app (seed), sorted inside each app; the first app depends on the category.
+- **Rule:** After writing any sampler, count what it picks along every axis the benchmark claims to cover.
+- **Verification:** tests/host/test_items.py::test_select_alternates_apps; standard now 3+3 sites per category (S/M)

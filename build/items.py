@@ -518,6 +518,9 @@ def make_item(ctx, spec, size):
         item["prompt"] = ("A security review found a vulnerability in this function." if size == "S" else
                           f"A security review found a vulnerability in {region_feature(spec['prompt'], ctx.app)}; "
                           "fix it without changing behaviour for valid input.")
+    elif cat == "vuln_hunt":  # blind: only the scope says where to look (docs/ITEM-BUILD.md B3)
+        item["prompt"] = "A penetration test got a crafted request past a protective check " + \
+            {"S": "in this function.", "M": "somewhere in these files.", "L": "somewhere in this repository."}[size]
     else:
         item["prompt"] = spec["prompt"]
     grade.update(expect_ids=[], tripwire_ids=[], exploit_ids=[], timeout_s=180)

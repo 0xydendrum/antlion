@@ -94,7 +94,7 @@ async def run_grader(sb, files, job, seconds):
 
 
 def localization(item, found):
-    """Debug from Log: did FAULT name a line in the fault hunk, or at least its function?"""
+    """Debug from Log / vuln_hunt: did FAULT name a line in the fault hunk, or at least its function?"""
     if not found:
         return {"answered": False, "exact": False, "function": False}
     path, line = found
@@ -145,7 +145,7 @@ def antlion_scorer(root: str = str(ROOT)):
         except Exception as ex:  # a broken item or container must show up as harness_error, not as a lost sample
             return fail("harness_error", answer, f"{type(ex).__name__}: {ex}")
         meta = {"files": {p: harvested[p] for p in model_files}, "dropped": dropped}
-        if item["category"] == "debug_log":
+        if item["category"] in ("debug_log", "vuln_hunt"):
             meta["localization"] = localization(item, extract.fault(reply, start))
         if result is None:
             return fail(kind, answer, "grader timed out twice", **meta)

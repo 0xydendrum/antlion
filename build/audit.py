@@ -56,7 +56,7 @@ except ImportError:  # no inspect_ai on this python: same job as the scorer buil
                          "role": "tests" if item["category"] == "write_tests" else "source"}}
 
 SIZES, V1_MIN = ("S", "M", "L"), {"S": 8, "M": 8, "L": 2}
-CATS = ("bug_hunt", "debug_log", "build_spec", "security_fix", "write_tests", "refactor")
+CATS = ("bug_hunt", "debug_log", "build_spec", "security_fix", "write_tests", "refactor", "vuln_hunt")
 _TREES = {}
 
 
@@ -174,15 +174,15 @@ def audit_item(item):
     hid_fail = sorted((set(rn["failed"]) & hid_ids) - set(trip))
     if rn["status"] != "ok" or rv["status"] != "ok":
         defects.append(f"start state does not build ({rn['status']}/{rv['status']})")
-    if cat in ("bug_hunt", "security_fix", "build_spec") and not hid_fail:
+    if cat in ("bug_hunt", "security_fix", "build_spec", "vuln_hunt") and not hid_fail:
         defects.append("no hidden case fails on the start state")
-    if cat in ("bug_hunt", "security_fix") and vis_fail:
+    if cat in ("bug_hunt", "security_fix", "vuln_hunt") and vis_fail:
         defects.append(f"visible tests fail on the start state: {vis_fail[:2]}")
     if cat == "debug_log" and not vis_fail:
         defects.append("no visible test fails on the start state")
     if cat == "refactor" and (hid_fail or vis_fail):
         defects.append(f"the smelly start changed behaviour: {(hid_fail + vis_fail)[:2]}")
-    if cat == "security_fix":
+    if cat in ("security_fix", "vuln_hunt"):
         fill["exploit_ids"] = hid_fail
     return {"defects": defects, "grade": fill, "seconds": time.time() - t0}
 

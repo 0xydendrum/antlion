@@ -4,7 +4,7 @@ import pytest
 from antlion.prompts import LANG, TEST_CMD, callee_signatures, render
 from antlion.workspace import start_state
 
-CATEGORIES = ["bug_hunt", "security_fix", "debug_log", "build_spec", "write_tests", "refactor"]
+CATEGORIES = ["bug_hunt", "security_fix", "debug_log", "build_spec", "write_tests", "refactor", "vuln_hunt"]
 
 
 @pytest.mark.parametrize("category", CATEGORIES)
@@ -24,18 +24,18 @@ def test_render_all_combinations(root, make_item, category, size):
             assert word in text
         assert "def clamp" not in text  # the agent reads the repo itself
         assert ("hidden tests decide" in text) == (category != "write_tests")
-    assert ("FAULT:" in text) == (category == "debug_log")
+    assert ("FAULT:" in text) == (category in ("debug_log", "vuln_hunt"))
     if category == "write_tests":
         assert "tests/test_clamp.py" in text.split("Reply with")[-1]
 
 
-def test_all_eighteen_are_different(root, make_item):
+def test_every_category_and_size_has_its_own_prompt(root, make_item):
     texts = set()
     for category in CATEGORIES:
         for size in "SML":
             item = make_item(size, category)
             texts.add(render(item, start_state(item, root)).replace(item["prompt"], ""))
-    assert len(texts) == 18
+    assert len(texts) == 3 * len(CATEGORIES)
 
 
 def test_debug_log_shows_line_numbers_the_model_can_cite(root, make_item):

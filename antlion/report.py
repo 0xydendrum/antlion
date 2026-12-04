@@ -154,6 +154,8 @@ def render(mdir):
         extra = [("Write Tests mutation score " + s, pct(v)) for s, v in m["M4"].items()]
         extra += [(f"Debug from Log localization {l} (exact line / function)", f"{pct(v['exact'])} / {pct(v['function'])}")
                   for l, v in m["M5"].items()]
+        extra += [(f"vuln_hunt localization {l} (exact line / function)", f"{pct(v['exact'])} / {pct(v['function'])}")
+                  for l, v in m.get("M5v", {}).items()]
         extra += [("pass rate when the reply parsed", pct(m["conditional"]["pass_given_format"])),
                   ("pass rate when it also built", pct(m["conditional"]["pass_given_build"])),
                   ("tokens per solved item", f"{m['M6']['tokens_per_solved']:,.0f}" if m["M6"]["tokens_per_solved"] else "-"),

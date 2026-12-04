@@ -7,3 +7,4 @@ target/
 node_modules/
 .claude/
 build/.cache/
+build/out/vuln/**/_*.json
