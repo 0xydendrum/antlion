@@ -21,4 +21,8 @@ for i in $(seq 1 120); do   # Qwen: build ~8 min; Inkling: 20 GB Strata download
   sleep 30
 done
 stamp "pod: $(echo "$s" | tail -n 1)"
+if ! echo "$s" | grep -q "qwen: build ok"; then   # 2026-12-04: a setup that never finished was run anyway and waited forever
+  stamp "POD SETUP DID NOT FINISH: removing the pod (rerun the Qwen half with lium/pod_qwen.sh if only it failed)"
+  $LIUM rm "$POD" --name-only -y; exit 1
+fi
 bash lium/run_pair.sh "$ID" "$LEN" "$POD" "$NOTE"

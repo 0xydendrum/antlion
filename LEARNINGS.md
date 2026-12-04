@@ -107,3 +107,15 @@ Mistakes found and fixed: symptom, wrong assumption, evidence, root cause, fix, 
 - **Rule:** When a size scores above a smaller one, read the smaller size's prompts before believing the numbers.
 - **Verification:** tests/host/test_prompts.py::test_small_context_lists_what_the_original_function_needs; rendered
   S prompts for the failing items now show Require + Can (read, write, admin), DaysInMonth, *TgError, MaxMinute
+
+## Stopping a run's driver killed the run it had started (al-2026-12-04-3)
+- **Symptom:** Standard run: SIGSTOP on lium/standard.sh + SIGKILL on run_pair.sh (to keep the pod for a late Inkling) also
+  ended the Qwen run; its L block was lost (S and M logs were complete).
+- **Wrong assumption:** That a child process survives its parents being stopped or killed when it writes to a file.
+- **Evidence:** ps after the kill: only the setsid'd tunnel was left; the background job reported completed (kind: run)
+- **Root cause:** The Qwen run shared the background job's process group; when the job ended, the group went with it.
+- **Fix:** run_pair.sh starts each model run with `antlion run --detach` (own session + <log-dir>/pid) and waits on the PIDs;
+  the Inkling wait is INK_WAIT_MIN (default 180, was 90); standard.sh stops and removes the pod if setup never finished.
+- **Rule:** Anything that must outlive the script or job that starts it runs in its own session from the start; never stop
+  a driver to change its plan mid-run.
+- **Verification:** lium/run_pair.sh (bash -n); the hand-started Inkling + Qwen-L runs use setsid and survived
