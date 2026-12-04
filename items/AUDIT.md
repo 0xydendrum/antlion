@@ -112,3 +112,15 @@ build_spec and security_fix rebuilt after two fixes (brace-language stub end lin
 refactor py (12 S, 12 M, 4 L, from Flash smells) audited alone: 28 audited, 0 defects.
 
 refactor js/go/rs (+ py again) audited alone 2026-12-03 ~9:30 PM: 96 audited, 0 defects, 96 kept (py 12/12/4, js 10/10/4, go 9/9/4, rs 9/9/4).
+
+## vuln_hunt (added 2026-12-04, audited separately in build/out/vuln/stage, then merged)
+
+168 items audited in 863 s wall time (8 containers at a time); 0 defective (dropped), 168 kept, defects among kept: 0.
+
+| category | size | py | js | go | rs |
+|---|---|---|---|---|---|
+| vuln_hunt | S | 19 | 19 | 19 | 19 |
+| vuln_hunt | M | 19 | 19 | 19 | 19 |
+| vuln_hunt | L | 4 | 4 | 4 | 4 |
+
+Flawed checks: Qwen3.8 Flash Next (16 py) and Qwen4-35B-A3B (the rest), each accepted by build/vuln_flash.py's mechanical check; 7 rejected (build/out/vuln/rejected/: a test-data backdoor x5, contrived state x1, 1 superseded).
