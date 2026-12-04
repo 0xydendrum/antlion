@@ -1,0 +1,9 @@
+taskgraph/py sec-argv-chars     OK
+taskgraph/py sec-argv-dash      OK
+taskgraph/py sec-authz-admin    OK
+taskgraph/py sec-authz-cancel   OK (kept)
+taskgraph/py sec-authz-trigger  OK
+taskgraph/py sec-crlf           OK
+taskgraph/py sec-cron-range     OK
+taskgraph/py sec-path           OK
+taskgraph/py sec-state-depth    OK
