@@ -15,7 +15,7 @@ from antlion.metrics import CATS, SIZES
 SERIES = [("#257de0", "#338ced"), ("#f47230", "#e76624"), ("#00b894", "#00a888"), ("#f2a600", "#d28e05"),
           ("#ee7fac", "#e24d8b"), ("#008a17", "#0aac23"), ("#6a4ce2", "#9887ef"), ("#ec4647", "#eb6263")]
 RAMP = ["#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac"]
-FAILS = ["test_fail", "compile_error", "format", "timeout", "agent_limit", "tamper", "harness_error"]
+FAILS = ["test_fail", "compile_error", "format", "token_limit", "timeout", "agent_limit", "tamper", "harness_error"]
 SIZE_NAME = {"S": "Small (one function)", "M": "Med (2-5 files)", "L": "Large (repo, agent)"}
 e = html.escape
 

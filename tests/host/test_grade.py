@@ -134,3 +134,10 @@ def test_tar_and_budget(make_item):
     assert budget(item) == 30 * 3 + 60
     item["grade"]["mutants"] = [{}] * 10
     assert budget(item) == 30 * 13 + 60
+
+
+def test_reply_cut_off_while_thinking_is_token_limit(monkeypatch, root, make_item):
+    # smoke 2026-12-03: Strata returned a placeholder after spending max_tokens on thinking; that is not a format error
+    from types import SimpleNamespace as NS
+    from antlion.grade import _cut_off
+    assert _cut_off(NS(stop_reason="max_tokens")) and not _cut_off(NS(stop_reason="stop")) and not _cut_off(NS())

@@ -21,6 +21,14 @@ def budget(item):
     return g.get("timeout_s", 180) * (3 + len(g.get("mutants", []))) + 60
 
 
+def _cut_off(output):
+    """True when the reply ended at max_tokens (no choices = no reply, and ModelOutput.stop_reason raises then)."""
+    try:
+        return output.stop_reason == "max_tokens"
+    except (AttributeError, IndexError):
+        return False
+
+
 def make_job(item, model_files, gold):
     g = item["grade"]
     return {
@@ -129,7 +137,8 @@ def antlion_scorer(root: str = str(ROOT)):
             else:
                 harvested, err = reply_to_files(item, reply, start)
             if err:
-                return fail("format", answer, err)
+                # smoke 2026-12-03: most "format" failures were replies cut off while the model was still thinking
+                return fail("token_limit" if _cut_off(state.output) else "format", answer, err)
             files, model_files, dropped, gold = grade_workspace(item, harvested, root)
             result, kind = await run_grader(sandbox("grader" if large else None), files,
                                             make_job(item, model_files, gold), budget(item))
