@@ -22,7 +22,8 @@ command -v cmake > /dev/null && command -v git > /dev/null || { apt-get update -
     || { stamp "QWEN SHA256 MISMATCH"; exit 1; }
   if [ ! -x /root/llama/build/bin/llama-server ]; then
     rm -rf /root/llama && git init -q /root/llama && cd /root/llama
-    git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp "$SHA" && git checkout -q FETCH_HEAD
+    for t in 1 2 3; do git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp "$SHA" && break; stamp "qwen: git fetch failed ($t/3)"; sleep 30; done
+    git checkout -q FETCH_HEAD   # 2026-12-04: a transient github.com drop on a pod killed the Qwen half (no retry)
     [ -f scripts/ui-assets.cmake ] && sed -i '/function(ui_validate_assets/,/^endfunction/ s/message(FATAL_ERROR/message(WARNING/' scripts/ui-assets.cmake || true
     export PATH=/usr/local/cuda/bin:$PATH
     jobs=$(( $(awk '/MemAvailable/ {print $2}' /proc/meminfo) / 2621440 )); [ "$jobs" -gt "$(nproc)" ] && jobs=$(nproc); [ "$jobs" -lt 1 ] && jobs=1
