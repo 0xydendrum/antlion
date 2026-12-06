@@ -7,6 +7,8 @@
 - [findings.json](findings.json)
 - [results/20261204-smoke2/metrics.json](results/20261204-smoke2/metrics.json)
 - [results/20261204-standard-qwen35/metrics.json](results/20261204-standard-qwen35/metrics.json)
+- [results/20261206-qwen4-r3-smoke/metrics.json](results/20261206-qwen4-r3-smoke/metrics.json)
+- [results/20261206-3model-smoke/report.html](results/20261206-3model-smoke/report.html)
 
 ## Method
 - [docs/METHOD.md](docs/METHOD.md)

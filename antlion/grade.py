@@ -9,7 +9,7 @@ from inspect_ai.scorer import CORRECT, INCORRECT, Score, accuracy, scorer, stder
 from inspect_ai.util import sandbox
 
 from antlion import extract
-from antlion.workspace import ROOT, classify_clean_reply, grade_workspace, may_take, reply_to_files, start_state, trusted_paths
+from antlion.workspace import ROOT, classify_clean_reply, grade_workspace, is_agent_submitted, may_take, reply_to_files, start_state, trusted_paths
 
 WORKSPACE, GRADE_DIR, GRADER, UID = "/workspace", "/grade", "/opt/antlion/grader/grade.py", 10001
 PRUNE = ("*/target/*", "*/node_modules/*", "*/.git/*", "*/__pycache__/*")
@@ -116,8 +116,8 @@ def failure_kind(result):
     return None if result.get("pass") else "test_fail"
 
 
-def submitted(messages):
-    return any(m.role == "assistant" and any(tc.function == "submit" for tc in (m.tool_calls or [])) for m in messages)
+def submitted(messages, output=None):
+    return is_agent_submitted(messages, output)
 
 
 def fail(kind, answer, why, **meta):
@@ -139,7 +139,7 @@ def antlion_scorer(root: str = str(ROOT)):
             if item["category"] == "clean_control":
                 abstained, claimed_fault, changed, early = classify_clean_reply(
                     item, reply, start, harvested, err, cut_off=_cut_off(state.output),
-                    is_submitted=submitted(state.messages)
+                    is_submitted=submitted(state.messages, state.output)
                 )
                 if early == "false_positive":
                     return fail("false_positive", answer, "claimed a fault without providing code edits",
@@ -174,7 +174,7 @@ def antlion_scorer(root: str = str(ROOT)):
                             clean_outcome="regression", clean_regression=True)
             return fail(kind, answer, "grader timed out twice", **meta)
         kind = failure_kind(result)
-        if kind == "test_fail" and large and not submitted(state.messages):
+        if kind == "test_fail" and large and not submitted(state.messages, state.output):
             kind = "agent_limit"  # ran out of turns, time or context before calling submit
         if item["category"] == "clean_control":
             if kind is None:

@@ -1,0 +1,39 @@
+{
+  "run_id": "20261206-qwen4-r3-smoke",
+  "started_est": "2026-12-06 04:57 PM",
+  "length": "smoke",
+  "note": "Full 8-category Antlion v0.2.0 smoke run (incl. vuln_hunt and clean_control) on local Qwen4-35B-A3B Agentic Round 3 via Strata :8099 (P40 + RTX 3060 + DFlash2 Q4).",
+  "code": {
+    "git_commit": "17f4d96cfa5aafe8e68510def7904cb2d0b5d0a9",
+    "dirty": false
+  },
+  "items": {
+    "manifest_sha256": "411025c6a27731081c513a7afcc5a34ff7b33d6f863386397956c6fe24265888",
+    "files": 96,
+    "total_corpus_items": 990,
+    "selected_items": 70
+  },
+  "sandbox_image": "sha256:c4c241e987126272514c618ce0f7be7a77eeb19d081302ac96be7ba267a452e8",
+  "harness": {
+    "inspect_ai": "0.3.291",
+    "python": "Python 3.12.16"
+  },
+  "models": [
+    {
+      "id": "qwen4-35b-a3b-agentic-iq4xs",
+      "served_by": "Strata 0.2.26 local dual-GPU (:8099, Tesla P40 layers 0-21 + RTX 3060 layers 22-39/head/DFlash2 Q4)",
+      "weights": "qwen4-35b-a3b-agentic-iq4xs-trunk40.gguf (Round 3 BF16 LoRA r=32 spliced Q8_0 into UD-IQ4_XS) + qwen4-dflash2-lora-r2-q4.pack (--spec 6 --draft-conf 0.40 --lookup-chain 4)",
+      "context": 65536,
+      "max_samples": 2,
+      "generation": {
+        "extra_body": {
+          "chat_template_kwargs": {
+            "reasoning_effort": "low"
+          }
+        },
+        "seed": 0,
+        "max_tokens": 8192
+      }
+    }
+  ]
+}

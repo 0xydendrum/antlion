@@ -1,0 +1,1386 @@
+{
+ "models": {
+  "llama-server/Qwen3.5-4B-UD-Q4_K_XL": {
+   "items": 52,
+   "harness_errors": 0,
+   "M1": {
+    "bug_hunt.S": {
+     "n": 4,
+     "passed": 2,
+     "rate": 0.5,
+     "wilson": [
+      0.15003570882017148,
+      0.8499642911798285
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "bug_hunt.M": {
+     "n": 4,
+     "passed": 3,
+     "rate": 0.75,
+     "wilson": [
+      0.3006360524426366,
+      0.9544139373553637
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "bug_hunt.L": {
+     "n": 1,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.7934567085261071
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "security_fix.S": {
+     "n": 4,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.48990002040399916
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "security_fix.M": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "security_fix.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "debug_log.S": {
+     "n": 4,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.48990002040399916
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "debug_log.M": {
+     "n": 4,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.48990002040399916
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "debug_log.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "build_spec.S": {
+     "n": 4,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.48990002040399916
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "build_spec.M": {
+     "n": 4,
+     "passed": 3,
+     "rate": 0.75,
+     "wilson": [
+      0.3006360524426366,
+      0.9544139373553637
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "build_spec.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "write_tests.S": {
+     "n": 4,
+     "passed": 1,
+     "rate": 0.25,
+     "wilson": [
+      0.045586062644636216,
+      0.6993639475573634
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "write_tests.M": {
+     "n": 4,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.48990002040399916
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "write_tests.L": {
+     "n": 1,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.7934567085261071
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "refactor.S": {
+     "n": 3,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.5615060804490177
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "refactor.M": {
+     "n": 3,
+     "passed": 3,
+     "rate": 1.0,
+     "wilson": [
+      0.43849391955098227,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "refactor.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    }
+   },
+   "M2": {
+    "S": 0.125,
+    "M": 0.5833333333333334,
+    "L": 0.6666666666666666
+   },
+   "M3": {
+    "S->M": {
+     "n": 23,
+     "diff": -0.43478260869565216,
+     "ci": [
+      -0.8181818181818182,
+      -0.043478260869565216
+     ],
+     "p": 0.03
+    },
+    "S->L": {
+     "n": 1,
+     "diff": -1.0,
+     "ci": [
+      null,
+      null
+     ],
+     "p": 1.0
+    }
+   },
+   "M4": {
+    "S": 0.3,
+    "M": 0.0,
+    "L": 0.0
+   },
+   "M5": {
+    "go": {
+     "n": 1,
+     "exact": 1.0,
+     "function": 1.0
+    },
+    "py": {
+     "n": 1,
+     "exact": 0.0,
+     "function": 0.0
+    }
+   },
+   "M5v": {},
+   "M6": {
+    "tokens_per_solved": 110289.05,
+    "seconds_per_solved": 305.815,
+    "mean_turns_L": 24.166666666666668
+   },
+   "M7": {
+    "agent_limit": 2,
+    "compile_error": 10,
+    "test_fail": 7,
+    "token_limit": 13
+   },
+   "M8": {},
+   "conditional": {
+    "pass_given_format": 0.38461538461538464,
+    "pass_given_build": 0.47619047619047616
+   },
+   "by_lang": {
+    "go": {
+     "n": 12,
+     "passed": 3,
+     "rate": 0.25,
+     "wilson": [
+      0.08894003962896138,
+      0.53231033912066
+     ],
+     "cluster_ci": [
+      0.08333333333333333,
+      0.4166666666666667
+     ],
+     "sites": 6
+    },
+    "js": {
+     "n": 12,
+     "passed": 6,
+     "rate": 0.5,
+     "wilson": [
+      0.2537781703934222,
+      0.7462218296065778
+     ],
+     "cluster_ci": [
+      0.25,
+      0.75
+     ],
+     "sites": 6
+    },
+    "py": {
+     "n": 18,
+     "passed": 9,
+     "rate": 0.5,
+     "wilson": [
+      0.2903070395897999,
+      0.7096929604102
+     ],
+     "cluster_ci": [
+      0.2777777777777778,
+      0.7142857142857143
+     ],
+     "sites": 11
+    },
+    "rs": {
+     "n": 10,
+     "passed": 2,
+     "rate": 0.2,
+     "wilson": [
+      0.056680947980693314,
+      0.5098431532792765
+     ],
+     "cluster_ci": [
+      0.0,
+      0.4
+     ],
+     "sites": 5
+    }
+   }
+  },
+  "llama-server/inkling-2-mini-sq-20": {
+   "items": 52,
+   "harness_errors": 0,
+   "M1": {
+    "bug_hunt.S": {
+     "n": 4,
+     "passed": 1,
+     "rate": 0.25,
+     "wilson": [
+      0.045586062644636216,
+      0.6993639475573634
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "bug_hunt.M": {
+     "n": 4,
+     "passed": 1,
+     "rate": 0.25,
+     "wilson": [
+      0.045586062644636216,
+      0.6993639475573634
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "bug_hunt.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "security_fix.S": {
+     "n": 4,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.48990002040399916
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "security_fix.M": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "security_fix.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "debug_log.S": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "debug_log.M": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "debug_log.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "build_spec.S": {
+     "n": 4,
+     "passed": 1,
+     "rate": 0.25,
+     "wilson": [
+      0.045586062644636216,
+      0.6993639475573634
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "build_spec.M": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "build_spec.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "write_tests.S": {
+     "n": 4,
+     "passed": 3,
+     "rate": 0.75,
+     "wilson": [
+      0.3006360524426366,
+      0.9544139373553637
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "write_tests.M": {
+     "n": 4,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.48990002040399916
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "write_tests.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "refactor.S": {
+     "n": 3,
+     "passed": 3,
+     "rate": 1.0,
+     "wilson": [
+      0.43849391955098227,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "refactor.M": {
+     "n": 3,
+     "passed": 3,
+     "rate": 1.0,
+     "wilson": [
+      0.43849391955098227,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "refactor.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    }
+   },
+   "M2": {
+    "S": 0.5416666666666666,
+    "M": 0.7083333333333334,
+    "L": 1.0
+   },
+   "M3": {
+    "S->M": {
+     "n": 23,
+     "diff": -0.17391304347826086,
+     "ci": [
+      -0.625,
+      0.2727272727272727
+     ],
+     "p": 0.548
+    },
+    "S->L": {
+     "n": 1,
+     "diff": 0.0,
+     "ci": [
+      null,
+      null
+     ],
+     "p": 1.0
+    }
+   },
+   "M4": {
+    "S": 0.725,
+    "M": 0.175,
+    "L": 0.8
+   },
+   "M5": {
+    "go": {
+     "n": 2,
+     "exact": 1.0,
+     "function": 1.0
+    },
+    "js": {
+     "n": 2,
+     "exact": 1.0,
+     "function": 1.0
+    },
+    "py": {
+     "n": 3,
+     "exact": 1.0,
+     "function": 1.0
+    },
+    "rs": {
+     "n": 2,
+     "exact": 1.0,
+     "function": 1.0
+    }
+   },
+   "M5v": {},
+   "M6": {
+    "tokens_per_solved": 47325.35294117647,
+    "seconds_per_solved": 124.42941176470589,
+    "mean_turns_L": 12.166666666666666
+   },
+   "M7": {
+    "compile_error": 4,
+    "test_fail": 7,
+    "token_limit": 7
+   },
+   "M8": {},
+   "conditional": {
+    "pass_given_format": 0.6538461538461539,
+    "pass_given_build": 0.7083333333333334
+   },
+   "by_lang": {
+    "go": {
+     "n": 12,
+     "passed": 8,
+     "rate": 0.6666666666666666,
+     "wilson": [
+      0.3906175873976139,
+      0.8618821601026385
+     ],
+     "cluster_ci": [
+      0.5,
+      0.8333333333333334
+     ],
+     "sites": 6
+    },
+    "js": {
+     "n": 12,
+     "passed": 6,
+     "rate": 0.5,
+     "wilson": [
+      0.2537781703934222,
+      0.7462218296065778
+     ],
+     "cluster_ci": [
+      0.16666666666666666,
+      0.8333333333333334
+     ],
+     "sites": 6
+    },
+    "py": {
+     "n": 18,
+     "passed": 15,
+     "rate": 0.8333333333333334,
+     "wilson": [
+      0.6077750036164076,
+      0.9416352959953425
+     ],
+     "cluster_ci": [
+      0.6842105263157895,
+      1.0
+     ],
+     "sites": 11
+    },
+    "rs": {
+     "n": 10,
+     "passed": 5,
+     "rate": 0.5,
+     "wilson": [
+      0.23658959361548731,
+      0.7634104063845126
+     ],
+     "cluster_ci": [
+      0.2,
+      0.8
+     ],
+     "sites": 5
+    }
+   }
+  },
+  "llama-server/qwen4-35b-a3b-agentic-iq4xs": {
+   "items": 70,
+   "harness_errors": 0,
+   "M1": {
+    "bug_hunt.S": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "bug_hunt.M": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "bug_hunt.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "security_fix.S": {
+     "n": 4,
+     "passed": 1,
+     "rate": 0.25,
+     "wilson": [
+      0.045586062644636216,
+      0.6993639475573634
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "security_fix.M": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "security_fix.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "debug_log.S": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "debug_log.M": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "debug_log.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "build_spec.S": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "build_spec.M": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "build_spec.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "write_tests.S": {
+     "n": 4,
+     "passed": 3,
+     "rate": 0.75,
+     "wilson": [
+      0.3006360524426366,
+      0.9544139373553637
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "write_tests.M": {
+     "n": 4,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.48990002040399916
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "write_tests.L": {
+     "n": 1,
+     "passed": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.7934567085261071
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "refactor.S": {
+     "n": 3,
+     "passed": 3,
+     "rate": 1.0,
+     "wilson": [
+      0.43849391955098227,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "refactor.M": {
+     "n": 3,
+     "passed": 3,
+     "rate": 1.0,
+     "wilson": [
+      0.43849391955098227,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "refactor.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "vuln_hunt.S": {
+     "n": 4,
+     "passed": 1,
+     "rate": 0.25,
+     "wilson": [
+      0.045586062644636216,
+      0.6993639475573634
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "vuln_hunt.M": {
+     "n": 4,
+     "passed": 3,
+     "rate": 0.75,
+     "wilson": [
+      0.3006360524426366,
+      0.9544139373553637
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "vuln_hunt.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "clean_control.S": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "clean_control.M": {
+     "n": 4,
+     "passed": 4,
+     "rate": 1.0,
+     "wilson": [
+      0.5100999795960008,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    },
+    "clean_control.L": {
+     "n": 1,
+     "passed": 1,
+     "rate": 1.0,
+     "wilson": [
+      0.20654329147389294,
+      1.0
+     ],
+     "cluster_ci": [
+      null,
+      null
+     ],
+     "sites": 1
+    }
+   },
+   "M2": {
+    "S": 0.78125,
+    "M": 0.84375,
+    "L": 0.875
+   },
+   "M3": {
+    "S->M": {
+     "n": 31,
+     "diff": -0.06451612903225806,
+     "ci": [
+      -0.34375,
+      0.23076923076923078
+     ],
+     "p": 0.786
+    },
+    "S->L": {
+     "n": 1,
+     "diff": 0.0,
+     "ci": [
+      null,
+      null
+     ],
+     "p": 1.0
+    }
+   },
+   "M4": {
+    "S": 0.725,
+    "M": 0.0,
+    "L": 0.4
+   },
+   "M5": {
+    "go": {
+     "n": 2,
+     "exact": 1.0,
+     "function": 1.0
+    },
+    "js": {
+     "n": 2,
+     "exact": 1.0,
+     "function": 1.0
+    },
+    "py": {
+     "n": 3,
+     "exact": 1.0,
+     "function": 1.0
+    },
+    "rs": {
+     "n": 2,
+     "exact": 0.5,
+     "function": 1.0
+    }
+   },
+   "M5v": {
+    "go": {
+     "n": 2,
+     "exact": 1.0,
+     "function": 1.0
+    },
+    "js": {
+     "n": 2,
+     "exact": 1.0,
+     "function": 1.0
+    },
+    "py": {
+     "n": 3,
+     "exact": 1.0,
+     "function": 1.0
+    },
+    "rs": {
+     "n": 2,
+     "exact": 1.0,
+     "function": 1.0
+    }
+   },
+   "M6": {
+    "tokens_per_solved": 35322.12280701754,
+    "seconds_per_solved": 46.30877192982456,
+    "mean_turns_L": 10.75
+   },
+   "M7": {
+    "compile_error": 5,
+    "test_fail": 8
+   },
+   "M8": {
+    "S": {
+     "n": 4,
+     "specificity": 1.0,
+     "fpr": 0.0,
+     "regression_rate": 0.0,
+     "paired_n": 4,
+     "youden_j": 0.25
+    },
+    "M": {
+     "n": 4,
+     "specificity": 1.0,
+     "fpr": 0.0,
+     "regression_rate": 0.0,
+     "paired_n": 4,
+     "youden_j": 0.75
+    },
+    "L": {
+     "n": 1,
+     "specificity": 1.0,
+     "fpr": 0.0,
+     "regression_rate": 0.0,
+     "paired_n": 1,
+     "youden_j": 1.0
+    }
+   },
+   "conditional": {
+    "pass_given_format": 0.8142857142857143,
+    "pass_given_build": 0.8769230769230769
+   },
+   "by_lang": {
+    "go": {
+     "n": 16,
+     "passed": 13,
+     "rate": 0.8125,
+     "wilson": [
+      0.5699064013154177,
+      0.9340852122641324
+     ],
+     "cluster_ci": [
+      0.5625,
+      1.0
+     ],
+     "sites": 7
+    },
+    "js": {
+     "n": 16,
+     "passed": 13,
+     "rate": 0.8125,
+     "wilson": [
+      0.5699064013154177,
+      0.9340852122641324
+     ],
+     "cluster_ci": [
+      0.6666666666666666,
+      0.9375
+     ],
+     "sites": 7
+    },
+    "py": {
+     "n": 24,
+     "passed": 20,
+     "rate": 0.8333333333333334,
+     "wilson": [
+      0.6414652961213058,
+      0.9332143199927109
+     ],
+     "cluster_ci": [
+      0.7142857142857143,
+      0.9545454545454546
+     ],
+     "sites": 12
+    },
+    "rs": {
+     "n": 14,
+     "passed": 11,
+     "rate": 0.7857142857142857,
+     "wilson": [
+      0.5241027622679172,
+      0.9242875166308363
+     ],
+     "cluster_ci": [
+      0.6428571428571429,
+      0.9285714285714286
+     ],
+     "sites": 6
+    }
+   }
+  }
+ },
+ "pairs": [
+  {
+   "a": "llama-server/Qwen3.5-4B-UD-Q4_K_XL",
+   "b": "llama-server/inkling-2-mini-sq-20",
+   "M2_by_size": {
+    "S": {
+     "n": 23,
+     "diff": -0.391304347826087,
+     "ci": [
+      -0.75,
+      0.0
+     ],
+     "p": 0.033,
+     "p_holm": 0.099
+    },
+    "M": {
+     "n": 23,
+     "diff": -0.13043478260869565,
+     "ci": [
+      -0.5217391304347826,
+      0.21739130434782608
+     ],
+     "p": 0.592,
+     "p_holm": 0.592
+    },
+    "L": {
+     "n": 6,
+     "diff": -0.3333333333333333,
+     "ci": [
+      -0.6666666666666666,
+      0.0
+     ],
+     "p": 0.175,
+     "p_holm": 0.35
+    }
+   }
+  },
+  {
+   "a": "llama-server/Qwen3.5-4B-UD-Q4_K_XL",
+   "b": "llama-server/qwen4-35b-a3b-agentic-iq4xs",
+   "M2_by_size": {
+    "S": {
+     "n": 23,
+     "diff": -0.6956521739130435,
+     "ci": [
+      -0.9130434782608695,
+      -0.4583333333333333
+     ],
+     "p": 0.0,
+     "p_holm": 0.0
+    },
+    "M": {
+     "n": 23,
+     "diff": -0.2608695652173913,
+     "ci": [
+      -0.5833333333333334,
+      -0.043478260869565216
+     ],
+     "p": 0.027,
+     "p_holm": 0.054
+    },
+    "L": {
+     "n": 6,
+     "diff": -0.16666666666666666,
+     "ci": [
+      -0.5,
+      0.0
+     ],
+     "p": 0.668,
+     "p_holm": 0.668
+    }
+   }
+  },
+  {
+   "a": "llama-server/inkling-2-mini-sq-20",
+   "b": "llama-server/qwen4-35b-a3b-agentic-iq4xs",
+   "M2_by_size": {
+    "S": {
+     "n": 23,
+     "diff": -0.30434782608695654,
+     "ci": [
+      -0.5833333333333334,
+      -0.043478260869565216
+     ],
+     "p": 0.033,
+     "p_holm": 0.099
+    },
+    "M": {
+     "n": 23,
+     "diff": -0.13043478260869565,
+     "ci": [
+      -0.391304347826087,
+      0.0
+     ],
+     "p": 0.668,
+     "p_holm": 1.0
+    },
+    "L": {
+     "n": 6,
+     "diff": 0.16666666666666666,
+     "ci": [
+      0.0,
+      0.5
+     ],
+     "p": 0.674,
+     "p_holm": 1.0
+    }
+   }
+  }
+ ]
+}

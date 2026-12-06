@@ -48,5 +48,19 @@
     "n": 52,
     "data_file": "results/20261204-standard-qwen35/metrics.json",
     "status": "confirmed"
+  },
+  {
+    "id": "F6",
+    "claim": "Qwen4-35B-A3B Agentic R3 achieves 78.1% Small, 84.4% Med, and 87.5% Large across all 8 v0.2.0 categories (70 items, 0 harness/format/token_limit/agent_limit errors), with 100.0% clean_control abstention specificity across S/M/L and Youden's J rising from +0.25 (S) to +0.75 (M) to +1.00 (L).",
+    "metric": "M2 and M8 (clean_control + vuln_hunt Youden J)",
+    "value": {
+      "M2": {"S": 0.78125, "M": 0.84375, "L": 0.875},
+      "M8_specificity": {"S": 1.0, "M": 1.0, "L": 1.0},
+      "M8_youden_j": {"S": 0.25, "M": 0.75, "L": 1.0}
+    },
+    "baseline": "Smoke 2 Inkling 2 Mini (S 0.542, M 0.708, L 1.000 on 6 cats) and Qwen3.5-4B (S 0.125, M 0.583, L 0.667)",
+    "n": 70,
+    "data_file": "results/20261206-qwen4-r3-smoke/metrics.json",
+    "status": "confirmed"
   }
 ]

@@ -119,3 +119,12 @@ Mistakes found and fixed: symptom, wrong assumption, evidence, root cause, fix, 
 - **Rule:** Anything that must outlive the script or job that starts it runs in its own session from the start; never stop
   a driver to change its plan mid-run.
 - **Verification:** lium/run_pair.sh (bash -n); the hand-started Inkling + Qwen-L runs use setsid and survived
+
+## AgentSubmit(answer_only=True) strips the submit tool call, misclassifying submitted Large runs as agent_limit (al-2026-12-06-1)
+- **Symptom:** `clean_control.L` and `write_tests.L` on Qwen4-35B-A3B Agentic R3 scored `agent_limit` even though the `.eval` log ended with `submit("FAULT: NONE")` (15 turns) and `submit("Added 22 pytest tests...")` (25 turns).
+- **Wrong assumption:** That `react(..., submit=AgentSubmit(answer_only=True))` leaves a `ToolCall(function="submit")` inside `state.messages`.
+- **Evidence:** `runs/20261206-qwen4-r3-smoke/*antlion-L*.eval` vs `runs/20261204-standard/qwen/*antlion-L*.eval`: every submitted episode ends with `messages[-1].role == "assistant"`, `tool_calls == None`, and `output.stop_reason == "tool_calls"`, whereas turn-limited episodes end with `messages[-1].role == "tool"` (kind: real model logs)
+- **Root cause:** Inspect AI 0.3.291's `AgentSubmit(answer_only=True)` rewrites the `submit` tool call into a plain-text final assistant message; unit tests had mocked `ToolCall(function="submit")` directly, and passing `suite` items never consulted `submitted()`.
+- **Fix:** `is_agent_submitted(messages, output)` in `antlion/workspace.py` checks both explicit `submit` tool calls and the `(last.role == "assistant", not last.tool_calls, output.stop_reason == "tool_calls")` signature; `clean_control.L` and `write_tests.L` re-graded from the kept `.eval` log.
+- **Rule:** Test scorer predicates against real Inspect `.eval` message transcripts, not only hand-built `SimpleNamespace` mocks.
+- **Verification:** `tests/host/test_grade.py::test_large_agentsubmit_answer_only_recognized` and `tests/host/test_clean_control.py::AgentSubmitTests`; 134 host tests pass
