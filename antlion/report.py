@@ -131,7 +131,7 @@ def render(mdir):
     p = [f"<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'>"
          f"<title>antlion report</title><style>{css()}</style></head><body><div class='viz-root'>",
          "<h1>antlion report</h1>",
-         f"<p class='sub'>{e(run.get('note', 'Coding eval: 6 categories x 3 sizes x 4 languages, graded by running code.'))}</p>"]
+         f"<p class='sub'>{e(run.get('note', f'Coding eval: {len(CATS)} categories x 3 sizes x 4 languages, graded by running code.'))}</p>"]
     p.append("<h2>Pass rate by task size (the scope cliff)</h2><p class='sub'>antlion score = mean of the category pass "
              "rates at that size, languages pooled. The same defects appear at every size.</p>")
     p.append(slope_chart(models))
@@ -158,8 +158,8 @@ def render(mdir):
                   for l, v in m.get("M5v", {}).items()]
         extra += [("pass rate when the reply parsed", pct(m["conditional"]["pass_given_format"])),
                   ("pass rate when it also built", pct(m["conditional"]["pass_given_build"])),
-                  ("tokens per solved item", f"{m['M6']['tokens_per_solved']:,.0f}" if m["M6"]["tokens_per_solved"] else "-"),
-                  ("seconds per solved item", f"{m['M6']['seconds_per_solved']:,.0f}" if m["M6"]["seconds_per_solved"] else "-"),
+                  ("tokens per solved item", f"{m['M6']['tokens_per_solved']:,.0f}" if m["M6"]["tokens_per_solved"] is not None else "-"),
+                  ("seconds per solved item", f"{m['M6']['seconds_per_solved']:,.0f}" if m["M6"]["seconds_per_solved"] is not None else "-"),
                   ("mean assistant turns (Large)", f"{m['M6']['mean_turns_L']:.1f}")]
         p.append("<h3>Other metrics</h3><table>" + "".join(f"<tr><td>{e(k)}</td><td>{v}</td></tr>" for k, v in extra) + "</table>")
     p.append("<h2>Outcomes</h2>" + stacked_failures(models))

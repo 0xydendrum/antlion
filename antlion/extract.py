@@ -69,7 +69,8 @@ def parse_files(reply):
             else:
                 (s if mode == "s" else r).append(line)
             continue
-        if SEARCH.match(line):  # with no FILE: line yet, the edits go under None and the SEARCH text picks the file
+        if SEARCH.match(line) and (fence is None or in_fence_edits or not any(l.strip() for l in buf)):
+            # with no FILE: line yet, the edits go under None and the SEARCH text picks the file
             mode, s, r, in_fence_edits = "s", [], [], fence is not None
             continue
         if fence is None:

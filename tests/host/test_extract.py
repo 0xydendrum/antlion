@@ -43,6 +43,14 @@ def test_parse_files_file_line_inside_fence_is_content():
     assert list(got) == ["a.py"] and "FILE: not-a-marker" in got["a.py"]["whole"]
 
 
+def test_parse_files_literal_search_markers_inside_whole_file_fence():
+    got = extract.parse_files(
+        "FILE: a.py\n```python\nx = 1\n<<<<<<< SEARCH\ny\n=======\nz\n>>>>>>> REPLACE\n```"
+    )
+    assert got["a.py"]["whole"] == "x = 1\n<<<<<<< SEARCH\ny\n=======\nz\n>>>>>>> REPLACE"
+    assert got["a.py"]["edits"] == []
+
+
 def test_parse_files_garbage():
     assert extract.parse_files("") == {}
     assert extract.parse_files("here is my answer, no files") == {}

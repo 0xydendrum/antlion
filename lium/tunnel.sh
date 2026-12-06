@@ -7,5 +7,6 @@ L=(); for m in "$@"; do L+=(-L "127.0.0.1:${m%%:*}:127.0.0.1:${m##*:}"); done
 while true; do
   ssh -N -p "$P" -o StrictHostKeyChecking=accept-new -o "UserKnownHostsFile=$KH" -o ForwardAgent=no -o ForwardX11=no \
       -o ServerAliveInterval=15 -o ServerAliveCountMax=8 -o ExitOnForwardFailure=yes -o ConnectTimeout=20 "${L[@]}" "root@$IP"
-  echo "$(date +%T) tunnel dropped (exit $?), reconnecting"; sleep 5
+  rc=$?
+  echo "$(date +%T) tunnel dropped (exit $rc), reconnecting"; sleep 5
 done

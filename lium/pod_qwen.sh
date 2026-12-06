@@ -5,7 +5,6 @@ set -eu
 exec >> /root/setup.log 2>&1
 SHA=5a09582d80600fb5b0a8966e870061bddc8a3732          # llama.cpp commit used on the PC
 stamp() { echo "$(date -u +%T) $*"; }
-rm -rf /root/llama
 if [ ! -x /root/llama/build/bin/llama-server ]; then
   rm -rf /root/llama && git init -q /root/llama && cd /root/llama
   for t in 1 2 3; do git fetch -q --depth 1 https://github.com/ggml-org/llama.cpp "$SHA" && break; stamp "qwen: git fetch failed ($t/3)"; sleep 30; done

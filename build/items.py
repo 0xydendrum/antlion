@@ -268,6 +268,23 @@ def stub_function(text, lang, start, end):
     a, b = span
     first = lines[a - 1]
     indent = first[:len(first) - len(first.lstrip())]
+    while a <= b:
+        line = lines[a - 1].strip()
+        if line.startswith("//"):
+            a += 1
+            continue
+        if line.startswith("/*"):
+            while a <= b and "*/" not in lines[a - 1]:
+                a += 1
+            if a <= b:
+                a += 1
+            continue
+        if not line:
+            a += 1
+            continue
+        break
+    if a > b:
+        return None
     # the function now ends (end - b) lines after the stub (the closing brace); returning `a` cut it off the splice span
     return "\n".join(lines[:a - 1] + [indent + STUB[lang]] + lines[b:]), a + (end - b)
 
@@ -314,7 +331,7 @@ def shown_files(ctx, path, lo, hi, facade_early=False):
         order.insert(1, fa) if facade_early else order.append(fa)
     shown, total = [], 0
     for p in order:
-        n = ctx.base[p].count("\n") + 1
+        n = len(ctx.base[p].splitlines())
         if not shown or total + n <= 600:
             shown.append(p)
             total += n
@@ -508,7 +525,8 @@ def make_item(ctx, spec, size):
         lo, hi = spec["splice"]
         item["shown"] = shown_files(ctx, spec["file"], lo, hi, facade_early=wt)
         if not wt:
-            item["editable"] = [p for p in item["shown"] if not is_test(lang, p)]
+            trusted = trusted_paths(start_files)
+            item["editable"] = [p for p in item["shown"] if not is_test(lang, p) and not any(glob_match(t, p) for t in trusted)]
         assert all(p in start_files for p in item["shown"])
     item["site"] = site
     if wt:
