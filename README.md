@@ -10,7 +10,7 @@ We publish antlion, a coding evaluation kit that measures model coding across sc
 - Qwen3.5-4B smoke Large pass rate: **66.7%** (baseline Inkling 2 Mini, setup `--length smoke`).
 
 ## What is in it
-We built antlion around 7 categories, 3 sizes, and 4 languages: Python, JavaScript, Go, and Rust. The audit record kept **822** audited items across 7 categories and 4 languages, with 0 defects among kept items (`items/AUDIT.md`, `items/MANIFEST.sha256`). Every item is graded by running code; we do not use an LLM judge.
+We built antlion around 8 categories, 3 sizes, and 4 languages: Python, JavaScript, Go, and Rust. The audit record holds **990** audited items across 8 categories and 4 languages (822 defect/task items in v0.1.0 plus 168 matched `clean_control` negative controls in v0.2.0), with 0 defects among kept items (`items/AUDIT.md`, `items/MANIFEST.sha256`). Every item is graded by running code; we do not use an LLM judge.
 
 | category | what the model does | how it is graded |
 | --- | --- | --- |
@@ -21,6 +21,7 @@ We built antlion around 7 categories, 3 sizes, and 4 languages: Python, JavaScri
 | Write Tests | Write tests for correct code. | The tests pass on correct code and its variant, and kill enough mutants. |
 | Refactor | Restructure code to a stated goal. | Tests pass and structural checks pass. |
 | Vuln Hunt | Find a planted vulnerability in a small app. | Hidden exploit tests pass and functional tests pass. |
+| Clean Control | Audit already-sound code without knowing whether a defect exists (`FAULT: NONE` vs `FAULT: path:line`). | True abstention with zero net code edits passes; unnecessary edits or false alarms fail (`M8` specificity, regression rate, and paired `vuln_hunt` Youden's $J$). |
 
 Small: the target function alone. The model returns one function, and we splice it into the full app before grading.
 Med: 2 to 5 files. The model returns whole files or SEARCH/REPLACE blocks, and we grade the app.

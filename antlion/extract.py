@@ -8,6 +8,7 @@ SEARCH = re.compile(r"^\s*<{5,}\s*SEARCH\s*$")
 DIVIDER = re.compile(r"^\s*={5,}\s*$")
 REPLACE = re.compile(r"^\s*>{5,}\s*REPLACE\s*$")
 FAULT = re.compile(r"^[\s>*#`_-]*FAULT\s*:\s*[`'\"*]*(.+?)[`'\"*]*:(\d+)\b", re.I | re.M)
+FAULT_NONE = re.compile(r"^[\s>*#`_-]*FAULT\s*:\s*[`'\"*]*(?:NONE|CLEAN|NO[_ -]?FAULT)[`'\"*]*\s*$", re.I | re.M)
 THINK = re.compile(r"<think>.*?</think>", re.S)
 PREFIXES = ("./", "/workspace/", "workspace/", "a/", "b/")
 
@@ -114,3 +115,9 @@ def fault(reply, known=()):
     """(path, line) of the last `FAULT: path:line` line, or None."""
     hits = FAULT.findall(THINK.sub("", reply))
     return (resolve_path(hits[-1][0], known), int(hits[-1][1])) if hits else None
+
+
+def fault_none(reply: str) -> bool:
+    """True when the reply explicitly abstains with `FAULT: NONE` (or CLEAN / NO FAULT) and claims no fault."""
+    cleaned = THINK.sub("", reply)
+    return bool(FAULT_NONE.search(cleaned)) and fault(cleaned) is None

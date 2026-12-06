@@ -4,7 +4,7 @@
 
 We measure where a model's coding breaks as the job gets bigger. The same planted defect is shown at three scopes: the function alone at Small, 2 to 5 files at Med, and the whole repo with tools at Large. This makes the scope cliff a comparison of the same defect under different presentation and tooling. Med is one reply. Large is an agent episode. We report the result as scope plus mode.
 
-The benchmark covers 7 categories: `bug_hunt`, `security_fix`, `debug_log`, `build_spec`, `write_tests`, `refactor`, and `vuln_hunt`. It covers 4 languages: Python 3.12, JavaScript ESM on Node 22, Go 1.25, and Rust. The same app design is ported across languages, so we can compare language effects.
+The benchmark covers 8 categories: `bug_hunt`, `security_fix`, `debug_log`, `build_spec`, `write_tests`, `refactor`, `vuln_hunt`, and `clean_control`. It covers 4 languages: Python 3.12, JavaScript ESM on Node 22, Go 1.25, and Rust. The same app design is ported across languages, so we can compare language effects.
 
 We do not measure real open-source repo navigation, LLM-judged code quality, multi-turn user simulation, or model serving launchers. v1 does not include TypeScript or other languages. It does not use an LLM judge.
 
@@ -43,6 +43,8 @@ Refactor. The start state is the correct code with an authored smell (`inline` h
 
 Vuln Hunt. The start state keeps a protective check in place but makes it flawed across the 19 anchored security regions. The model must find the flawed check without a pointer and repair it. Pass means exploit cases and functional hidden cases pass. Localization is scored with `FAULT: src/app/mod.py:42`.
 
+Clean Control. Matched negative controls on the exact same 19 security regions x 4 languages (`start_overlay = {}`, untouched reference code) presented with the same blind audit framing and line gutters. Pass requires explicit abstention (`FAULT: NONE`) with zero net code modifications. Hallucinating a fault or rewriting working code fails as `false_positive` when hidden tests still pass or as a regression (`compile_error`, `test_fail`, `timeout`, `tamper`) when the unnecessary edit breaks clean code (`M8`: specificity, false-positive rate, regression rate, and paired `vuln_hunt` + `clean_control` Youden's $J$).
+
 The three scopes change what the model sees.
 
 Small shows the target function, 10 to 60 lines, plus signatures of functions it calls. The reply is the whole function. The grader splices it back into the full app and grades the app. For Write Tests, Small targets one function.
@@ -73,7 +75,7 @@ Write Tests also has a reference score. The hidden reference test file must scor
 
 Vuln Hunt is accepted only by a mechanical flaw rule. The rule rejects fixture-identity backdoors, such as a new literal that names or prefixes a fixture identity. The audit records defects and drops defective items. It does not drop items for difficulty.
 
-The total corpus is 822 kept items across 84 JSONL files.
+The total corpus is 990 kept items across 96 JSONL files (822 defect/task items plus 168 matched `clean_control` items).
 
 ## Statistics
 

@@ -8,7 +8,7 @@ One JSON object per line. Each line is one frozen item record.
 |---|---|---|---|
 | `id` | string | item id | Unique item identifier. |
 | `version` | integer | `1` | Item record schema version. |
-| `category` | string | `bug_hunt`, `security_fix`, `debug_log`, `build_spec`, `write_tests`, `refactor`, `vuln_hunt` | Task category. |
+| `category` | string | `bug_hunt`, `security_fix`, `debug_log`, `build_spec`, `write_tests`, `refactor`, `vuln_hunt`, `clean_control` | Task category. |
 | `size` | string | `S`, `M`, `L` | Task scope: Small, Med, or Large. |
 | `lang` | string | `py`, `js`, `go`, `rs` | Language key. |
 | `seed` | string | app name or small-seed id | Seed source label, such as `ledgerline`. |
@@ -75,7 +75,7 @@ One JSON object per line. Each line is one model x item result.
 | `model` | string | model id | Model that produced the result. |
 | `run` | string | run id | Run that produced the result. |
 | `id` | string | item id | Item identifier. |
-| `category` | string | `bug_hunt`, `security_fix`, `debug_log`, `build_spec`, `write_tests`, `refactor`, `vuln_hunt` | Task category. |
+| `category` | string | `bug_hunt`, `security_fix`, `debug_log`, `build_spec`, `write_tests`, `refactor`, `vuln_hunt`, `clean_control` | Task category. |
 | `size` | string | `S`, `M`, `L` | Task scope. |
 | `lang` | string | `py`, `js`, `go`, `rs` | Language key. |
 | `site` | string | cluster id | Defect-site cluster id. |
@@ -112,7 +112,8 @@ Preregistered metrics written by `antlion/metrics.py`.
 | `models[].M5` | object | language -> localization | Debug from Log localization by language. |
 | `models[].M5v` | object | language -> localization | Vuln Hunt localization by language. |
 | `models[].M6` | object | cost metrics | Tokens per solved item, seconds per solved item, and mean Large turns. |
-| `models[].M7` | object | failure kind -> count | Failure-kind counts. |
+| `models[].M7` | object | failure kind -> count | Failure-kind counts (including `false_positive` for `clean_control`). |
+| `models[].M8` | object | `S`, `M`, `L` -> calibration | `clean_control` calibration: `specificity`, `fpr`, `regression_rate`, `paired_n`, and `youden_j` paired with `vuln_hunt`. |
 | `models[].conditional` | object | conditional rates | Pass rate given valid format and given build. |
 | `models[].by_lang` | object | language -> rate | Pass rate by language. |
 | `pairs` | array of objects | model pair -> size comparisons | Paired model comparison with Holm-adjusted p values. |
@@ -127,7 +128,7 @@ CSV table with one row per model, category, size, and language.
 | column | type | unit or allowed values | meaning |
 |---|---|---|---|
 | `model` | string | model id | Model. |
-| `category` | string | `bug_hunt`, `security_fix`, `debug_log`, `build_spec`, `write_tests`, `refactor`, `vuln_hunt` | Task category. |
+| `category` | string | `bug_hunt`, `security_fix`, `debug_log`, `build_spec`, `write_tests`, `refactor`, `vuln_hunt`, `clean_control` | Task category. |
 | `size` | string | `S`, `M`, `L` | Task scope. |
 | `lang` | string | `py`, `js`, `go`, `rs` | Language key. |
 | `n` | integer | count | Number of items. |

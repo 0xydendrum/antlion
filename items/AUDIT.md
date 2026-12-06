@@ -1,6 +1,6 @@
 # antlion item audit
 
-822 kept items across 7 categories and py | js | go | rs; 61 defective items were dropped during the 2026-12-03 re-audit and 0 defects remain among kept items.
+990 kept items across 8 categories and py | js | go | rs; 61 defective items were dropped during the 2026-12-03 re-audit and 0 defects remain among kept items.
 
 Note: shuffled test order is not available through the grader; gold is run 3 times in plain order.
 
@@ -29,6 +29,9 @@ Note: shuffled test order is not available through the grader; gold is run 3 tim
 | vuln_hunt | S | 19 | 19 | 19 | 19 |
 | vuln_hunt | M | 19 | 19 | 19 | 19 |
 | vuln_hunt | L | 4 | 4 | 4 | 4 |
+| clean_control | S | 19 | 19 | 19 | 19 |
+| clean_control | M | 19 | 19 | 19 | 19 |
+| clean_control | L | 4 | 4 | 4 | 4 |
 
 ## Defects
 
@@ -121,5 +124,8 @@ refactor js/go/rs (+ py again) audited alone 2026-12-03 ~9:30 PM: 96 audited, 0 
 | vuln_hunt | S | 19 | 19 | 19 | 19 |
 | vuln_hunt | M | 19 | 19 | 19 | 19 |
 | vuln_hunt | L | 4 | 4 | 4 | 4 |
+| clean_control | S | 19 | 19 | 19 | 19 |
+| clean_control | M | 19 | 19 | 19 | 19 |
+| clean_control | L | 4 | 4 | 4 | 4 |
 
 Flawed checks: Qwen3.8 Flash Next (16 py) and Qwen4-35B-A3B (the rest), each accepted by build/vuln_flash.py's mechanical check; 7 rejected (build/out/vuln/rejected/: a test-data backdoor x5, contrived state x1, 1 superseded).

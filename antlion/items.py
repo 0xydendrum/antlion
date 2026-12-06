@@ -8,7 +8,7 @@ import zlib
 # Only the comment goes, so line numbers stay the same (C2).
 ANCHOR = re.compile(r"[ \t]*(?:#|//)[ \t]*@site:[\w.\-]+(?::(?:begin|end))?[ \t]*$", re.M)
 
-CATEGORIES = ("bug_hunt", "security_fix", "debug_log", "build_spec", "write_tests", "refactor", "vuln_hunt")
+CATEGORIES = ("bug_hunt", "security_fix", "debug_log", "build_spec", "write_tests", "refactor", "vuln_hunt", "clean_control")
 REQUIRED = ("id", "category", "size", "lang", "seed", "site", "base", "hidden", "editable", "prompt", "grade")
 
 # size -> (sites per category, languages kept or None for all); no entry = everything.

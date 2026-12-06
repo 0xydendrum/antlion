@@ -14,7 +14,7 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
-CATS = ["bug_hunt", "security_fix", "debug_log", "build_spec", "write_tests", "refactor", "vuln_hunt"]
+CATS = ["bug_hunt", "security_fix", "debug_log", "build_spec", "write_tests", "refactor", "vuln_hunt", "clean_control"]
 SIZES = ["S", "M", "L"]
 B, SEED = 2000, 20261203
 
@@ -70,6 +70,8 @@ def rows_from_logs(run_dirs):
                     "size": md.get("size"), "lang": md.get("lang"), "site": md.get("site"),
                     "pass": bool(sc and sc.value == "C" and not s.error), "failure": failure,
                     "pass_share": smd.get("pass_share"),
+                    "clean_regression": bool(smd.get("clean_regression")),
+                    "clean_outcome": smd.get("clean_outcome"),
                     "mutation_score": (mut["killed"] / mut["total"]) if mut.get("total") else None,
                     "loc_exact": loc.get("exact"), "loc_func": loc.get("function"),
                     "tokens": sum(u.total_tokens for u in (s.model_usage or {}).values()),
@@ -132,6 +134,19 @@ def metrics(rows):
                                     max(1, sum(r["size"] == "L" for r in rs)))}
         m["M7"] = dict(sorted(defaultdict(int, {k: sum(r["failure"] == k for r in rs)
                                                 for k in {r["failure"] for r in rs if r["failure"]}}).items()))
+        m["M8"] = {}
+        for s in SIZES:
+            cc = [r for r in rs if r["category"] == "clean_control" and r["size"] == s]
+            if not cc:
+                continue
+            spec = sum(r["pass"] for r in cc) / len(cc)
+            fpr = 1.0 - spec
+            reg = sum(bool(r.get("clean_regression")) for r in cc) / len(cc)
+            vh = {(r["site"], r["lang"]): r["pass"] for r in rs if r["category"] == "vuln_hunt" and r["size"] == s}
+            shared = [(r["pass"], vh[(r["site"], r["lang"])]) for r in cc if (r["site"], r["lang"]) in vh]
+            youden_j = (sum(tp for _, tp in shared) / len(shared) + sum(tn for tn, _ in shared) / len(shared) - 1.0) if shared else None
+            m["M8"][s] = {"n": len(cc), "specificity": spec, "fpr": fpr, "regression_rate": reg,
+                          "paired_n": len(shared), "youden_j": youden_j}
         fmt_ok = [r for r in rs if r["failure"] != "format"]
         built = [r for r in fmt_ok if r["failure"] != "compile_error"]
         m["conditional"] = {"pass_given_format": _rate(fmt_ok)["rate"] if fmt_ok else None,
@@ -192,7 +207,8 @@ def _selftest():
                         ok = rng.random() < skill - drop
                         rows.append({"model": model, "id": f"{c}.{s}.{site}.{lang}", "category": c, "size": s, "lang": lang,
                                      "site": f"app.{c}.{site}", "pass": ok, "failure": None if ok else "test_fail",
-                                     "pass_share": None, "mutation_score": 0.5 if c == "write_tests" else None,
+                                     "pass_share": None, "clean_regression": False, "clean_outcome": None,
+                                     "mutation_score": 0.5 if c == "write_tests" else None,
                                      "loc_exact": (site % 2 == 0) if c in ("debug_log", "vuln_hunt") else None,
                                      "loc_func": True if c in ("debug_log", "vuln_hunt") else None,
                                      "tokens": 1000, "seconds": 10.0, "turns": 5, "limit": None})

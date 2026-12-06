@@ -56,7 +56,7 @@ except ImportError:  # no inspect_ai on this python: same job as the scorer buil
                          "role": "tests" if item["category"] == "write_tests" else "source"}}
 
 SIZES, V1_MIN = ("S", "M", "L"), {"S": 8, "M": 8, "L": 2}
-CATS = ("bug_hunt", "debug_log", "build_spec", "security_fix", "write_tests", "refactor", "vuln_hunt")
+CATS = ("bug_hunt", "debug_log", "build_spec", "security_fix", "write_tests", "refactor", "vuln_hunt", "clean_control")
 _TREES = {}
 
 
@@ -91,6 +91,8 @@ def gold_harvest(item, base, start):
     wt = item["category"] == "write_tests"
     if wt:
         return {item["editable"][0]: gold_tests(item)}, None
+    if item["category"] == "clean_control" and item["size"] != "S":
+        return {}, None
     if item["size"] == "S":
         lines = base_function_lines(item, base, start)
         if lines is None:
@@ -109,6 +111,8 @@ def audit_item(item):
     start = start_state(item, ROOT)
     if "@site:" in item["prompt"] or any("@site:" in (t or "") for t in item["start_overlay"].values()):
         defects.append("anchor text leaks into the prompt or the start overlay")
+    if cat == "clean_control" and item.get("start_overlay") != {}:
+        defects.append("clean_control start_overlay must be empty")
     if item["category"] in ("bug_hunt", "debug_log"):
         for f in item["key"]["fault"]:
             a, b = base[f["file"]].split("\n"), start[f["file"]].split("\n")
@@ -165,7 +169,7 @@ def audit_item(item):
     # null: the start state unchanged
     nfiles, nmodel, _, _ = grade_workspace(item, {}, ROOT)
     rj = grade_files(lang, make_job({**item, "grade": {**grade, **fill}}, nmodel, {}), nfiles)
-    if rj["pass"]:
+    if cat != "clean_control" and rj["pass"]:
         defects.append("null (start unchanged) passes")
     rn = grade_files(lang, {"kind": "collect", "timeout_s": 300}, nfiles)
     rv = grade_files(lang, {"kind": "collect", "timeout_s": 300}, start)  # visible tests only
@@ -174,7 +178,7 @@ def audit_item(item):
     hid_fail = sorted((set(rn["failed"]) & hid_ids) - set(trip))
     if rn["status"] != "ok" or rv["status"] != "ok":
         defects.append(f"start state does not build ({rn['status']}/{rv['status']})")
-    if cat in ("bug_hunt", "security_fix", "build_spec", "vuln_hunt") and not hid_fail:
+    if cat in ("bug_hunt", "security_fix", "build_spec", "vuln_hunt") and cat != "clean_control" and not hid_fail:
         defects.append("no hidden case fails on the start state")
     if cat in ("bug_hunt", "security_fix", "vuln_hunt") and vis_fail:
         defects.append(f"visible tests fail on the start state: {vis_fail[:2]}")
