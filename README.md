@@ -1,0 +1,87 @@
+# antlion
+
+We publish antlion, a coding evaluation kit that measures model coding across scopes. We use it to ask where coding breaks as the job gets bigger.
+
+## TL;DR
+- Inkling 2 Mini smoke Small pass rate: **54.2%** (baseline Qwen3.5-4B, setup `--length smoke`).
+- Inkling 2 Mini smoke Med pass rate: **70.8%** (baseline Qwen3.5-4B, setup `--length smoke`).
+- Inkling 2 Mini smoke Large pass rate: **100.0%** (baseline Qwen3.5-4B, setup `--length smoke`).
+- Qwen3.5-4B smoke Small pass rate: **12.5%** (baseline Inkling 2 Mini, setup `--length smoke`).
+- Qwen3.5-4B smoke Large pass rate: **66.7%** (baseline Inkling 2 Mini, setup `--length smoke`).
+
+## What is in it
+We built antlion around 7 categories, 3 sizes, and 4 languages: Python, JavaScript, Go, and Rust. The audit record kept **822** audited items across 7 categories and 4 languages, with 0 defects among kept items (`items/AUDIT.md`, `items/MANIFEST.sha256`). Every item is graded by running code; we do not use an LLM judge.
+
+| category | what the model does | how it is graded |
+| --- | --- | --- |
+| Bug Hunt | Fix an operator bug from an issue. | All hidden tests pass and tripwire tests fail. |
+| Security Fix | Restore a removed protective check. | Exploit cases and functional cases pass. |
+| Debug from Log | Read a failing test log, name the fault, and fix it. | All hidden tests pass and localization is recorded. |
+| Build from Spec | Implement a stubbed function from its doc comment and design notes. | All hidden tests pass. |
+| Write Tests | Write tests for correct code. | The tests pass on correct code and its variant, and kill enough mutants. |
+| Refactor | Restructure code to a stated goal. | Tests pass and structural checks pass. |
+| Vuln Hunt | Find a planted vulnerability in a small app. | Hidden exploit tests pass and functional tests pass. |
+
+Small: the target function alone. The model returns one function, and we splice it into the full app before grading.
+Med: 2 to 5 files. The model returns whole files or SEARCH/REPLACE blocks, and we grade the app.
+Large: the whole repo in an agent container. The model uses bash, text_editor, run_tests, and submit for up to 30 turns.
+
+## Quick start
+```bash
+docker build -t antlion-sandbox:0.1 sandbox/
+pip install inspect-ai
+python -m antlion run --model llama-server/<model> --base-url http://127.0.0.1:8080/v1 --length smoke --log-dir runs/<id>
+python -m antlion.metrics runs/<id> --out runs/<id>/metrics
+python -m antlion.report runs/<id>/metrics
+```
+
+## Results
+Run data, metrics, and reports are stored under `results/<run>/`.
+
+### Smoke 2 (`results/20261204-smoke2/metrics.json`, 52 items/model across 6 v1.0 categories, 0 harness errors)
+
+| model | Small | Med | Large |
+| --- | --- | --- | --- |
+| `inkling-2-mini-sq-20` | 54.2% | 70.8% | 100.0% |
+| `Qwen3.5-4B-UD-Q4_K_XL` | 12.5% | 58.3% | 66.7% |
+
+Note: Smoke 2 Small ran before the `al-2026-12-04-2` callee/type context fix.
+
+### Standard run (`results/20261204-standard-qwen35/metrics.json`, 357 items across all 7 categories incl. `vuln_hunt`, after the Small context fix, 0 harness errors)
+
+| model | Small | Med | Large |
+| --- | --- | --- | --- |
+| `Qwen3.5-4B-UD-Q4_K_XL` | 33.8% | 38.4% | 50.0% |
+
+Key scope trends for `Qwen3.5-4B-UD-Q4_K_XL`:
+- `bug_hunt`: Small `83.3%` -> Med `62.5%` -> Large `50.0%`.
+- `vuln_hunt`: Small `16.7%`, Med `12.5%`, Large `0.0%`.
+- `write_tests`: `0.0%` across sizes.
+- By language: Python `44.0%`, Go `39.3%`, Rust `35.2%`, JS `29.2%`.
+
+Note: Inkling's paired standard pass was stopped early at 116/165 Small items when the pod was removed (`runs/20261204-standard/NOTES.txt`).
+
+## Hardware and software
+The sandbox image contains Python 3.12, Node 22, Go 1.25, and Rust 1.100. We use Inspect AI 0.3.291. We served the two test models on a rented 2x RTX 3090 (Lium), with Inkling through Strata and Qwen3.5-4B through llama.cpp.
+
+## Files
+```text
+antlion/    CLI, catalog, tasks, agent, extract, grade, metrics, report
+sandbox/    Dockerfile, compose files, trusted grader scripts
+apps/       ledgerline and taskgraph in py, js, go, rs
+build/      test generation, mutation, item build, audit
+items/      frozen JSONL item records and manifest
+docs/       METHOD.md, DATA.md, CONTRACTS.md, APP-BRIEF.md
+tests/      unit, mockllm, tamper, and Docker tests
+results/    per-run metrics and report outputs
+```
+
+## Method, data, limits
+See docs/METHOD.md and docs/DATA.md.
+
+- Med and Large differ in scope and mode: Med is one reply, Large is an agent run.
+- We report pooled results for Large cells because per-cell sample sizes are small.
+- The apps are synthetic two-application codebases (`ledgerline` and `taskgraph`), and source lengths differ across language ports (from ~1,560 lines in Python to ~3,100 lines in Rust).
+
+## Citation
+Please cite this repository through `CITATION.cff`. Credit: 0xydendrum.

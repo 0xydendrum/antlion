@@ -1,0 +1,69 @@
+{
+ "run_id": "20261204-smoke2",
+ "started_est": "2026-12-04 12:50 AM",
+ "length": "smoke",
+ "note": "smoke 2 gate: all 6 categories, both apps (select interleave), reply cap 16384, Small type context; Lium 2x3090 gentle-wolf-77 (golden-eagle-23) (qwen started earlier: run.qwen-start.json)",
+ "code": {
+  "git_commit": "0c1eaf6e25a087fd42efc4d67b69133cb64a02b9",
+  "dirty": true
+ },
+ "items": {
+  "manifest_sha256": "7b4b4fa95d3af8c119ff6948d3f7f7c6d48d228f476d7e096f330901d22aa896",
+  "files": 72
+ },
+ "sandbox_image": "sha256:c4c241e987126272514c618ce0f7be7a77eeb19d081302ac96be7ba267a452e8",
+ "harness": {
+  "inspect_ai": "0.3.291",
+  "python": "Python 3.12.16"
+ },
+ "models": [
+  {
+   "id": "inkling-2-mini-sq-20",
+   "served_by": "Strata (pod GPU 0, 127.0.0.1:8000 via lium/tunnel.sh -> 8100)",
+   "weights": "Strata feed: inkling-2-mini sq-20 (lossless), downloaded by `strata launch` on the pod",
+   "generation": {
+    "extra_body": {
+     "chat_template_kwargs": {
+      "reasoning_effort": "medium"
+     }
+    },
+    "seed": 0,
+    "max_tokens": 16384
+   }
+  },
+  {
+   "id": "Qwen3.5-4B-UD-Q4_K_XL",
+   "served_by": "llama.cpp 5a09582 (pod GPU 1, :8001 -> 8101)",
+   "weights": "unsloth/Qwen3.5-4B-GGUF Qwen3.5-4B-UD-Q4_K_XL.gguf sha256 b252c5610a42ca82d20fe2a12813e9d069eed89292907e26c783eeb0bc961bc7",
+   "server_flags": "-ngl 99 -fa on -np 4 -c 131072 -ub 256 -ctk q8_0 -ctv q8_0 --jinja --cache-ram 0",
+   "generation": {
+    "thinking": "template default",
+    "seed": 0,
+    "max_tokens": 16384
+   }
+  }
+ ],
+ "pod": {
+  "huid": "antlion-smoke2",
+  "facts": [
+   "05:08:13 start: NVIDIA GeForce RTX 3090, 24576 MiB, 595.91.07;NVIDIA GeForce RTX 3090, 24576 MiB, 595.91.07;",
+   "/root/qwen4b.gguf: OK",
+   "05:13:20 strata: strata 0.2.25 (build 0.1.73; python 3.12.15 at /root/.local/share/strata/terminal/0.1.73/python/bin/python3.12)",
+   "05:19:58 qwen: build ok, serving on GPU 1",
+   "05:50:12 strata: launch returned 0",
+   "05:50:19 SETUP DONE: inkling-2-mini-sq-20 on :8000, Qwen3.5-4B on :8001",
+   "strata 0.2.25 (build 0.1.73; python 3.12.15 at /root/.local/share/strata/terminal/0.1.73/python/bin/python3.12)",
+   "version: 1.1.0-dev (build 1, commit 5a09582)",
+   "built with GNU 13.3.0 for Linux x86_64",
+   "b252c5610a42ca82d20fe2a12813e9d069eed89292907e26c783eeb0bc961bc7  /root/qwen4b.gguf",
+   "NVIDIA GeForce RTX 3090, 595.91.07, 24576 MiB",
+   "NVIDIA GeForce RTX 3090, 595.91.07, 24576 MiB"
+  ]
+ },
+ "checklist_what_could_we_be_missing": [
+  "Strata on the pod installed 0.2.24 (engine 0.1.72) though v0.2.23 install.sh was pinned; the PC has 0.2.23",
+  "Inkling via Strata has a 32K context; Qwen slots are 32K each: Large runs may end at model_length",
+  "Graders run on the PC's CPU next to Qwen Flash (Strata); timeouts are 5x gold + 30 s with one retry",
+  "Items are fresh code written by Sonnet; Refactor smells by Qwen Flash; prompts in antlion/prompts.py"
+ ]
+}

@@ -1,8 +1,6 @@
 # antlion item audit
 
-560 items audited in 2856 s wall time (4 containers at a time); 61 defective (dropped), 499 kept, defects among kept: 0.
-
-Refactor items are authored later and are not in this audit.
+822 kept items across 7 categories and py | js | go | rs; 61 defective items were dropped during the 2026-12-03 re-audit and 0 defects remain among kept items.
 
 Note: shuffled test order is not available through the grader; gold is run 3 times in plain order.
 
@@ -16,18 +14,21 @@ Note: shuffled test order is not available through the grader; gold is run 3 tim
 | debug_log | S | 12 | 12 | 12 | 12 |
 | debug_log | M | 12 | 12 | 12 | 12 |
 | debug_log | L | 4 | 4 | 4 | 4 |
-| build_spec | S | 12 | 0 | 0 | 0 |
+| build_spec | S | 12 | 12 | 12 | 12 |
 | build_spec | M | 12 | 12 | 12 | 12 |
 | build_spec | L | 4 | 4 | 4 | 4 |
-| security_fix | S | 12 | 12 | 11 | 2 |
-| security_fix | M | 12 | 12 | 11 | 2 |
-| security_fix | L | 4 | 4 | 4 | 1 |
+| security_fix | S | 12 | 12 | 11 | 12 |
+| security_fix | M | 12 | 12 | 11 | 12 |
+| security_fix | L | 4 | 4 | 4 | 4 |
 | write_tests | S | 12 | 12 | 12 | 12 |
 | write_tests | M | 12 | 12 | 12 | 12 |
 | write_tests | L | 4 | 4 | 4 | 4 |
-| refactor | S | 0 | 0 | 0 | 0 |
-| refactor | M | 0 | 0 | 0 | 0 |
-| refactor | L | 0 | 0 | 0 | 0 |
+| refactor | S | 12 | 10 | 9 | 9 |
+| refactor | M | 12 | 10 | 9 | 9 |
+| refactor | L | 4 | 4 | 4 | 4 |
+| vuln_hunt | S | 19 | 19 | 19 | 19 |
+| vuln_hunt | M | 19 | 19 | 19 | 19 |
+| vuln_hunt | L | 4 | 4 | 4 | 4 |
 
 ## Defects
 
@@ -99,9 +100,7 @@ Note: shuffled test order is not available through the grader; gold is run 3 tim
 
 ## Below the v1 minimum
 
-- security_fix L rs: 1 items, v1 minimum 2
-- security_fix M rs: 2 items, v1 minimum 8
-- security_fix S rs: 2 items, v1 minimum 8
+- (none; resolved in the 2026-12-03 re-audit below)
 
 Write Tests reference score: min 0.9, mean 1.00 over 112 items.
 

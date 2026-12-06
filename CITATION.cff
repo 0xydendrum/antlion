@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "antlion: coding evaluation across function, multi-file, and agent repo scopes"
+authors:
+  - alias: "0xydendrum"
+version: 0.1.0
+date-released: 2026-12-06
+license: MIT
+abstract: "A coding evaluation kit that measures model coding across scopes: function-level, multi-file, and whole-repo agent runs."
+keywords:
+  - coding evaluation
+  - benchmark
+  - agent
+  - software engineering

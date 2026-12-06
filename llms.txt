@@ -1,0 +1,20 @@
+# antlion
+
+> Coding evaluation kit across function, multi-file, and agent repo scopes.
+
+## Results
+- [README.md](README.md)
+- [findings.json](findings.json)
+- [results/20261204-smoke2/metrics.json](results/20261204-smoke2/metrics.json)
+- [results/20261204-standard-qwen35/metrics.json](results/20261204-standard-qwen35/metrics.json)
+
+## Method
+- [docs/METHOD.md](docs/METHOD.md)
+- [docs/DATA.md](docs/DATA.md)
+- [docs/CONTRACTS.md](docs/CONTRACTS.md)
+- [LEARNINGS.md](LEARNINGS.md)
+
+## Code
+- [antlion/](antlion/)
+- [build/](build/)
+- [sandbox/](sandbox/)

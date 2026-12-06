@@ -1,0 +1,52 @@
+[
+  {
+    "id": "F1",
+    "claim": "Smoke 2 gate passed with 0 harness errors across 52 items/model in 6 v1.0 categories.",
+    "metric": "harness_errors",
+    "value": 0,
+    "baseline": "n/a",
+    "n": 52,
+    "data_file": "results/20261204-smoke2/metrics.json",
+    "status": "confirmed"
+  },
+  {
+    "id": "F2",
+    "claim": "Standard Qwen3.5-4B scope profile across 357 items in all 7 categories.",
+    "metric": "M2",
+    "value": {"S": 0.33758503401360546, "M": 0.3843537414965987, "L": 0.5},
+    "baseline": "Smoke 2 Qwen3.5-4B M2: S 0.125, M 0.5833333333333334, L 0.6666666666666666",
+    "n": 357,
+    "data_file": "results/20261204-standard-qwen35/metrics.json",
+    "status": "confirmed"
+  },
+  {
+    "id": "F3",
+    "claim": "bug_hunt decreases with scope while build_spec and refactor increase with scope.",
+    "metric": "bug_hunt vs build_spec/refactor",
+    "value": {"bug_hunt": {"S": 0.8333333333333334, "M": 0.625, "L": 0.5}, "build_spec": {"S": 0.25, "M": 0.7083333333333334, "L": 1.0}, "refactor": {"S": 0.23809523809523808, "M": 0.5238095238095238, "L": 1.0}},
+    "baseline": "n/a",
+    "n": 101,
+    "data_file": "results/20261204-standard-qwen35/metrics.json",
+    "status": "confirmed"
+  },
+  {
+    "id": "F4",
+    "claim": "vuln_hunt is a blind security difficulty compared to security_fix.",
+    "metric": "vuln_hunt vs security_fix",
+    "value": {"vuln_hunt": {"S": 0.16666666666666666, "M": 0.125, "L": 0.0}, "security_fix": {"S": 0.3333333333333333, "M": 0.625, "L": 0.75}},
+    "baseline": "n/a",
+    "n": 100,
+    "data_file": "results/20261204-standard-qwen35/metrics.json",
+    "status": "confirmed"
+  },
+  {
+    "id": "F5",
+    "claim": "write_tests has a mutation floor at 0.0% across sizes under >=0.8 kill threshold.",
+    "metric": "write_tests",
+    "value": {"S": 0.0, "M": 0.0, "L": 0.0},
+    "baseline": "n/a",
+    "n": 52,
+    "data_file": "results/20261204-standard-qwen35/metrics.json",
+    "status": "confirmed"
+  }
+]
