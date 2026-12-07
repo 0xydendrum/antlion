@@ -3,20 +3,20 @@
 > Coding evaluation kit across function, multi-file, and agent repo scopes.
 
 ## Results
-- [README.md](README.md)
-- [findings.json](findings.json)
-- [results/20261204-smoke2/metrics.json](results/20261204-smoke2/metrics.json)
-- [results/20261204-standard-qwen35/metrics.json](results/20261204-standard-qwen35/metrics.json)
-- [results/20261206-qwen4-r3-smoke/metrics.json](results/20261206-qwen4-r3-smoke/metrics.json)
-- [results/20261206-3model-smoke/report.html](results/20261206-3model-smoke/report.html)
+- [README.md](README.md): Project overview, scope taxonomy, and empirical summary.
+- [findings.json](findings.json): Machine-readable findings across runs and categories.
+- [results/20261204-smoke2/metrics.json](results/20261204-smoke2/metrics.json): Smoke 2 metrics for 52 items/model across 6 v1.0 categories.
+- [results/20261204-standard-qwen35/metrics.json](results/20261204-standard-qwen35/metrics.json): Standard run metrics for Qwen3.5-4B across all 7 categories.
+- [results/20261206-qwen4-r3-smoke/metrics.json](results/20261206-qwen4-r3-smoke/metrics.json): v0.2.0 8-category smoke metrics including vuln_hunt and clean_control.
+- [results/20261206-3model-smoke/report.html](results/20261206-3model-smoke/report.html): HTML report for the 3-model smoke comparison.
 
 ## Method
-- [docs/METHOD.md](docs/METHOD.md)
-- [docs/DATA.md](docs/DATA.md)
-- [docs/CONTRACTS.md](docs/CONTRACTS.md)
-- [LEARNINGS.md](LEARNINGS.md)
+- [docs/METHOD.md](docs/METHOD.md): Benchmark methodology, scope design, and grading approach.
+- [docs/DATA.md](docs/DATA.md): Dataset construction, item audit, and corpus details.
+- [docs/CONTRACTS.md](docs/CONTRACTS.md): Evaluation contracts, language parity, and grader rules.
+- [LEARNINGS.md](LEARNINGS.md): Lessons learned from runs, harness fixes, and model behavior.
 
 ## Code
-- [antlion/](antlion/)
-- [build/](build/)
-- [sandbox/](sandbox/)
+- [antlion/](antlion/): Core evaluation package and runner code.
+- [build/](build/): Build artifacts and packaging support.
+- [sandbox/](sandbox/): Docker sandbox grader assets and test fixtures.

@@ -1,10 +1,14 @@
-# Data dictionary
+# Data Dictionary
 
-## `items/<category>/<size>/<lang>.jsonl`
+This document defines the schema for every artifact produced by `antlion`: frozen item records, run manifests, per-item results, preregistered metrics, CSV tables, and the self-contained HTML report.
+
+---
+
+## 1. Item Records: `items/<category>/<size>/<lang>.jsonl`
 
 One JSON object per line. Each line is one frozen item record.
 
-| field | type | unit or allowed values | meaning |
+| Field | Type | Unit or Allowed Values | Meaning |
 |---|---|---|---|
 | `id` | string | item id | Unique item identifier. |
 | `version` | integer | `1` | Item record schema version. |
@@ -50,11 +54,13 @@ One JSON object per line. Each line is one frozen item record.
 | `key.fault` | array of objects | fault locations | Known fault locations for grading. |
 | `limits` | object | run limits | Turn, token, and seconds limits recorded for the item. |
 
-## `results/20261204-smoke2/run.json`
+---
+
+## 2. Run Manifest: `results/20261204-smoke2/run.json`
 
 Run manifest written before scoring.
 
-| field | type | unit or allowed values | meaning |
+| Field | Type | Unit or Allowed Values | Meaning |
 |---|---|---|---|
 | `run_id` | string | run id | Identifier for the run. |
 | `started_est` | string | EST timestamp | When the run started. |
@@ -66,11 +72,13 @@ Run manifest written before scoring.
 | `harness` | object | harness versions | Inspect AI and Python versions. |
 | `models` | array of objects | model specs | Model id, serving details, weights, and generation settings. |
 
-## `results/20261204-smoke2/results.jsonl`
+---
+
+## 3. Per-Item Results: `results/20261204-smoke2/results.jsonl`
 
 One JSON object per line. Each line is one model x item result.
 
-| field | type | unit or allowed values | meaning |
+| Field | Type | Unit or Allowed Values | Meaning |
 |---|---|---|---|
 | `model` | string | model id | Model that produced the result. |
 | `run` | string | run id | Run that produced the result. |
@@ -90,11 +98,13 @@ One JSON object per line. Each line is one model x item result.
 | `turns` | integer | assistant turns | Number of assistant messages. |
 | `limit` | string or null | Inspect limit type | Limit type recorded by Inspect, or null. |
 
-## `results/20261204-smoke2/metrics.json`
+---
+
+## 4. Preregistered Metrics: `results/20261204-smoke2/metrics.json`
 
 Preregistered metrics written by `antlion/metrics.py`.
 
-| field | type | unit or allowed values | meaning |
+| Field | Type | Unit or Allowed Values | Meaning |
 |---|---|---|---|
 | `models` | object | model id -> metrics | Per-model metrics. |
 | `models[].items` | integer | count | Number of items for the model. |
@@ -121,11 +131,13 @@ Preregistered metrics written by `antlion/metrics.py`.
 | `pairs[].b` | string | model id | Second model. |
 | `pairs[].M2_by_size` | object | `S`, `M`, `L` -> paired result | Paired difference, CI, p, and `p_holm` by size. |
 
-## `results/20261204-smoke2/per_cell.csv`
+---
+
+## 5. CSV Table: `results/20261204-smoke2/per_cell.csv`
 
 CSV table with one row per model, category, size, and language.
 
-| column | type | unit or allowed values | meaning |
+| Column | Type | Unit or Allowed Values | Meaning |
 |---|---|---|---|
 | `model` | string | model id | Model. |
 | `category` | string | `bug_hunt`, `security_fix`, `debug_log`, `build_spec`, `write_tests`, `refactor`, `vuln_hunt`, `clean_control` | Task category. |
@@ -135,6 +147,8 @@ CSV table with one row per model, category, size, and language.
 | `passed` | integer | count | Number passed. |
 | `rate` | number | ratio from `0` to `1` | Pass rate. |
 
-## `results/20261204-smoke2/report.html`
+---
+
+## 6. HTML Report: `results/20261204-smoke2/report.html`
 
 Self-contained HTML report generated from the same run data. It includes the scope cliff slope chart, category x size heat table, language table, other metrics, outcome bars, and paired model comparison. Hover text uses SVG `<title>`; no JavaScript is used.

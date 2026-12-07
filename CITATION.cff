@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-title: "antlion: coding evaluation across function, multi-file, and agent repo scopes"
+title: "antlion: multi-scope coding evaluation across function, multi-file, and agent repo scopes"
 authors:
   - alias: "0xydendrum"
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-06
 license: MIT
-abstract: "A coding evaluation kit that measures model coding across scopes: function-level, multi-file, and whole-repo agent runs."
+abstract: >-
+  antlion is a multi-scope coding evaluation benchmark that measures where language-model software engineering breaks down as task scope expands from an isolated function to a multi-file slice to a full multi-turn repository. It isolates scope and agentic mode from task variation by planting the same underlying defect or specification across two isomorphic, dependency-free target applications (`ledgerline` and `taskgraph`, each implemented identically in Python 3.12, JavaScript ESM [Node 22], Go 1.25, and Rust) and presenting it at three controlled scopes: Small (S — single function), Medium (M — 2 to 5 files, single-turn), and Large (L — full repository, 30-turn tool-using agent episode). The benchmark covers 990 audited items (822 defect/task items in v0.1.0 + 168 paired clean_control negative controls in v0.2.0, 0 defects remaining in items/AUDIT.md, pinned in items/MANIFEST.sha256), graded 100% by executable Docker sandbox graders (hidden test suites, tripwire tests, exploit tests, mutation-kill thresholds, and paired vuln_hunt + clean_control Youden's J false-positive controls) with zero LLM-as-a-judge scoring.
 keywords:
   - coding evaluation
   - benchmark
